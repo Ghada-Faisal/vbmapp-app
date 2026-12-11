@@ -1,12 +1,14 @@
+import datetime
 import io
 import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
 from docx import Document
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 # 1. إعداد الصفحة
 st.set_page_config(
-    page_title="G-Ai VBMAPP Studio",
+    page_title="G-Ai VBMAPP Clinical System",
     page_icon="🧠",
     layout="centered",
     initial_sidebar_state="collapsed",
@@ -31,21 +33,27 @@ html, body, [data-testid="stAppViewContainer"] {
     text-align: center;
     padding: 15px 0 8px 0;
 }
-.hero-sub {
-    color: #718096;
-    font-size: 13px;
-    margin-bottom: 6px;
+.hero-badge {
+    display: inline-block;
+    background-color: #fff0f6;
+    color: #d63384;
+    border: 1px solid #f8bbd0;
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
 }
 .hero-title {
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 800;
     color: #1a202c;
     margin: 4px 0;
 }
 .hero-desc {
     color: #4a5568;
-    font-size: 14px;
-    margin-bottom: 16px;
+    font-size: 13.5px;
+    margin-bottom: 14px;
 }
 
 /* أزرار البطاقات */
@@ -55,28 +63,17 @@ div.stButton > button {
     border: 1.5px solid #e2e8f0;
     background-color: #ffffff;
     color: #2d3748;
-    padding: 14px 8px;
-    font-size: 14px;
+    padding: 12px 6px;
+    font-size: 13.5px;
     font-weight: 700;
     transition: all 0.2s ease;
     box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    min-height: 68px;
+    min-height: 66px;
 }
 div.stButton > button:hover, div.stButton > button:focus {
     border-color: #e84393;
     background-color: #fff0f6;
     color: #e84393;
-}
-
-/* زر التشغيل الرئيسي الوردي */
-.primary-btn div.stButton > button {
-    background-color: #e84393 !important;
-    color: #ffffff !important;
-    border: none !important;
-    border-radius: 16px !important;
-    min-height: 48px !important;
-    font-size: 15px !important;
-    box-shadow: 0 4px 12px rgba(232, 67, 147, 0.25) !important;
 }
 
 /* بطاقات المؤشرات */
@@ -92,7 +89,7 @@ div.stButton > button:hover, div.stButton > button:focus {
     unsafe_allow_html=True,
 )
 
-# تهيئة حالة الجلسة لتخزين بيانات التقييم ومشاركتها بين جميع الأدوات
+# تهيئة حالة الجلسة
 if "selected_tool" not in st.session_state:
   st.session_state.selected_tool = "تقييم VB-MAPP الشامل"
 
@@ -147,31 +144,100 @@ if "barriers" not in st.session_state:
 if "trials" not in st.session_state:
   st.session_state.trials = []
 
-# 3. الترويسة المركزية
+# القاموس السريري لصياغة الأهداف السلوكية المخصصة وفق معايير ABA
+DOMAIN_OBJECTIVES = {
+    "Mand": (
+        "أن يبادر الطفل بطلب 10 معززات أو أنشطة مختلفة تلقائياً وبشكل وظيفي"
+        " (بالكلمة أو الإشارة) عند توفر الدافعية (MO) وبدون تلقين لفظي،"
+        " بمعيار إتقان 80% عبر 3 جلسات متتالية و3 معالجين."
+    ),
+    "Listener": (
+        "أن يستجيب الطفل كـ مستمع لتنفيذ 15 تعليمة حركية وتمييز 25 مثيراً"
+        " بصرياً من بين مصفوفة مشتتات، بمعيار إتقان 80% عبر 3 جلسات متتالية."
+    ),
+    "Tact": (
+        "أن يسمّي الطفل 25 عنصراً وفعلاً مألوفاً في البيئة الطبيعية عند رؤيتها"
+        " دون تلقين إيكوي، بمعيار إتقان 80% عبر 3 جلسات متتالية و3 بيئات."
+    ),
+    "Social": (
+        "أن يبادر الطفل بالتفاعل الاجتماعي مع الأقران (المشاركة، تبادل الأدوار،"
+        " أو متابعة اهتمام القرين) لـ 5 مرات في الجلسة بمعيار إتقان 80%."
+    ),
+    "Play": (
+        "أن ينخرط الطفل في لعب وظيفي وبنائي مستقل ومتنوع لمدة 10 دقائق متواصلة"
+        " دون سلوكيات نمطية، بمعيار إتقان 80% عبر 3 جلسات."
+    ),
+    "Imitation": (
+        "أن يقلد الطفل 15 حركة كبرى ودقيقة مع أشياء وبدونها فور عرض النموذج"
+        " (S^D)، بمعيار إتقان 80% عبر 3 جلسات متتالية."
+    ),
+    "Echoic": (
+        "أن يكرر الطفل 20 مقطعاً صوتياً وكلمة ثنائية المقطع بوضوح وتطابق صوتي"
+        " فور سماعها، بمعيار إتقان 80% عبر 3 جلسات."
+    ),
+    "VP-MTS": (
+        "أن يطابق الطفل 25 صورة ومجسماً غير متطابق تماماً (Non-identical) ويصنف"
+        " حسب الفئة، بمعيار إتقان 80% عبر 3 جلسات."
+    ),
+    "Vocal": (
+        "أن يصدر الطفل 15 تنويعاً صوتياً وكلمة تلقائية وظيفية أثناء اللعب"
+        " الحر خلال 30 دقيقة، بمعيار إتقان 80%."
+    ),
+    "LRFFC": (
+        "أن يختار الطفل العنصر الصحيح من مصفوفة بناءً على وظيفته أو صفته أو"
+        " فئته لـ 15 مثيراً، بمعيار إتقان 80% عبر 3 جلسات."
+    ),
+    "Intraverbal": (
+        "أن يجيب الطفل على 15 سؤالاً حوارياً بسيطاً (ماذا، أين، من) ويكمل"
+        " العبارات المألوفة دون مثير بصري، بمعيار إتقان 80%."
+    ),
+    "Group": (
+        "أن يتبع الطفل التعليمات الجماعية والروتين الصفي ضمن مجموعة من 3 أطفال"
+        " لمدة 15 دقيقة دون هروب، بمعيار إتقان 80%."
+    ),
+    "Linguistic": (
+        "أن يستخدم الطفل جملاً مكونة من 3 كلمات تتضمن الصفات والضمائر وحروف"
+        " الجر بشكل صحيح، بمعيار إتقان 80%."
+    ),
+    "Reading": (
+        "أن يطابق الطفل 15 كلمة مكتوبة مع صورها ويميز أصوات الحروف الأساسية،"
+        " بمعيار إتقان 80%."
+    ),
+    "Writing": (
+        "أن ينسخ الطفل اسمه و10 حروف وأشكال هندسية بدقة حركية ضمن السطر،"
+        " بمعيار إتقان 80%."
+    ),
+    "Math": (
+        "أن يطابق الطفل الأرقام (1-10) بالكميات المقابلة ويعدّ الأشياء وظيفياً،"
+        " بمعيار إتقان 80%."
+    ),
+}
+
+# 3. الترويسة المركزية الموثقة
 st.markdown(
     """
 <div class="hero-section">
-    <div class="hero-sub">استوديو التحليل السلوكي المؤتمت • إشراف: غادة فيصل IBA & QASP-S</div>
-    <div class="hero-title">ماذا نُنشئ اليوم؟</div>
-    <div class="hero-desc">اختاري الأداة السريرية لتوليد التقييم، خطط التدخل، أو أوراق جمع البيانات فوراً</div>
+    <div class="hero-badge">نظام التقييم والتخطيط السلوكي المعتمد • إشراف: غادة فيصل (IBA #108739169 | QASP-S #14574)</div>
+    <div class="hero-title">منصة التحليل السلوكي التطبيقي</div>
+    <div class="hero-desc">استدلال سريري حتمي مبني على مصفوفة VB-MAPP ومعايير الممارسة المبنية على البراهين</div>
 </div>
 """,
     unsafe_allow_html=True,
 )
 
 # 4. شريط تعريف الحالة السريع
-col_id, col_age, col_name = st.columns([1.5, 1.5, 2])
+col_id, col_age, col_name = st.columns([1.4, 1.4, 1.8])
 with col_id:
-  case_id = st.text_input("معرّف الملف", value="4180")
+  case_id = st.text_input("رقم الملف", value="4180")
 with col_age:
   chrono_age = st.number_input("العمر (شهور)", 1, 240, 48)
 with col_name:
-  child_code = st.text_input("الاسم الرمزي للطفل", value="أ. م.")
+  child_code = st.text_input("رمز الحالة", value="أ. م.")
 
-# 5. شبكة البطاقات السريرية الثماني (تفاعلية بالكامل)
+# 5. شبكة البطاقات السريرية الثماني
 st.markdown(
-    "<p style='font-size:13px; color:#718096; margin-top:8px;"
-    " font-weight:600;'>اختاري الوحدة السريرية:</p>",
+    "<p style='font-size:13px; color:#4a5568; margin-top:8px;"
+    " font-weight:700;'>اختر الوحدة الإكلينيكية:</p>",
     unsafe_allow_html=True,
 )
 
@@ -207,7 +273,7 @@ st.divider()
 active = st.session_state.selected_tool
 st.subheader(f"الوحدة النشطة: {active} (ملف {case_id})")
 
-# الحسابات المشتركة
+# الحسابات السريرية المشتركة
 total_milestones = sum(st.session_state.scores.values())
 if total_milestones <= 25:
   dev_age = round((total_milestones / 25) * 12)
@@ -217,6 +283,47 @@ else:
   dev_age = round(30 + ((total_milestones - 75) / 95) * 18)
 clinical_gap = max(0, chrono_age - dev_age)
 total_barriers = sum(st.session_state.barriers.values())
+today_str = datetime.date.today().strftime("%Y-%m-%d")
+
+# دالة الاستدلال السريري الحتمي
+def get_clinical_findings():
+  findings = []
+  if clinical_gap >= 18:
+    findings.append(
+        f"فجوة نمائية مرتفعة ({clinical_gap} شهراً): الفرق بين العمر الزمني"
+        f" ({chrono_age} شهراً) والعمر التطوري ({dev_age} شهراً) يستوجب"
+        " برنامج تدخل سلوكي مكثف (25–30 ساعة أسبوعياً)."
+    )
+  elif clinical_gap > 0:
+    findings.append(
+        f"فجوة نمائية متوسطة ({clinical_gap} شهراً): يُوصى بتكثيف التدريب"
+        " على المهارات المحورية لسد الفجوة النمائية."
+    )
+  else:
+    findings.append(
+        "توافق نمائي جيد: مستوى الأداء الوظيفي متقارب مع العمر الزمني."
+    )
+
+  if (
+      st.session_state.scores["VP-MTS"] - st.session_state.scores["Mand"]
+  ) >= 5.0:
+    findings.append(
+        "تباين إجرائي ومهارات معزولة (Splinter Skills): تفوق ملحوظ في"
+        f" المعالجة البصرية ({st.session_state.scores['VP-MTS']}/15) مقابل"
+        f" ضعف حاد في الطلب الوظيفي ({st.session_state.scores['Mand']}/15)؛"
+        " يجب استثمار القوة البصرية كمدخل لتأسيس الطلب."
+    )
+
+  if (
+      st.session_state.barriers["التحكم التعليمي والهروب"] >= 3
+      or st.session_state.barriers["السلوكيات السلبية"] >= 3
+  ):
+    findings.append(
+        "أولوية الضبط السلوكي العاجلة: ارتفاع عوائق الهروب والسلوكيات السلبية"
+        " يُلزم بتطبيق بروتوكولات الألفة والانتظار وقبول الرفض قبل إدخال"
+        " مطالب أكاديمية."
+    )
+  return findings
 
 # =========================================================
 # الوحدة 1: تقييم VB-MAPP الشامل (16 مجالاً)
@@ -336,11 +443,14 @@ if active == "تقييم VB-MAPP الشامل":
         "16. الرياضيات (Math /5)", 0.0, 5.0, st.session_state.scores["Math"], 0.5
     )
 
-  m1, m2, m3, m4 = st.columns(4)
-  m1.metric("رصيد المعالم", f"{sum(st.session_state.scores.values())} / 170")
-  m2.metric("العمر التطوري", f"{dev_age} شهراً")
-  m3.metric("الفجوة النمائية", f"{clinical_gap} شهراً")
-  m4.metric("عبء العوائق", f"{total_barriers} / 96")
+  # عرض المؤشرات في صفين (2x2) لوضوح تام على الهاتف
+  m_r1c1, m_r1c2 = st.columns(2)
+  m_r1c1.metric("رصيد المعالم الكلي", f"{sum(st.session_state.scores.values())} / 170")
+  m_r1c2.metric("العمر التطوري التقديري", f"{dev_age} شهراً")
+
+  m_r2c1, m_r2c2 = st.columns(2)
+  m_r2c1.metric("الفجوة النمائية", f"{clinical_gap} شهراً")
+  m_r2c2.metric("عبء العوائق السلوكية", f"{total_barriers} / 96")
 
   plt.close("all")
   fig, ax = plt.subplots(figsize=(9, 6))
@@ -351,25 +461,49 @@ if active == "تقييم VB-MAPP الشامل":
   ax.axvline(10, color="#fdcb6e", linestyle="--", label="Level 2 (10)")
   ax.axvline(15, color="#6c5ce7", linestyle="--", label="Level 3 (15)")
   ax.set_xlim(0, 16.5)
-  ax.set_title(f"Case {case_id} | 16-Domain VB-MAPP Profile")
+  ax.set_title(f"Case {case_id} | 16-Domain VB-MAPP Profile ({today_str})")
   ax.legend(loc="lower right")
   st.pyplot(fig)
 
-  # تصدير Word
+  # الاستنتاج الإكلينيكي
+  findings = get_clinical_findings()
+  st.subheader("الاستنتاج الإكلينيكي وتحديد الأولويات:")
+  for f in findings:
+    st.info(f)
+
+  # تصدير Word الرسمي الموثق
   doc = Document()
-  doc.add_heading(f"تقرير التقييم السريري الشامل VB-MAPP - ملف {case_id}", 1)
-  doc.add_paragraph(
-      f"الطفل: {child_code} | العمر الزمني: {chrono_age} شهراً | العمر"
-      f" التطوري: {dev_age} شهراً | الفجوة: {clinical_gap} شهراً"
+  h = doc.add_heading(
+      f"تقرير التقييم السريري الشامل (VB-MAPP) - ملف {case_id}", 1
   )
+  h.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+  doc.add_paragraph(
+      f"تاريخ التقرير: {today_str} | رمز الحالة: {child_code} | العمر الزمني:"
+      f" {chrono_age} شهراً"
+  )
+  doc.add_paragraph(
+      f"رصيد المعالم: {sum(st.session_state.scores.values())} / 170 | العمر"
+      f" التطوري التقديري: {dev_age} شهراً | الفجوة النمائية: {clinical_gap}"
+      f" شهراً | عبء العوائق: {total_barriers} / 96"
+  )
+  doc.add_heading("الاستنتاجات الإكلينيكية والتوصيات:", 2)
+  for f in findings:
+    doc.add_paragraph(f, style="List Bullet")
+  doc.add_heading("تفصيل الدرجات عبر المجالات الـ 16:", 2)
   for k, v in st.session_state.scores.items():
     doc.add_paragraph(f"{k}: {v}", style="List Bullet")
+  doc.add_paragraph("\n---")
+  doc.add_paragraph(
+      "الاعتماد الإكلينيكي: غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169 |"
+      " QASP-S #14574). صدر هذا التقرير وفق المعايير المهنية والأخلاقية"
+      " للتحليل السلوكي التطبيقي."
+  )
   buf = io.BytesIO()
   doc.save(buf)
   st.download_button(
-      "📥 تحميل التقرير السريري الكامل (Word)",
+      "📥 تحميل التقرير السريري الرسمي الموثق (Word)",
       data=buf.getvalue(),
-      file_name=f"VBMAPP_{case_id}.docx",
+      file_name=f"VBMAPP_Official_{case_id}_{today_str}.docx",
       use_container_width=True,
   )
 
@@ -378,8 +512,8 @@ if active == "تقييم VB-MAPP الشامل":
 # =========================================================
 elif active == "تحليل العوائق الـ 24":
   st.info(
-      "قيّمي كل عائق من 0 (لا يوجد) إلى 4 (عائق شديد يعيق التعلم). الدرجات"
-      " 3 و 4 تستدعي تدخلاً فورياً."
+      "مقياس التقييم من 0 (لا يوجد عائق) إلى 4 (عائق شديد يعيق اكتساب"
+      " المهارات)."
   )
   cols = st.columns(2)
   for idx, (b_name, b_val) in enumerate(st.session_state.barriers.items()):
@@ -397,51 +531,91 @@ elif active == "تحليل العوائق الـ 24":
   if high_barriers:
     for hb, score in high_barriers.items():
       st.warning(
-          f"**{hb} ({score}/4):** يتطلب خطة تعديل سلوك وظيفية (BIP) وبروتوكول"
-          " تأسيسي قبل التوسع في الأهداف الأكاديمية."
+          f"**{hb} ({score}/4):** يتطلب خطة تدخل سلوكي وظيفي (BIP) وبروتوكول"
+          " تأسيسي قبل التوسع في المطالب المعرفية."
       )
   else:
     st.success("لا توجد عوائق سلوكية حرجة مرتفعة حالياً.")
 
 # =========================================================
-# الوحدة 3: توليد خطة التدخل الفردية (ITP) تلقائياً
+# الوحدة 3: توليد خطة التدخل الفردية (ITP) بمنطق الأولويات النمائية
 # =========================================================
 elif active == "خطة التدخل الفردية ITP":
   st.success(
-      "تم استخراج الأهداف السلوكية ذات الأولوية تلقائياً بناءً على أدنى"
-      " الدرجات في مصفوفة VB-MAPP المدخلة:"
+      "تم ترتيب الأهداف وفق التسلسل النمائي الصارم (إعطاء الأولوية للمهارات"
+      " التواصلية والتأسيسية قبل المجالات الأكاديمية):"
   )
-  # ترتيب المجالات من الأضعف للأقوى
-  sorted_domains = sorted(st.session_state.scores.items(), key=lambda x: x[1])
-  priority_domains = sorted_domains[:5]
+
+  # تصنيف المجالات لمنع القفز للأكاديمي قبل التأسيس
+  foundational_keys = [
+      "Mand",
+      "Listener",
+      "Imitation",
+      "Echoic",
+      "Play",
+      "Social",
+      "Tact",
+      "VP-MTS",
+      "Vocal",
+  ]
+  intermediate_keys = ["LRFFC", "Intraverbal", "Group", "Linguistic"]
+  academic_keys = ["Reading", "Writing", "Math"]
+
+  # اختيار المجالات ذات الأولوية حسب الجاهزية النمائية
+  candidates = [
+      (k, st.session_state.scores[k])
+      for k in foundational_keys
+      if st.session_state.scores[k] < 10.0
+  ]
+  if len(candidates) < 5:
+    candidates += [
+        (k, st.session_state.scores[k])
+        for k in intermediate_keys
+        if st.session_state.scores[k] < 8.0
+    ]
+  if total_milestones >= 75 and len(candidates) < 5:
+    candidates += [(k, st.session_state.scores[k]) for k in academic_keys]
+
+  priority_domains = sorted(candidates, key=lambda x: x[1])[:5]
 
   itp_rows = []
   for dom, sc in priority_domains:
-    goal_text = (
-        f"أن يظهر الطفل {child_code} استجابات مستقلة في مهارات ({dom}) لرفع"
-        f" رصيده من {sc} إلى {min(15.0, sc + 2.0)} نقطة بمعيار إتقان 80% خلال 3"
-        " جلسات متتالية عبر 3 معالجين."
-    )
-    itp_rows.append(
-        {"المجال المستهدف": dom, "الرصيد الحالي": sc, "الهدف السلوكي المقترح": goal_text}
-    )
+    obj_text = DOMAIN_OBJECTIVES.get(dom, "")
+    itp_rows.append({
+        "المجال المستهدف": dom,
+        "الرصيد الحالي": sc,
+        "الهدف السلوكي القابل للقياس (SMART)": obj_text,
+    })
 
   df_itp = pd.DataFrame(itp_rows)
   st.table(df_itp)
 
+  if total_milestones < 75:
+    st.caption(
+        "ملاحظة سريرية: تم تأجيل أهداف القراءة والكتابة والرياضيات تلقائياً"
+        " لعدم استيفاء الطفل متطلبات الجاهزية التواصلية واللغوية (المستوى"
+        " الأول والثاني)."
+    )
+
   doc_itp = Document()
-  doc_itp.add_heading(f"خطة التدخل الفردية (ITP) - ملف {case_id}", 1)
+  doc_itp.add_heading(
+      f"خطة التدخل الفردية (ITP) - ملف {case_id} ({today_str})", 1
+  )
   for r in itp_rows:
     doc_itp.add_heading(
         f"المجال: {r['المجال المستهدف']} (الرصيد: {r['الرصيد الحالي']})", 2
     )
-    doc_itp.add_paragraph(r["الهدف السلوكي المقترح"])
+    doc_itp.add_paragraph(r["الهدف السلوكي القابل للقياس (SMART)"])
+  doc_itp.add_paragraph(
+      "\nالاعتماد الإكلينيكي: غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169"
+      " | QASP-S #14574)."
+  )
   buf_itp = io.BytesIO()
   doc_itp.save(buf_itp)
   st.download_button(
-      "📥 تحميل خطة ITP بصيغة Word",
+      "📥 تحميل خطة ITP المعتمدة (Word)",
       data=buf_itp.getvalue(),
-      file_name=f"ITP_{case_id}.docx",
+      file_name=f"ITP_{case_id}_{today_str}.docx",
       use_container_width=True,
   )
 
@@ -476,39 +650,51 @@ elif active == "منهج كارولينا والنمو المبكر":
 # =========================================================
 elif active == "ورقة جمع البيانات DTT":
   target_skill = st.text_input(
-      "الهدف التدريبي الحالي في الجلسة", value="الطلب الوظيفي (Mand) لـ 5 معززات"
+      "الهدف التدريبي في الجلسة", value="الطلب الوظيفي (Mand) لـ 5 معززات"
   )
   prompt_level = st.selectbox(
       "مستوى التلقين المخطط",
       ["مستقل (Independent)", "تلقين لفظي جزئي", "تلقين إيمائي", "تلقين جسدي كامل"],
   )
 
-  st.markdown("**تسجيل المحاولات الفوري (اضغطي لتسجيل كل محاولة):**")
+  st.markdown("**تسجيل المحاولات الفوري:**")
   b1, b2, b3, b4 = st.columns(4)
-  if b1.button("✅ استجابة مستقلة (+)"):
+  if b1.button("✅ مستقل (+)"):
     st.session_state.trials.append("+")
   if b2.button("🟡 بتلقين (P)"):
     st.session_state.trials.append("P")
-  if b3.button("❌ استجابة خاطئة (-)"):
+  if b3.button("❌ خطأ (-)"):
     st.session_state.trials.append("-")
-  if b4.button("🔄 مسح المحاولات"):
+  if b4.button("🔄 مسح"):
     st.session_state.trials = []
 
   total_t = len(st.session_state.trials)
   if total_t > 0:
     ind_count = st.session_state.trials.count("+")
-    prompt_count = st.session_state.trials.count("P")
-    err_count = st.session_state.trials.count("-")
     mastery_pct = round((ind_count / total_t) * 100, 1)
 
-    m1, m2, m3 = st.columns(3)
+    m1, m2 = st.columns(2)
     m1.metric("إجمالي المحاولات", total_t)
-    m2.metric("نسبة الاستقلالية", f"{mastery_pct}%")
-    m3.metric(
-        "حالة الإتقان",
-        "متقن (≥80%)" if mastery_pct >= 80 else "قيد التدريب",
-    )
+    m2.metric("نسبة الاستقلالية", f"{mastery_pct}% (المعيار ≥80%)")
     st.write("سجل المحاولات:", " | ".join(st.session_state.trials))
+
+    # تصدير سجل DTT إلى Excel
+    dtt_buf = io.BytesIO()
+    df_dtt = pd.DataFrame({
+        "رقم المحاولة": list(range(1, total_t + 1)),
+        "الاستجابة": st.session_state.trials,
+        "الهدف": [target_skill] * total_t,
+        "التاريخ": [today_str] * total_t,
+        "رقم الملف": [case_id] * total_t,
+    })
+    with pd.ExcelWriter(dtt_buf, engine="openpyxl") as writer:
+      df_dtt.to_excel(writer, index=False, sheet_name="DTT_Session")
+    st.download_button(
+        "📥 تصدير سجل الجلسة (Excel)",
+        data=dtt_buf.getvalue(),
+        file_name=f"DTT_{case_id}_{today_str}.xlsx",
+        use_container_width=True,
+    )
   else:
     st.caption("لم يتم تسجيل أي محاولات في هذه الجلسة بعد.")
 
@@ -559,12 +745,14 @@ elif active == "البروتوكولات التأسيسية":
 # الوحدة 7: لوحة مؤشرات الأداء السريري (BI Dashboard)
 # =========================================================
 elif active == "لوحة مؤشرات الأداء BI":
-  m1, m2, m3 = st.columns(3)
+  m1, m2 = st.columns(2)
   m1.metric("نسبة الإنجاز الكلية", f"{round((total_milestones/170)*100, 1)}%")
-  m2.metric("مؤشر كثافة التدخل الموصى به", "25 - 30 ساعة/أسبوع" if clinical_gap >= 18 else "15 - 20 ساعة/أسبوع")
-  m3.metric("نسبة العوائق السلوكية", f"{round((total_barriers/96)*100, 1)}%")
+  m2.metric("نسبة العوائق السلوكية", f"{round((total_barriers/96)*100, 1)}%")
+  st.metric(
+      "كثافة التدخل السريري الموصى بها",
+      "25 - 30 ساعة/أسبوع" if clinical_gap >= 18 else "15 - 20 ساعة/أسبوع",
+  )
 
-  # توزيع النقاط حسب المستويات
   lvl_data = pd.DataFrame({
       "المجال": list(st.session_state.scores.keys()),
       "الدرجة المحققة": list(st.session_state.scores.values()),
@@ -575,18 +763,27 @@ elif active == "لوحة مؤشرات الأداء BI":
 # الوحدة 8: تقرير ولي الأمر المبسط (Family Report)
 # =========================================================
 elif active == "تقرير ولي الأمر المبسط":
-  strongest = sorted(st.session_state.scores.items(), key=lambda x: x[1], reverse=True)[:3]
-  weakest = sorted(st.session_state.scores.items(), key=lambda x: x[1])[:3]
+  strongest = sorted(
+      st.session_state.scores.items(), key=lambda x: x[1], reverse=True
+  )[:3]
+  weakest = sorted(
+      [
+          (k, v)
+          for k, v in st.session_state.scores.items()
+          if k in ["Mand", "Listener", "Social", "Play", "Tact", "Imitation"]
+      ],
+      key=lambda x: x[1],
+  )[:3]
 
   report_text = f"""
 عزيزي ولي أمر الطفل ({child_code})، تحية طيبة وبعد،
 
-بناءً على التقييم السلوكي الشامل الذي أُجري للطفل (عمره الزمني {chrono_age} شهراً)، يسرنا مشاركتكم ملخص نقاط القوة وأولويات المرحلة القادمة بلغة واضحة:
+بناءً على التقييم السلوكي الشامل الذي أُجري للطفل بتاريخ {today_str} (العمر الزمني: {chrono_age} شهراً)، نشارككم ملخص نقاط القوة وأولويات المرحلة القادمة:
 
 1. أبرز نقاط القوة لدى طفلكم حالياً:
-يُظهر الطفل تميزاً واضحاً في مهارات ({strongest[0][0]})، ({strongest[1][0]})، و({strongest[2][0]})، وهي مهارات نعتمد عليها كركيزة أساسية لتطوير تواصله وتفاعله اليومي.
+يُظهر الطفل تميزاً واضحاً في مهارات ({strongest[0][0]})، ({strongest[1][0]})، و({strongest[2][0]})، وهي مهارات نعتمد عليها كركيزة أساسية لتطوير تواصله اليومي.
 
-2. المهارات التي سنركز عليها في المنزل والمركز:
+2. المهارات التأسيسية التي سنركز عليها في المركز والمنزل:
 سنعمل معاً خلال الفترة القادمة على تنمية مهارات ({weakest[0][0]})، ({weakest[1][0]})، و({weakest[2][0]}) لمساعدة الطفل على التعبير عن احتياجاته باستقلالية أكبر.
 
 3. دور الأسرة الداعم في المنزل:
@@ -594,6 +791,10 @@ elif active == "تقرير ولي الأمر المبسط":
 * الحفاظ على روتين يومي هادئ وتعزيز محاولات التواصل الإيجابية فوراً.
 
 مع خالص التقدير،
-غادة فيصل – محلل سلوك دولي معتمد (IBA & QASP-S)
+غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)
 """
-  st.text_area("نص التقرير الجاهز للنسخ أو الإرسال عبر واتساب:", value=report_text.strip(), height=320)
+  st.text_area(
+      "نص التقرير الجاهز للنسخ أو الإرسال عبر واتساب:",
+      value=report_text.strip(),
+      height=340,
+  )
