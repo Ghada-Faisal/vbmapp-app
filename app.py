@@ -47,10 +47,11 @@ html, body, [data-testid="stAppViewContainer"] {
     margin-bottom: 8px;
 }
 .hero-title {
-    font-size: 26px;
+    font-size: 25px;
     font-weight: 800;
     color: #1a202c;
     margin: 4px 0;
+    line-height: 1.4;
 }
 .hero-desc {
     color: #4a5568;
@@ -246,12 +247,12 @@ DOMAIN_OBJECTIVES = {
     ),
 }
 
-# 3. الترويسة المركزية الموثقة
+# 3. الترويسة المركزية الموثقة بالعنوان المدمج
 st.markdown(
     """
-<div class="hero-section">
+<div class="hero-section" dir="rtl">
     <div class="hero-badge">نظام التقييم والتخطيط السلوكي المعتمد • إشراف: غادة فيصل (IBA #108739169 | QASP-S #14574)</div>
-    <div class="hero-title">منصة التحليل السلوكي التطبيقي</div>
+    <div class="hero-title">نظام الاستدلال السلوكي وتخطيط برامج التدخل الإكلينيكي</div>
     <div class="hero-desc">استدلال سريري حتمي، مقارنة قبلية وبعدية، وأرشفة ذكية لملفات الحالات</div>
 </div>
 """,
@@ -277,10 +278,11 @@ case_id = st.session_state.case_id
 chrono_age = st.session_state.chrono_age
 child_code = st.session_state.child_code
 
-# 5. شبكة البطاقات السريرية الثماني (محدّثة لتشمل الأرشيف والمقارنة)
+# 5. شبكة البطاقات السريرية الثماني مع ضبط المحاذاة اليمينية الصريحة للعنوان الفرعي
 st.markdown(
-    "<p style='font-size:13px; color:#4a5568; margin-top:8px;"
-    " font-weight:700;'>اختر الوحدة الإكلينيكية:</p>",
+    "<div dir='rtl' style='text-align: right; width: 100%; font-size: 14px;"
+    " color: #2d3748; margin-top: 12px; margin-bottom: 6px;"
+    " font-weight: 700;'>اختر الوحدة الإكلينيكية:</div>",
     unsafe_allow_html=True,
 )
 
@@ -595,7 +597,6 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
         st.session_state.pre_barriers_total,
     )
 
-  # حسابات الفروق
   delta_pts = round(total_milestones - pre_total_milestones, 1)
   delta_age = dev_age - pre_dev_age
   delta_barriers = total_barriers - st.session_state.pre_barriers_total
@@ -624,7 +625,6 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
       f"{round((delta_pts / max(1, pre_total_milestones)) * 100, 1)}%",
   )
 
-  # رسم بياني مزدوج للمقارنة القبلية والبعدية
   plt.close("all")
   fig_cmp, ax_cmp = plt.subplots(figsize=(9, 7))
   domains_list = list(st.session_state.scores.keys())[::-1]
@@ -656,7 +656,6 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
   ax_cmp.grid(axis="x", linestyle=":", alpha=0.6)
   st.pyplot(fig_cmp)
 
-  # تقرير مقارنة Word
   doc_cmp = Document()
   doc_cmp.add_heading(
       f"تقرير قياس الأثر والمقارنة القبلية والبعدية - ملف {case_id}", 1
@@ -782,7 +781,6 @@ elif active == "أرشفة واسترجاع ملف الحالة":
       " دون الحاجة لإعادة إدخال الدرجات يدوياً."
   )
 
-  # 1. تصدير ملف الحالة
   case_payload = {
       "version": "G-Ai-VBMAPP-v3",
       "date_saved": today_str,
@@ -807,7 +805,6 @@ elif active == "أرشفة واسترجاع ملف الحالة":
 
   st.divider()
 
-  # 2. استرجاع ملف حالة محفوظ
   st.subheader("استرجاع ملف حالة محفوظ سابقاً:")
   uploaded_case = st.file_uploader(
       "ارفعي ملف الحالة (.json) الذي تم حفظه مسبقاً:", type=["json"]
@@ -837,7 +834,7 @@ elif active == "أرشفة واسترجاع ملف الحالة":
             f" بتاريخ {loaded_data.get('date_saved')} بنجاح!"
         )
         st.rerun()
-    except Exception as e:
+    except Exception:
       st.error(
           "تعذر قراءة الملف؛ يرجى التأكد من رفع ملف حالة صادر من المنصة بصيغة"
           " JSON."
