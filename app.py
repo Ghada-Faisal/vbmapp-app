@@ -11,133 +11,193 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 # 1. إعداد الصفحة باسم المشروع (حَلْقَة)
 st.set_page_config(
     page_title="حَلْقَة | نظام الاستدلال السلوكي والتخطيط الإكلينيكي",
-    page_icon="⭕",
+    page_icon="◈",
     layout="centered",
     initial_sidebar_state="collapsed",
 )
 
-# 2. تنسيقات CSS فخمة (Deep Teal & Warm Alabaster + Burnished Bronze)
+# 2. نظام التصميم المؤسسي العلمي (Swiss Clinical Precision: Oxford Navy + Alabaster + Muted Gold)
 st.markdown(
     """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
 
-html, body, [data-testid="stAppViewContainer"] {
-    direction: RTL;
-    text-align: right;
-    font-family: 'Cairo', sans-serif;
-    background-color: #F6F5F2;
-    color: #1F2421;
+/* فرض الاتجاه اليميني الصارم والخط العربي على جميع مكونات المنصة */
+html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+    direction: RTL !important;
+    text-align: right !important;
+    font-family: 'Cairo', sans-serif !important;
+    background-color: #F4F6F8 !important;
+    color: #0F172A !important;
 }
 
 #MainMenu, footer, header {visibility: hidden;}
 
+/* ضبط اتجاهات التسميات والعناوين */
+label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {
+    direction: RTL !important;
+    text-align: right !important;
+    font-family: 'Cairo', sans-serif !important;
+    color: #0B253A !important;
+}
+
+/* البطاقة الرئيسية للترويسة (Hero Card) */
 .hero-section {
-    text-align: center;
-    padding: 22px 16px 18px 16px;
-    background: linear-gradient(180deg, #FFFFFF 0%, #FBF9F5 100%);
-    border: 1px solid #E3DDD3;
-    border-radius: 20px;
-    box-shadow: 0 6px 20px rgba(20, 54, 56, 0.04);
-    margin-bottom: 18px;
+    text-align: center !important;
+    padding: 26px 20px 22px 20px;
+    background: linear-gradient(145deg, #0B253A 0%, #133854 100%);
+    border: 1px solid #1E496B;
+    border-bottom: 4px solid #B48A3E;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(11, 37, 58, 0.12);
+    margin-bottom: 20px;
 }
 .hero-badge {
     display: inline-block;
-    background-color: #F4EFE6;
-    color: #7D5E36;
-    border: 1px solid #DFD3C3;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #E2C07D;
+    border: 1px solid rgba(226, 192, 125, 0.35);
     padding: 5px 16px;
     border-radius: 50px;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: 0.2px;
 }
 .hero-brand {
-    font-size: 38px;
+    font-size: 40px;
     font-weight: 800;
-    color: #143638;
-    margin: 2px 0;
+    color: #FFFFFF !important;
+    margin: 0;
     letter-spacing: -0.5px;
 }
 .hero-title {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 700;
-    color: #2C3531;
-    margin: 4px 0 8px 0;
-    line-height: 1.4;
+    color: #E2E8F0 !important;
+    margin: 6px 0 8px 0;
+    line-height: 1.45;
 }
 .hero-desc {
-    color: #636B67;
-    font-size: 13.5px;
-    margin-bottom: 4px;
+    color: #94A3B8 !important;
+    font-size: 13px;
+    margin: 0;
 }
 
-/* أزرار البطاقات الاحترافية */
+/* ضبط حقول الإدخال (Text & Number Inputs) لمنع تباعد الأزرار */
+[data-baseweb="input"], [data-baseweb="base-input"] {
+    background-color: #FFFFFF !important;
+    border-radius: 10px !important;
+    border: 1px solid #CBD5E1 !important;
+    direction: LTR !important; /* ضبط أزرار الزيادة والنقصان هندسياً */
+}
+[data-baseweb="input"] input {
+    text-align: right !important;
+    font-family: 'Cairo', sans-serif !important;
+    font-weight: 700 !important;
+    color: #0B253A !important;
+    padding-right: 12px !important;
+}
+[data-baseweb="input"]:focus-within {
+    border-color: #0B253A !important;
+    box-shadow: 0 0 0 2px rgba(11, 37, 58, 0.12) !important;
+}
+
+/* أزرار الوحدات الإكلينيكية (تصميم مؤسسي نظيف بدون إيموجي) */
 div.stButton > button {
     width: 100%;
-    border-radius: 14px;
-    border: 1px solid #DCD6CC;
-    background-color: #FFFFFF;
-    color: #143638;
-    padding: 13px 6px;
-    font-size: 13px;
-    font-weight: 700;
-    transition: all 0.22s ease;
-    box-shadow: 0 2px 6px rgba(20, 54, 56, 0.03);
-    min-height: 68px;
+    border-radius: 12px !important;
+    border: 1px solid #CBD5E1 !important;
+    background-color: #FFFFFF !important;
+    color: #0B253A !important;
+    padding: 12px 6px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.03) !important;
+    min-height: 64px !important;
+    line-height: 1.45 !important;
 }
 div.stButton > button:hover, div.stButton > button:focus {
-    border-color: #9E7B4F;
-    background-color: #143638;
-    color: #FBF9F5;
-    box-shadow: 0 6px 14px rgba(20, 54, 56, 0.14);
+    border-color: #B48A3E !important;
+    background-color: #0B253A !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(11, 37, 58, 0.15) !important;
 }
 
-/* أزرار التحميل */
+/* أزرار التحميل الرسمية */
 div.stDownloadButton > button {
-    background-color: #143638 !important;
-    color: #FBF9F5 !important;
-    border: 1px solid #9E7B4F !important;
+    background-color: #0B253A !important;
+    color: #FFFFFF !important;
+    border: 1px solid #B48A3E !important;
     border-radius: 12px !important;
     font-weight: 700 !important;
-    padding: 12px 16px !important;
+    font-size: 14px !important;
+    padding: 13px 18px !important;
+    box-shadow: 0 4px 12px rgba(11, 37, 58, 0.14) !important;
 }
 div.stDownloadButton > button:hover {
-    background-color: #1E4D50 !important;
-    border-color: #B89362 !important;
+    background-color: #163B59 !important;
+    border-color: #D4AF37 !important;
 }
 
-/* بطاقات المؤشرات */
+/* بطاقات المؤشرات الإكلينيكية (Metrics) */
 [data-testid="stMetric"] {
-    background-color: #FFFFFF;
-    border: 1px solid #E3DDD3;
-    border-right: 4px solid #143638;
-    padding: 14px 16px;
-    border-radius: 14px;
-    box-shadow: 0 2px 8px rgba(20, 54, 56, 0.03);
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-right: 4px solid #0B253A !important;
+    padding: 14px 16px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02) !important;
 }
-[data-testid="stMetricLabel"] {
-    color: #636B67 !important;
-    font-weight: 600 !important;
+[data-testid="stMetricLabel"] p {
+    color: #475569 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
 }
 [data-testid="stMetricValue"] {
-    color: #143638 !important;
+    color: #0B253A !important;
     font-weight: 800 !important;
+    font-size: 26px !important;
 }
 
-/* التبويبات */
+/* التبويبات وإلغاء اللون الأحمر الافتراضي لـ Streamlit */
+[data-baseweb="tab-list"] {
+    direction: RTL !important;
+    gap: 8px;
+    border-bottom: 1px solid #CBD5E1 !important;
+}
 button[data-baseweb="tab"] {
     font-family: 'Cairo', sans-serif !important;
     font-weight: 700 !important;
-    color: #5A625E !important;
+    font-size: 13.5px !important;
+    color: #64748B !important;
+    background-color: transparent !important;
 }
 button[data-baseweb="tab"][aria-selected="true"] {
-    color: #143638 !important;
-    border-bottom-color: #9E7B4F !important;
+    color: #0B253A !important;
+}
+[data-baseweb="tab-highlight"] {
+    background-color: #B48A3E !important;
+    height: 3px !important;
 }
 
+/* الجداول والتنبيهات */
+[data-testid="stTable"] {
+    direction: RTL !important;
+    background-color: #FFFFFF !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    border: 1px solid #E2E8F0 !important;
+}
+th, td {
+    text-align: right !important;
+    font-family: 'Cairo', sans-serif !important;
+}
 hr {
-    border-color: #E3DDD3 !important;
+    border-color: #CBD5E1 !important;
+    margin: 18px 0 !important;
 }
 </style>
 """,
@@ -299,7 +359,7 @@ DOMAIN_OBJECTIVES = {
     ),
 }
 
-# 3. الترويسة المركزية الموثقة باسم مشروع (حَلْقَة)
+# 3. الترويسة المؤسسية الفخمة لمنظومة (حَلْقَة)
 st.markdown(
     """
 <div class="hero-section" dir="rtl">
@@ -331,46 +391,46 @@ case_id = st.session_state.case_id
 chrono_age = st.session_state.chrono_age
 child_code = st.session_state.child_code
 
-# 5. شبكة البطاقات السريرية الثماني
+# 5. شبكة الوحدات الإكلينيكية الثماني (أيقونات هندسية موحدة الهوية)
 st.markdown(
     "<div dir='rtl' style='text-align: right; width: 100%; font-size: 14px;"
-    " color: #143638; margin-top: 12px; margin-bottom: 6px;"
+    " color: #0B253A; margin-top: 14px; margin-bottom: 8px;"
     " font-weight: 800;'>اختر الوحدة الإكلينيكية:</div>",
     unsafe_allow_html=True,
 )
 
 r1c1, r1c2, r1c3, r1c4 = st.columns(4)
 with r1c1:
-  if st.button("📊\nتقييم VB-MAPP"):
+  if st.button("◈\nتقييم VB-MAPP"):
     st.session_state.selected_tool = "تقييم VB-MAPP الشامل"
 with r1c2:
-  if st.button("⚖️\nقبلي / بعدي"):
+  if st.button("⇄\nقبلي / بعدي"):
     st.session_state.selected_tool = "المقارنة القبلية والبعدية (Pre/Post)"
 with r1c3:
-  if st.button("🎯\nخطة ITP فردية"):
+  if st.button("◎\nخطة ITP فردية"):
     st.session_state.selected_tool = "خطة التدخل الفردية ITP"
 with r1c4:
-  if st.button("💾\nحفظ / استرجاع"):
+  if st.button("◫\nحفظ / استرجاع"):
     st.session_state.selected_tool = "أرشفة واسترجاع ملف الحالة"
 
 r2c1, r2c2, r2c3, r2c4 = st.columns(4)
 with r2c1:
-  if st.button("🚧\nتحليل العوائق"):
+  if st.button("▣\nتحليل العوائق"):
     st.session_state.selected_tool = "تحليل العوائق الـ 24"
 with r2c2:
-  if st.button("📋\nورقة بيانات"):
+  if st.button("◩\nورقة بيانات"):
     st.session_state.selected_tool = "ورقة جمع البيانات DTT"
 with r2c3:
-  if st.button("🛡️\nبروتوكولات"):
+  if st.button("❖\nبروتوكولات"):
     st.session_state.selected_tool = "البروتوكولات التأسيسية"
 with r2c4:
-  if st.button("📑\nتقرير الأسرة"):
+  if st.button("▤\nتقرير الأسرة"):
     st.session_state.selected_tool = "تقرير ولي الأمر المبسط"
 
 st.divider()
 active = st.session_state.selected_tool
 st.markdown(
-    f"<h3 style='color:#143638; font-weight:800;'>الوحدة النشطة: {active} (ملف {case_id})</h3>",
+    f"<h3 style='color:#0B253A; font-weight:800; text-align:right;'>الوحدة النشطة: {active} (ملف {case_id})</h3>",
     unsafe_allow_html=True,
 )
 
@@ -559,34 +619,36 @@ if active == "تقييم VB-MAPP الشامل":
   plt.close("all")
   fig, ax = plt.subplots(figsize=(9, 6))
   fig.patch.set_facecolor("#FFFFFF")
-  ax.set_facecolor("#FBF9F5")
+  ax.set_facecolor("#F8FAFC")
   labels = list(st.session_state.scores.keys())[::-1]
   vals = [st.session_state.scores[k] for k in labels]
-  ax.barh(labels, vals, color="#143638", height=0.62)
-  ax.axvline(5, color="#9E7B4F", linestyle="--", linewidth=1.2, label="Level 1 (5)")
-  ax.axvline(10, color="#3D6B5E", linestyle="--", linewidth=1.2, label="Level 2 (10)")
-  ax.axvline(15, color="#7D5E36", linestyle="-.", linewidth=1.2, label="Level 3 (15)")
+  ax.barh(labels, vals, color="#0B253A", height=0.62)
+  ax.axvline(5, color="#B48A3E", linestyle="--", linewidth=1.2, label="Level 1 (5)")
+  ax.axvline(10, color="#0E7490", linestyle="--", linewidth=1.2, label="Level 2 (10)")
+  ax.axvline(15, color="#475569", linestyle="-.", linewidth=1.2, label="Level 3 (15)")
   ax.set_xlim(0, 16.5)
   ax.spines["top"].set_visible(False)
   ax.spines["right"].set_visible(False)
-  ax.spines["left"].set_color("#DCD6CC")
-  ax.spines["bottom"].set_color("#DCD6CC")
+  ax.spines["left"].set_color("#CBD5E1")
+  ax.spines["bottom"].set_color("#CBD5E1")
+  ax.tick_params(colors="#1E293B", labelsize=9.5)
   ax.set_title(
-      f"Halqa System | Case {case_id} VB-MAPP Profile ({today_str})",
-      color="#143638",
+      f"Halqa Clinical Engine | Case {case_id} VB-MAPP Profile ({today_str})",
+      color="#0B253A",
       fontweight="bold",
+      pad=12,
   )
-  ax.legend(loc="lower right", facecolor="#FFFFFF", edgecolor="#DCD6CC")
+  ax.legend(loc="lower right", facecolor="#FFFFFF", edgecolor="#CBD5E1")
   st.pyplot(fig)
 
   findings = get_clinical_findings()
   st.markdown(
-      "<h4 style='color:#143638; font-weight:800;'>الاستنتاج الإكلينيكي وتحديد الأولويات:</h4>",
+      "<h4 style='color:#0B253A; font-weight:800; text-align:right; margin-top:14px;'>الاستنتاج الإكلينيكي وتحديد الأولويات:</h4>",
       unsafe_allow_html=True,
   )
   for f in findings:
     st.markdown(
-        f"<div style='background:#FFFFFF; border:1px solid #DFD3C3; border-right:4px solid #9E7B4F; padding:12px 14px; border-radius:12px; margin-bottom:8px; color:#1F2421; font-size:14px;'>{f}</div>",
+        f"<div dir='rtl' style='background:#FFFFFF; border:1px solid #CBD5E1; border-right:4px solid #B48A3E; padding:13px 15px; border-radius:10px; margin-bottom:9px; color:#0F172A; font-size:14px; line-height:1.6;'>{f}</div>",
         unsafe_allow_html=True,
     )
 
@@ -700,7 +762,7 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
   plt.close("all")
   fig_cmp, ax_cmp = plt.subplots(figsize=(9, 7))
   fig_cmp.patch.set_facecolor("#FFFFFF")
-  ax_cmp.set_facecolor("#FBF9F5")
+  ax_cmp.set_facecolor("#F8FAFC")
   domains_list = list(st.session_state.scores.keys())[::-1]
   y_pos = np.arange(len(domains_list))
   pre_vals = [st.session_state.pre_scores[k] for k in domains_list]
@@ -710,14 +772,14 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
       y_pos - 0.18,
       pre_vals,
       height=0.36,
-      color="#B5AFA6",
+      color="#94A3B8",
       label="Pre-Assessment (القبلي)",
   )
   ax_cmp.barh(
       y_pos + 0.18,
       post_vals,
       height=0.36,
-      color="#143638",
+      color="#0B253A",
       label="Post-Assessment (البعدي)",
   )
   ax_cmp.set_yticks(y_pos)
@@ -726,11 +788,11 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
   ax_cmp.spines["top"].set_visible(False)
   ax_cmp.spines["right"].set_visible(False)
   ax_cmp.set_title(
-      f"Halqa System | Case {case_id} Pre vs. Post Comparison ({today_str})",
-      color="#143638",
+      f"Halqa Clinical Engine | Case {case_id} Pre vs. Post ({today_str})",
+      color="#0B253A",
       fontweight="bold",
   )
-  ax_cmp.legend(loc="lower right", facecolor="#FFFFFF", edgecolor="#DCD6CC")
+  ax_cmp.legend(loc="lower right", facecolor="#FFFFFF", edgecolor="#CBD5E1")
   ax_cmp.grid(axis="x", linestyle=":", alpha=0.6)
   st.pyplot(fig_cmp)
 
@@ -874,7 +936,7 @@ elif active == "أرشفة واسترجاع ملف الحالة":
   json_str = json.dumps(case_payload, ensure_ascii=False, indent=2)
 
   st.download_button(
-      label=f"💾 حفظ وتنزيل ملف الحالة رقم ({case_id}) للاسترجاع مستقبلاً",
+      label=f"◫ حفظ وتنزيل ملف الحالة رقم ({case_id}) للاسترجاع مستقبلاً",
       data=json_str.encode("utf-8"),
       file_name=f"Halqa_Case_{case_id}_{today_str}.json",
       mime="application/json",
@@ -890,7 +952,7 @@ elif active == "أرشفة واسترجاع ملف الحالة":
   if uploaded_case is not None:
     try:
       loaded_data = json.load(uploaded_case)
-      if st.button("✅ تحميل البيانات إلى النظام الآن"):
+      if st.button("◈ تحميل البيانات إلى النظام الآن"):
         st.session_state.case_id = loaded_data.get("case_id", "4180")
         st.session_state.chrono_age = loaded_data.get("chrono_age", 48)
         st.session_state.child_code = loaded_data.get("child_code", "أ. م.")
@@ -962,13 +1024,13 @@ elif active == "ورقة جمع البيانات DTT":
 
   st.markdown("**تسجيل المحاولات الفوري:**")
   b1, b2, b3, b4 = st.columns(4)
-  if b1.button("✅ مستقل (+)"):
+  if b1.button("◈ مستقل (+)"):
     st.session_state.trials.append("+")
-  if b2.button("🟡 بتلقين (P)"):
+  if b2.button("◎ بتلقين (P)"):
     st.session_state.trials.append("P")
-  if b3.button("❌ خطأ (-)"):
+  if b3.button("▣ خطأ (-)"):
     st.session_state.trials.append("-")
-  if b4.button("🔄 مسح"):
+  if b4.button("⇄ مسح"):
     st.session_state.trials = []
 
   total_t = len(st.session_state.trials)
