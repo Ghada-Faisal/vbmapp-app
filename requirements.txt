@@ -1,2 +1,6 @@
 streamlit
-google-genai
+matplotlib
+numpy
+pandas
+openpyxl
+python-docx
