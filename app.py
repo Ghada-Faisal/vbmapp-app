@@ -1,12 +1,15 @@
+import base64
 import datetime
 import io
 import json
+import os
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import streamlit as st
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.shared import Inches
 
 # 1. إعداد الصفحة باسم المشروع (حَلْقَة)
 st.set_page_config(
@@ -16,13 +19,22 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
+# دالة مساعدة لتحميل الشعار وتحويله لصيغة Base64 لعرضه بسلاسة في HTML
+def get_logo_base64():
+  for fname in ["logo.png", "logo.jpg", "logo.jpeg"]:
+    if os.path.exists(fname):
+      with open(fname, "rb") as f:
+        return base64.b64encode(f.read()).decode(), fname
+  return None, None
+
+logo_b64, logo_filename = get_logo_base64()
+
 # 2. نظام التصميم المؤسسي العلمي (Swiss Clinical Precision: Oxford Navy + Alabaster + Muted Gold)
 st.markdown(
     """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
 
-/* فرض الاتجاه اليميني الصارم والخط العربي على جميع مكونات المنصة */
 html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
     direction: RTL !important;
     text-align: right !important;
@@ -33,7 +45,6 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
 
 #MainMenu, footer, header {visibility: hidden;}
 
-/* ضبط اتجاهات التسميات والعناوين */
 label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {
     direction: RTL !important;
     text-align: right !important;
@@ -44,13 +55,28 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {
 /* البطاقة الرئيسية للترويسة (Hero Card) */
 .hero-section {
     text-align: center !important;
-    padding: 26px 20px 22px 20px;
+    padding: 24px 20px 22px 20px;
     background: linear-gradient(145deg, #0B253A 0%, #133854 100%);
     border: 1px solid #1E496B;
     border-bottom: 4px solid #B48A3E;
     border-radius: 18px;
     box-shadow: 0 10px 25px rgba(11, 37, 58, 0.12);
     margin-bottom: 20px;
+}
+.hero-logo-box {
+    display: inline-block;
+    background-color: #F4F6F8;
+    padding: 10px 18px;
+    border-radius: 14px;
+    border: 1.5px solid #B48A3E;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.hero-logo-box img {
+    max-height: 82px;
+    width: auto;
+    display: block;
+    margin: 0 auto;
 }
 .hero-badge {
     display: inline-block;
@@ -61,11 +87,11 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {
     border-radius: 50px;
     font-size: 11.5px;
     font-weight: 600;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     letter-spacing: 0.2px;
 }
 .hero-brand {
-    font-size: 40px;
+    font-size: 38px;
     font-weight: 800;
     color: #FFFFFF !important;
     margin: 0;
@@ -84,12 +110,12 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {
     margin: 0;
 }
 
-/* ضبط حقول الإدخال (Text & Number Inputs) لمنع تباعد الأزرار */
+/* ضبط حقول الإدخال */
 [data-baseweb="input"], [data-baseweb="base-input"] {
     background-color: #FFFFFF !important;
     border-radius: 10px !important;
     border: 1px solid #CBD5E1 !important;
-    direction: LTR !important; /* ضبط أزرار الزيادة والنقصان هندسياً */
+    direction: LTR !important;
 }
 [data-baseweb="input"] input {
     text-align: right !important;
@@ -103,7 +129,7 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {
     box-shadow: 0 0 0 2px rgba(11, 37, 58, 0.12) !important;
 }
 
-/* أزرار الوحدات الإكلينيكية (تصميم مؤسسي نظيف بدون إيموجي) */
+/* أزرار الوحدات الإكلينيكية */
 div.stButton > button {
     width: 100%;
     border-radius: 12px !important;
@@ -142,7 +168,7 @@ div.stDownloadButton > button:hover {
     border-color: #D4AF37 !important;
 }
 
-/* بطاقات المؤشرات الإكلينيكية (Metrics) */
+/* بطاقات المؤشرات الإكلينيكية */
 [data-testid="stMetric"] {
     background-color: #FFFFFF !important;
     border: 1px solid #E2E8F0 !important;
@@ -162,7 +188,7 @@ div.stDownloadButton > button:hover {
     font-size: 26px !important;
 }
 
-/* التبويبات وإلغاء اللون الأحمر الافتراضي لـ Streamlit */
+/* التبويبات */
 [data-baseweb="tab-list"] {
     direction: RTL !important;
     gap: 8px;
@@ -183,7 +209,6 @@ button[data-baseweb="tab"][aria-selected="true"] {
     height: 3px !important;
 }
 
-/* الجداول والتنبيهات */
 [data-testid="stTable"] {
     direction: RTL !important;
     background-color: #FFFFFF !important;
@@ -359,11 +384,19 @@ DOMAIN_OBJECTIVES = {
     ),
 }
 
-# 3. الترويسة المؤسسية الفخمة لمنظومة (حَلْقَة)
+# 3. الترويسة المؤسسية الفخمة المدمجة مع الشعار
+logo_html = (
+    f'<div class="hero-logo-box"><img src="data:image/png;base64,{logo_b64}"'
+    ' alt="Halqa Logo"></div>'
+    if logo_b64
+    else ""
+)
+
 st.markdown(
-    """
+    f"""
 <div class="hero-section" dir="rtl">
-    <div class="hero-badge">إشراف إكلينيكي: غادة فيصل • محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)</div>
+    {logo_html}
+    <div><span class="hero-badge">إشراف إكلينيكي: غادة فيصل • محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)</span></div>
     <div class="hero-brand">حَلْقَة</div>
     <div class="hero-title">نظام الاستدلال السلوكي وتخطيط برامج التدخل الإكلينيكي</div>
     <div class="hero-desc">منظومة سريرية متكاملة للتقييم، المقارنة القبلية والبعدية، وأرشفة ملفات الحالات</div>
@@ -391,7 +424,7 @@ case_id = st.session_state.case_id
 chrono_age = st.session_state.chrono_age
 child_code = st.session_state.child_code
 
-# 5. شبكة الوحدات الإكلينيكية الثماني (أيقونات هندسية موحدة الهوية)
+# 5. شبكة الوحدات الإكلينيكية الثماني
 st.markdown(
     "<div dir='rtl' style='text-align: right; width: 100%; font-size: 14px;"
     " color: #0B253A; margin-top: 14px; margin-bottom: 8px;"
@@ -489,6 +522,18 @@ def get_clinical_findings():
         " مطالب أكاديمية."
     )
   return findings
+
+# دالة لإضافة ترويسة الشعار في تقارير Word
+def init_official_doc(title_text):
+  doc = Document()
+  if logo_filename and os.path.exists(logo_filename):
+    p_logo = doc.add_paragraph()
+    p_logo.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run_logo = p_logo.add_run()
+    run_logo.add_picture(logo_filename, width=Inches(1.6))
+  h = doc.add_heading(title_text, 1)
+  h.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+  return doc
 
 # =========================================================
 # الوحدة 1: تقييم VB-MAPP الشامل (16 مجالاً)
@@ -652,11 +697,9 @@ if active == "تقييم VB-MAPP الشامل":
         unsafe_allow_html=True,
     )
 
-  doc = Document()
-  h = doc.add_heading(
-      f"منظومة حَلْقَة | تقرير التقييم السريري الشامل (VB-MAPP) - ملف {case_id}", 1
+  doc = init_official_doc(
+      f"منظومة حَلْقَة | تقرير التقييم السريري الشامل (VB-MAPP) - ملف {case_id}"
   )
-  h.alignment = WD_ALIGN_PARAGRAPH.RIGHT
   doc.add_paragraph(
       f"تاريخ التقرير: {today_str} | رمز الحالة: {child_code} | العمر الزمني:"
       f" {chrono_age} شهراً"
@@ -796,9 +839,8 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
   ax_cmp.grid(axis="x", linestyle=":", alpha=0.6)
   st.pyplot(fig_cmp)
 
-  doc_cmp = Document()
-  doc_cmp.add_heading(
-      f"منظومة حَلْقَة | تقرير قياس الأثر والمقارنة القبلية والبعدية - ملف {case_id}", 1
+  doc_cmp = init_official_doc(
+      f"منظومة حَلْقَة | تقرير قياس الأثر والمقارنة القبلية والبعدية - ملف {case_id}"
   )
   doc_cmp.add_paragraph(
       f"التاريخ: {today_str} | رمز الحالة: {child_code} | العمر الزمني:"
@@ -890,9 +932,8 @@ elif active == "خطة التدخل الفردية ITP":
         " لعدم استيفاء الطفل متطلبات الجاهزية التواصلية واللغوية."
     )
 
-  doc_itp = Document()
-  doc_itp.add_heading(
-      f"منظومة حَلْقَة | خطة التدخل الفردية (ITP) - ملف {case_id} ({today_str})", 1
+  doc_itp = init_official_doc(
+      f"منظومة حَلْقَة | خطة التدخل الفردية (ITP) - ملف {case_id} ({today_str})"
   )
   for r in itp_rows:
     doc_itp.add_heading(
