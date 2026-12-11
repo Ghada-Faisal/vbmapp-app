@@ -8,15 +8,15 @@ import streamlit as st
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 
-# 1. إعداد الصفحة
+# 1. إعداد الصفحة باسم المشروع (حَلْقَة)
 st.set_page_config(
-    page_title="G-Ai VBMAPP Clinical System",
-    page_icon="🧠",
+    page_title="حَلْقَة | نظام الاستدلال السلوكي والتخطيط الإكلينيكي",
+    page_icon="⭕",
     layout="centered",
     initial_sidebar_state="collapsed",
 )
 
-# 2. تنسيقات CSS متجاوبة للهاتف وتفرض RTL
+# 2. تنسيقات CSS فخمة (Deep Teal & Warm Alabaster + Burnished Bronze)
 st.markdown(
     """
 <style>
@@ -26,66 +26,118 @@ html, body, [data-testid="stAppViewContainer"] {
     direction: RTL;
     text-align: right;
     font-family: 'Cairo', sans-serif;
-    background-color: #f8f9fa;
+    background-color: #F6F5F2;
+    color: #1F2421;
 }
 
 #MainMenu, footer, header {visibility: hidden;}
 
 .hero-section {
     text-align: center;
-    padding: 15px 0 8px 0;
+    padding: 22px 16px 18px 16px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FBF9F5 100%);
+    border: 1px solid #E3DDD3;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(20, 54, 56, 0.04);
+    margin-bottom: 18px;
 }
 .hero-badge {
     display: inline-block;
-    background-color: #fff0f6;
-    color: #d63384;
-    border: 1px solid #f8bbd0;
-    padding: 4px 14px;
+    background-color: #F4EFE6;
+    color: #7D5E36;
+    border: 1px solid #DFD3C3;
+    padding: 5px 16px;
     border-radius: 50px;
     font-size: 12px;
     font-weight: 700;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+}
+.hero-brand {
+    font-size: 38px;
+    font-weight: 800;
+    color: #143638;
+    margin: 2px 0;
+    letter-spacing: -0.5px;
 }
 .hero-title {
-    font-size: 25px;
-    font-weight: 800;
-    color: #1a202c;
-    margin: 4px 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #2C3531;
+    margin: 4px 0 8px 0;
     line-height: 1.4;
 }
 .hero-desc {
-    color: #4a5568;
+    color: #636B67;
     font-size: 13.5px;
-    margin-bottom: 14px;
+    margin-bottom: 4px;
 }
 
-/* أزرار البطاقات */
+/* أزرار البطاقات الاحترافية */
 div.stButton > button {
     width: 100%;
-    border-radius: 16px;
-    border: 1.5px solid #e2e8f0;
-    background-color: #ffffff;
-    color: #2d3748;
-    padding: 12px 6px;
+    border-radius: 14px;
+    border: 1px solid #DCD6CC;
+    background-color: #FFFFFF;
+    color: #143638;
+    padding: 13px 6px;
     font-size: 13px;
     font-weight: 700;
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    min-height: 66px;
+    transition: all 0.22s ease;
+    box-shadow: 0 2px 6px rgba(20, 54, 56, 0.03);
+    min-height: 68px;
 }
 div.stButton > button:hover, div.stButton > button:focus {
-    border-color: #e84393;
-    background-color: #fff0f6;
-    color: #e84393;
+    border-color: #9E7B4F;
+    background-color: #143638;
+    color: #FBF9F5;
+    box-shadow: 0 6px 14px rgba(20, 54, 56, 0.14);
+}
+
+/* أزرار التحميل */
+div.stDownloadButton > button {
+    background-color: #143638 !important;
+    color: #FBF9F5 !important;
+    border: 1px solid #9E7B4F !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    padding: 12px 16px !important;
+}
+div.stDownloadButton > button:hover {
+    background-color: #1E4D50 !important;
+    border-color: #B89362 !important;
 }
 
 /* بطاقات المؤشرات */
 [data-testid="stMetric"] {
-    background-color: #ffffff;
-    border: 1px solid #edf2f7;
-    padding: 12px 14px;
-    border-radius: 16px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    background-color: #FFFFFF;
+    border: 1px solid #E3DDD3;
+    border-right: 4px solid #143638;
+    padding: 14px 16px;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(20, 54, 56, 0.03);
+}
+[data-testid="stMetricLabel"] {
+    color: #636B67 !important;
+    font-weight: 600 !important;
+}
+[data-testid="stMetricValue"] {
+    color: #143638 !important;
+    font-weight: 800 !important;
+}
+
+/* التبويبات */
+button[data-baseweb="tab"] {
+    font-family: 'Cairo', sans-serif !important;
+    font-weight: 700 !important;
+    color: #5A625E !important;
+}
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: #143638 !important;
+    border-bottom-color: #9E7B4F !important;
+}
+
+hr {
+    border-color: #E3DDD3 !important;
 }
 </style>
 """,
@@ -247,13 +299,14 @@ DOMAIN_OBJECTIVES = {
     ),
 }
 
-# 3. الترويسة المركزية الموثقة بالعنوان المدمج
+# 3. الترويسة المركزية الموثقة باسم مشروع (حَلْقَة)
 st.markdown(
     """
 <div class="hero-section" dir="rtl">
-    <div class="hero-badge">نظام التقييم والتخطيط السلوكي المعتمد • إشراف: غادة فيصل (IBA #108739169 | QASP-S #14574)</div>
+    <div class="hero-badge">إشراف إكلينيكي: غادة فيصل • محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)</div>
+    <div class="hero-brand">حَلْقَة</div>
     <div class="hero-title">نظام الاستدلال السلوكي وتخطيط برامج التدخل الإكلينيكي</div>
-    <div class="hero-desc">استدلال سريري حتمي، مقارنة قبلية وبعدية، وأرشفة ذكية لملفات الحالات</div>
+    <div class="hero-desc">منظومة سريرية متكاملة للتقييم، المقارنة القبلية والبعدية، وأرشفة ملفات الحالات</div>
 </div>
 """,
     unsafe_allow_html=True,
@@ -278,11 +331,11 @@ case_id = st.session_state.case_id
 chrono_age = st.session_state.chrono_age
 child_code = st.session_state.child_code
 
-# 5. شبكة البطاقات السريرية الثماني مع ضبط المحاذاة اليمينية الصريحة للعنوان الفرعي
+# 5. شبكة البطاقات السريرية الثماني
 st.markdown(
     "<div dir='rtl' style='text-align: right; width: 100%; font-size: 14px;"
-    " color: #2d3748; margin-top: 12px; margin-bottom: 6px;"
-    " font-weight: 700;'>اختر الوحدة الإكلينيكية:</div>",
+    " color: #143638; margin-top: 12px; margin-bottom: 6px;"
+    " font-weight: 800;'>اختر الوحدة الإكلينيكية:</div>",
     unsafe_allow_html=True,
 )
 
@@ -316,7 +369,10 @@ with r2c4:
 
 st.divider()
 active = st.session_state.selected_tool
-st.subheader(f"الوحدة النشطة: {active} (ملف {case_id})")
+st.markdown(
+    f"<h3 style='color:#143638; font-weight:800;'>الوحدة النشطة: {active} (ملف {case_id})</h3>",
+    unsafe_allow_html=True,
+)
 
 # الحسابات السريرية المشتركة
 def calc_dev_age(total_pts):
@@ -358,8 +414,8 @@ def get_clinical_findings():
   ) >= 5.0:
     findings.append(
         "تباين إجرائي ومهارات معزولة (Splinter Skills): تفوق ملحوظ في"
-        f" المعالجة البصرية ({st.session_state.scores['VP-MTS']}/15) مقابل"
-        f" ضعف حاد في الطلب الوظيفي ({st.session_state.scores['Mand']}/15)؛"
+        f" المعالجة البصرية ({st.session_state.scores['VP-MTS']} من 15) مقابل"
+        f" ضعف حاد في الطلب الوظيفي ({st.session_state.scores['Mand']} من 15)؛"
         " يجب استثمار القوة البصرية كمدخل لتأسيس الطلب."
     )
 
@@ -386,34 +442,34 @@ if active == "تقييم VB-MAPP الشامل":
   with tab1:
     c1, c2 = st.columns(2)
     st.session_state.scores["Mand"] = c1.number_input(
-        "1. الطلب (Mand /15)", 0.0, 15.0, st.session_state.scores["Mand"], 0.5
+        "1. الطلب (Mand من 15)", 0.0, 15.0, st.session_state.scores["Mand"], 0.5
     )
     st.session_state.scores["Tact"] = c2.number_input(
-        "2. التسمية (Tact /15)",
+        "2. التسمية (Tact من 15)",
         0.0,
         15.0,
         st.session_state.scores["Tact"],
         0.5,
     )
     st.session_state.scores["Listener"] = c1.number_input(
-        "3. المستمع (Listener /15)",
+        "3. المستمع (Listener من 15)",
         0.0,
         15.0,
         st.session_state.scores["Listener"],
         0.5,
     )
     st.session_state.scores["VP-MTS"] = c2.number_input(
-        "4. المطابقة (VP-MTS /15)",
+        "4. المطابقة (VP-MTS من 15)",
         0.0,
         15.0,
         st.session_state.scores["VP-MTS"],
         0.5,
     )
     st.session_state.scores["Play"] = c1.number_input(
-        "5. اللعب (Play /15)", 0.0, 15.0, st.session_state.scores["Play"], 0.5
+        "5. اللعب (Play من 15)", 0.0, 15.0, st.session_state.scores["Play"], 0.5
     )
     st.session_state.scores["Social"] = c2.number_input(
-        "6. الاجتماعي (Social /15)",
+        "6. الاجتماعي (Social من 15)",
         0.0,
         15.0,
         st.session_state.scores["Social"],
@@ -423,35 +479,35 @@ if active == "تقييم VB-MAPP الشامل":
   with tab2:
     c1, c2 = st.columns(2)
     st.session_state.scores["Imitation"] = c1.number_input(
-        "7. التقليد الحركي (Imitation /10)",
+        "7. التقليد الحركي (Imitation من 10)",
         0.0,
         10.0,
         st.session_state.scores["Imitation"],
         0.5,
     )
     st.session_state.scores["Echoic"] = c2.number_input(
-        "8. التقليد اللفظي (Echoic /10)",
+        "8. التقليد اللفظي (Echoic من 10)",
         0.0,
         10.0,
         st.session_state.scores["Echoic"],
         0.5,
     )
     st.session_state.scores["Vocal"] = c1.number_input(
-        "9. اللفظ التلقائي (Vocal /5)",
+        "9. اللفظ التلقائي (Vocal من 5)",
         0.0,
         5.0,
         st.session_state.scores["Vocal"],
         0.5,
     )
     st.session_state.scores["LRFFC"] = c2.number_input(
-        "10. المستمع بالفئة (LRFFC /10)",
+        "10. المستمع بالفئة (LRFFC من 10)",
         0.0,
         10.0,
         st.session_state.scores["LRFFC"],
         0.5,
     )
     st.session_state.scores["Intraverbal"] = c1.number_input(
-        "11. الحوار (Intraverbal /10)",
+        "11. الحوار (Intraverbal من 10)",
         0.0,
         10.0,
         st.session_state.scores["Intraverbal"],
@@ -461,66 +517,82 @@ if active == "تقييم VB-MAPP الشامل":
   with tab3:
     c1, c2 = st.columns(2)
     st.session_state.scores["Group"] = c1.number_input(
-        "12. الروتين الصفي (Group /10)",
+        "12. الروتين الصفي (Group من 10)",
         0.0,
         10.0,
         st.session_state.scores["Group"],
         0.5,
     )
     st.session_state.scores["Linguistic"] = c2.number_input(
-        "13. البنية اللغوية (Linguistic /10)",
+        "13. البنية اللغوية (Linguistic من 10)",
         0.0,
         10.0,
         st.session_state.scores["Linguistic"],
         0.5,
     )
     st.session_state.scores["Reading"] = c1.number_input(
-        "14. القراءة (Reading /5)",
+        "14. القراءة (Reading من 5)",
         0.0,
         5.0,
         st.session_state.scores["Reading"],
         0.5,
     )
     st.session_state.scores["Writing"] = c2.number_input(
-        "15. الكتابة (Writing /5)",
+        "15. الكتابة (Writing من 5)",
         0.0,
         5.0,
         st.session_state.scores["Writing"],
         0.5,
     )
     st.session_state.scores["Math"] = c1.number_input(
-        "16. الرياضيات (Math /5)", 0.0, 5.0, st.session_state.scores["Math"], 0.5
+        "16. الرياضيات (Math من 5)", 0.0, 5.0, st.session_state.scores["Math"], 0.5
     )
 
   m_r1c1, m_r1c2 = st.columns(2)
-  m_r1c1.metric("رصيد المعالم الكلي", f"{sum(st.session_state.scores.values())} / 170")
+  m_r1c1.metric("رصيد المعالم الكلي", f"{sum(st.session_state.scores.values())} من 170")
   m_r1c2.metric("العمر التطوري التقديري", f"{dev_age} شهراً")
 
   m_r2c1, m_r2c2 = st.columns(2)
   m_r2c1.metric("الفجوة النمائية", f"{clinical_gap} شهراً")
-  m_r2c2.metric("عبء العوائق السلوكية", f"{total_barriers} / 96")
+  m_r2c2.metric("عبء العوائق السلوكية", f"{total_barriers} من 96")
 
   plt.close("all")
   fig, ax = plt.subplots(figsize=(9, 6))
+  fig.patch.set_facecolor("#FFFFFF")
+  ax.set_facecolor("#FBF9F5")
   labels = list(st.session_state.scores.keys())[::-1]
   vals = [st.session_state.scores[k] for k in labels]
-  ax.barh(labels, vals, color="#e84393", height=0.65)
-  ax.axvline(5, color="#00b894", linestyle="--", label="Level 1 (5)")
-  ax.axvline(10, color="#fdcb6e", linestyle="--", label="Level 2 (10)")
-  ax.axvline(15, color="#6c5ce7", linestyle="--", label="Level 3 (15)")
+  ax.barh(labels, vals, color="#143638", height=0.62)
+  ax.axvline(5, color="#9E7B4F", linestyle="--", linewidth=1.2, label="Level 1 (5)")
+  ax.axvline(10, color="#3D6B5E", linestyle="--", linewidth=1.2, label="Level 2 (10)")
+  ax.axvline(15, color="#7D5E36", linestyle="-.", linewidth=1.2, label="Level 3 (15)")
   ax.set_xlim(0, 16.5)
-  ax.set_title(f"Case {case_id} | 16-Domain VB-MAPP Profile ({today_str})")
-  ax.legend(loc="lower right")
+  ax.spines["top"].set_visible(False)
+  ax.spines["right"].set_visible(False)
+  ax.spines["left"].set_color("#DCD6CC")
+  ax.spines["bottom"].set_color("#DCD6CC")
+  ax.set_title(
+      f"Halqa System | Case {case_id} VB-MAPP Profile ({today_str})",
+      color="#143638",
+      fontweight="bold",
+  )
+  ax.legend(loc="lower right", facecolor="#FFFFFF", edgecolor="#DCD6CC")
   st.pyplot(fig)
 
   findings = get_clinical_findings()
-  st.subheader("الاستنتاج الإكلينيكي وتحديد الأولويات:")
+  st.markdown(
+      "<h4 style='color:#143638; font-weight:800;'>الاستنتاج الإكلينيكي وتحديد الأولويات:</h4>",
+      unsafe_allow_html=True,
+  )
   for f in findings:
-    st.info(f)
+    st.markdown(
+        f"<div style='background:#FFFFFF; border:1px solid #DFD3C3; border-right:4px solid #9E7B4F; padding:12px 14px; border-radius:12px; margin-bottom:8px; color:#1F2421; font-size:14px;'>{f}</div>",
+        unsafe_allow_html=True,
+    )
 
   doc = Document()
   h = doc.add_heading(
-      f"تقرير التقييم السريري الشامل (VB-MAPP) - ملف {case_id}", 1
+      f"منظومة حَلْقَة | تقرير التقييم السريري الشامل (VB-MAPP) - ملف {case_id}", 1
   )
   h.alignment = WD_ALIGN_PARAGRAPH.RIGHT
   doc.add_paragraph(
@@ -528,9 +600,9 @@ if active == "تقييم VB-MAPP الشامل":
       f" {chrono_age} شهراً"
   )
   doc.add_paragraph(
-      f"رصيد المعالم: {sum(st.session_state.scores.values())} / 170 | العمر"
+      f"رصيد المعالم: {sum(st.session_state.scores.values())} من 170 | العمر"
       f" التطوري التقديري: {dev_age} شهراً | الفجوة النمائية: {clinical_gap}"
-      f" شهراً | عبء العوائق: {total_barriers} / 96"
+      f" شهراً | عبء العوائق: {total_barriers} من 96"
   )
   doc.add_heading("الاستنتاجات الإكلينيكية والتوصيات:", 2)
   for f in findings:
@@ -540,15 +612,15 @@ if active == "تقييم VB-MAPP الشامل":
     doc.add_paragraph(f"{k}: {v}", style="List Bullet")
   doc.add_paragraph("\n---")
   doc.add_paragraph(
-      "الاعتماد الإكلينيكي: غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169 |"
-      " QASP-S #14574)."
+      "صادر عن منظومة حَلْقَة للاستدلال السلوكي وتخطيط برامج التدخل الإكلينيكي | إشراف:"
+      " غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)."
   )
   buf = io.BytesIO()
   doc.save(buf)
   st.download_button(
       "📥 تحميل التقرير السريري الرسمي الموثق (Word)",
       data=buf.getvalue(),
-      file_name=f"VBMAPP_Official_{case_id}_{today_str}.docx",
+      file_name=f"Halqa_VBMAPP_{case_id}_{today_str}.docx",
       use_container_width=True,
   )
 
@@ -604,7 +676,7 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
   m1, m2 = st.columns(2)
   m1.metric(
       "تطور رصيد المعالم",
-      f"{total_milestones} / 170",
+      f"{total_milestones} من 170",
       delta=f"{delta_pts:+.1f} نقطة",
   )
   m2.metric(
@@ -616,7 +688,7 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
   m3, m4 = st.columns(2)
   m3.metric(
       "التغير في عبء العوائق",
-      f"{total_barriers} / 96",
+      f"{total_barriers} من 96",
       delta=f"{delta_barriers:+d} نقطة",
       delta_color="inverse",
   )
@@ -627,6 +699,8 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
 
   plt.close("all")
   fig_cmp, ax_cmp = plt.subplots(figsize=(9, 7))
+  fig_cmp.patch.set_facecolor("#FFFFFF")
+  ax_cmp.set_facecolor("#FBF9F5")
   domains_list = list(st.session_state.scores.keys())[::-1]
   y_pos = np.arange(len(domains_list))
   pre_vals = [st.session_state.pre_scores[k] for k in domains_list]
@@ -636,37 +710,41 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
       y_pos - 0.18,
       pre_vals,
       height=0.36,
-      color="#a0aec0",
+      color="#B5AFA6",
       label="Pre-Assessment (القبلي)",
   )
   ax_cmp.barh(
       y_pos + 0.18,
       post_vals,
       height=0.36,
-      color="#e84393",
+      color="#143638",
       label="Post-Assessment (البعدي)",
   )
   ax_cmp.set_yticks(y_pos)
   ax_cmp.set_yticklabels(domains_list)
   ax_cmp.set_xlim(0, 16)
+  ax_cmp.spines["top"].set_visible(False)
+  ax_cmp.spines["right"].set_visible(False)
   ax_cmp.set_title(
-      f"Case {case_id} | Pre vs. Post Intervention Comparison ({today_str})"
+      f"Halqa System | Case {case_id} Pre vs. Post Comparison ({today_str})",
+      color="#143638",
+      fontweight="bold",
   )
-  ax_cmp.legend(loc="lower right")
+  ax_cmp.legend(loc="lower right", facecolor="#FFFFFF", edgecolor="#DCD6CC")
   ax_cmp.grid(axis="x", linestyle=":", alpha=0.6)
   st.pyplot(fig_cmp)
 
   doc_cmp = Document()
   doc_cmp.add_heading(
-      f"تقرير قياس الأثر والمقارنة القبلية والبعدية - ملف {case_id}", 1
+      f"منظومة حَلْقَة | تقرير قياس الأثر والمقارنة القبلية والبعدية - ملف {case_id}", 1
   )
   doc_cmp.add_paragraph(
       f"التاريخ: {today_str} | رمز الحالة: {child_code} | العمر الزمني:"
       f" {chrono_age} شهراً"
   )
   doc_cmp.add_paragraph(
-      f"الرصيد القبلي: {pre_total_milestones}/170 (العمر التطوري:"
-      f" {pre_dev_age} شهراً) ⬅ الرصيد البعدي: {total_milestones}/170 (العمر"
+      f"الرصيد القبلي: {pre_total_milestones} من 170 (العمر التطوري:"
+      f" {pre_dev_age} شهراً) ⬅ الرصيد البعدي: {total_milestones} من 170 (العمر"
       f" التطوري: {dev_age} شهراً)"
   )
   doc_cmp.add_paragraph(
@@ -682,7 +760,7 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
         style="List Bullet",
     )
   doc_cmp.add_paragraph(
-      "\nالاعتماد الإكلينيكي: غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169"
+      "\nصادر عن منظومة حَلْقَة | إشراف: غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169"
       " | QASP-S #14574)."
   )
   cmp_buf = io.BytesIO()
@@ -690,7 +768,7 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
   st.download_button(
       "📥 تحميل تقرير المقارنة القبلية والبعدية (Word)",
       data=cmp_buf.getvalue(),
-      file_name=f"PrePost_Report_{case_id}_{today_str}.docx",
+      file_name=f"Halqa_PrePost_{case_id}_{today_str}.docx",
       use_container_width=True,
   )
 
@@ -752,7 +830,7 @@ elif active == "خطة التدخل الفردية ITP":
 
   doc_itp = Document()
   doc_itp.add_heading(
-      f"خطة التدخل الفردية (ITP) - ملف {case_id} ({today_str})", 1
+      f"منظومة حَلْقَة | خطة التدخل الفردية (ITP) - ملف {case_id} ({today_str})", 1
   )
   for r in itp_rows:
     doc_itp.add_heading(
@@ -760,7 +838,7 @@ elif active == "خطة التدخل الفردية ITP":
     )
     doc_itp.add_paragraph(r["الهدف السلوكي القابل للقياس (SMART)"])
   doc_itp.add_paragraph(
-      "\nالاعتماد الإكلينيكي: غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169"
+      "\nصادر عن منظومة حَلْقَة | إشراف: غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169"
       " | QASP-S #14574)."
   )
   buf_itp = io.BytesIO()
@@ -768,7 +846,7 @@ elif active == "خطة التدخل الفردية ITP":
   st.download_button(
       "📥 تحميل خطة ITP المعتمدة (Word)",
       data=buf_itp.getvalue(),
-      file_name=f"ITP_{case_id}_{today_str}.docx",
+      file_name=f"Halqa_ITP_{case_id}_{today_str}.docx",
       use_container_width=True,
   )
 
@@ -782,7 +860,7 @@ elif active == "أرشفة واسترجاع ملف الحالة":
   )
 
   case_payload = {
-      "version": "G-Ai-VBMAPP-v3",
+      "system": "Halqa-Clinical-System",
       "date_saved": today_str,
       "case_id": case_id,
       "chrono_age": chrono_age,
@@ -798,7 +876,7 @@ elif active == "أرشفة واسترجاع ملف الحالة":
   st.download_button(
       label=f"💾 حفظ وتنزيل ملف الحالة رقم ({case_id}) للاسترجاع مستقبلاً",
       data=json_str.encode("utf-8"),
-      file_name=f"Case_{case_id}_{today_str}.json",
+      file_name=f"Halqa_Case_{case_id}_{today_str}.json",
       mime="application/json",
       use_container_width=True,
   )
@@ -836,8 +914,8 @@ elif active == "أرشفة واسترجاع ملف الحالة":
         st.rerun()
     except Exception:
       st.error(
-          "تعذر قراءة الملف؛ يرجى التأكد من رفع ملف حالة صادر من المنصة بصيغة"
-          " JSON."
+          "تعذر قراءة الملف؛ يرجى التأكد من رفع ملف حالة صادر من منظومة حَلْقَة"
+          " بصيغة JSON."
       )
 
 # =========================================================
@@ -858,13 +936,13 @@ elif active == "تحليل العوائق الـ 24":
   high_barriers = {
       k: v for k, v in st.session_state.barriers.items() if v >= 3
   }
-  st.metric("إجمالي عبء العوائق", f"{sum(st.session_state.barriers.values())} / 96")
+  st.metric("إجمالي عبء العوائق", f"{sum(st.session_state.barriers.values())} من 96")
 
   st.subheader("العوائق الحرجة ذات الأولوية (درجة 3 أو 4):")
   if high_barriers:
     for hb, score in high_barriers.items():
       st.warning(
-          f"**{hb} ({score}/4):** يتطلب خطة تدخل سلوكي وظيفي (BIP) وبروتوكول"
+          f"**{hb} ({score} من 4):** يتطلب خطة تدخل سلوكي وظيفي (BIP) وبروتوكول"
           " تأسيسي قبل التوسع في المطالب المعرفية."
       )
   else:
@@ -916,7 +994,7 @@ elif active == "ورقة جمع البيانات DTT":
     st.download_button(
         "📥 تصدير سجل الجلسة (Excel)",
         data=dtt_buf.getvalue(),
-        file_name=f"DTT_{case_id}_{today_str}.xlsx",
+        file_name=f"Halqa_DTT_{case_id}_{today_str}.xlsx",
         use_container_width=True,
     )
   else:
@@ -984,7 +1062,7 @@ elif active == "تقرير ولي الأمر المبسط":
   report_text = f"""
 عزيزي ولي أمر الطفل ({child_code})، تحية طيبة وبعد،
 
-بناءً على التقييم السلوكي الشامل الذي أُجري للطفل بتاريخ {today_str} (العمر الزمني: {chrono_age} شهراً)، نشارككم ملخص نقاط القوة وأولويات المرحلة القادمة:
+بناءً على التقييم السلوكي الشامل الذي أُجري للطفل عبر منظومة (حَلْقَة) بتاريخ {today_str} (العمر الزمني: {chrono_age} شهراً)، نشارككم ملخص نقاط القوة وأولويات المرحلة القادمة:
 
 1. أبرز نقاط القوة لدى طفلكم حالياً:
 يُظهر الطفل تميزاً واضحاً في مهارات ({strongest[0][0]})، ({strongest[1][0]})، و({strongest[2][0]})، وهي مهارات نعتمد عليها كركيزة أساسية لتطوير تواصله اليومي.
