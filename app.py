@@ -485,7 +485,6 @@ if "cumulative_history" not in st.session_state:
       {"الأسبوع": "W5", "التاريخ": "2026-11-29", "المهارات المتقنة التراكمية": 9, "الحالة": "حضور جزئي / Plateau", "ملاحظة": "جلسة واحدة / 1 Session"},
   ]
 
-# دالة الترجمة الفورية للواجهة
 is_ar = st.session_state.lang == "ar"
 dir_css = "RTL" if is_ar else "LTR"
 align_css = "right" if is_ar else "left"
@@ -494,7 +493,7 @@ border_side = "border-right" if is_ar else "border-left"
 def tr(ar_text, en_text):
   return ar_text if is_ar else en_text
 
-# 2. CSS الديناميكي ثنائي الاتجاه
+# 2. CSS الديناميكي ثنائي الاتجاه + إبقاء الأزرار أفقية وإزالة خلفية الشعار
 p_col = st.session_state.cfg_primary_color
 a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
@@ -539,6 +538,20 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     border: 1px solid #E2E6F0 !important;
 }}
 
+/* إجبار صفوف الأزرار المزدوجة على البقاء أفقية جنباً إلى جنب على الهاتف */
+[data-testid="stHorizontalBlock"] {{
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    align-items: stretch !important;
+}}
+[data-testid="stHorizontalBlock"] > [data-testid="column"] {{
+    min-width: 0 !important;
+    flex: 1 1 0% !important;
+}}
+
+/* الشريط العلوي المؤسسي */
 .top-navbar {{
     background-color: {p_col};
     color: #FFFFFF;
@@ -547,7 +560,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     box-shadow: 0 4px 14px rgba(27, 42, 74, 0.14);
 }}
 .top-navbar-brand {{
@@ -561,6 +574,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     font-weight: 600;
 }}
 
+/* بطاقة الشعار الدائرية الدافئة مع إزالة الخلفية الرمادية للشعار */
 .editorial-hero-card {{
     background: radial-gradient(circle at center, #FFFFFF 0%, {bg_col} 100%);
     border: 1px solid #EAE6DF;
@@ -574,19 +588,22 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 140px;
-    height: 140px;
+    width: 142px;
+    height: 142px;
     border-radius: 50%;
     background-color: #FFFFFF;
     border: 2px solid {p_col};
     box-shadow: 0 0 0 6px rgba(232, 122, 93, 0.14), 0 10px 24px rgba(27, 42, 74, 0.08);
-    padding: 16px;
+    padding: 14px;
     margin-bottom: 12px;
+    overflow: hidden;
 }}
 .circular-logo-ring img {{
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
+    mix-blend-mode: multiply !important;
+    filter: contrast(1.08) brightness(1.04) !important;
 }}
 
 .category-pill {{
@@ -651,6 +668,8 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     width: 100%;
     height: 100%;
     object-fit: contain;
+    mix-blend-mode: multiply !important;
+    filter: contrast(1.08) brightness(1.04) !important;
 }}
 
 .drawer-panel {{
@@ -658,7 +677,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     border: 1px solid #E2DDD5;
     border-top: 3px solid {a_col};
     border-radius: 16px;
-    padding: 16px;
+    padding: 14px;
     margin-bottom: 16px;
     box-shadow: 0 12px 28px rgba(27, 42, 74, 0.08);
 }}
@@ -705,13 +724,13 @@ div.stButton > button {{
     border: 1px solid #DCE2EE !important;
     background-color: #FFFFFF !important;
     color: {p_col} !important;
-    padding: 10px 8px !important;
+    padding: 9px 6px !important;
     font-size: 12.5px !important;
     font-weight: 700 !important;
     transition: all 0.18s ease !important;
     box-shadow: 0 2px 6px rgba(27, 42, 74, 0.03) !important;
-    min-height: 46px !important;
-    line-height: 1.4 !important;
+    min-height: 44px !important;
+    line-height: 1.35 !important;
 }}
 div.stButton > button:hover {{
     border-color: {p_col} !important;
@@ -748,13 +767,16 @@ div.stDownloadButton > button p, div.stDownloadButton > button span {{
     background-color: {bg_col} !important;
     border: 1px solid #EAE6DF !important;
     border-top: 3px solid {a_col} !important;
-    padding: 12px 14px !important;
-    border-radius: 14px !important;
+    padding: 10px 8px !important;
+    border-radius: 12px !important;
+}}
+[data-testid="stMetricLabel"] p {{
+    font-size: 11.5px !important;
 }}
 [data-testid="stMetricValue"] {{
     color: {p_col} !important;
     font-weight: 800 !important;
-    font-size: 22px !important;
+    font-size: 19px !important;
 }}
 
 .clinical-card {{
@@ -785,30 +807,31 @@ th, td {{ text-align: {align_css} !important; font-family: 'Cairo', 'Inter', san
     unsafe_allow_html=True,
 )
 
-# 3. الشريط العلوي + زر تبديل اللغة (AR / EN) + زر القائمة الرئيسية (☰)
-nav_c1, nav_lang, nav_menu = st.columns([3.2, 1.0, 1.2])
-with nav_c1:
-  st.markdown(
-      """
-      <div class='top-navbar'>
-          <div>
-              <div class='top-navbar-brand'>بازل | Puzzle</div>
-              <div class='top-navbar-sub'>Clinical Behavioral Intelligence</div>
-          </div>
-          <div style='font-size:11.5px; color:#F5B7A6; font-weight:700;'>● ABA / VB-MAPP</div>
-      </div>
-      """,
-      unsafe_allow_html=True,
-  )
-with nav_lang:
-  lang_btn_lbl = "EN 🌐" if is_ar else "عربي 🌐"
-  if st.button(lang_btn_lbl, key="switch_lang_btn", help="تبديل اللغة / Switch Language"):
-    st.session_state.lang = "en" if is_ar else "ar"
-    st.rerun()
-with nav_menu:
-  menu_label = tr("✕ إغلاق", "✕ Close") if st.session_state.menu_drawer_open else tr("☰ القائمة", "☰ Menu")
+# 3. الشريط العلوي المؤسسي + صف أفقي لزر القائمة الرئيسية وزر اللغة
+st.markdown(
+    """
+    <div class='top-navbar'>
+        <div>
+            <div class='top-navbar-brand'>بازل | Puzzle</div>
+            <div class='top-navbar-sub'>Clinical Behavioral Intelligence</div>
+        </div>
+        <div style='font-size:11.5px; color:#F5B7A6; font-weight:700;'>● ABA / VB-MAPP</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+# صف أفقي موحد لزر القائمة الرئيسية وزر تبديل اللغة
+bar_c1, bar_c2 = st.columns([1, 1])
+with bar_c1:
+  menu_label = tr("✕ إغلاق القائمة", "✕ Close Menu") if st.session_state.menu_drawer_open else tr("☰ القائمة الرئيسية", "☰ Main Menu")
   if st.button(menu_label, key="toggle_main_drawer"):
     st.session_state.menu_drawer_open = not st.session_state.menu_drawer_open
+    st.rerun()
+with bar_c2:
+  lang_btn_lbl = "English 🌐" if is_ar else "العربية 🌐"
+  if st.button(lang_btn_lbl, key="switch_lang_btn"):
+    st.session_state.lang = "en" if is_ar else "ar"
     st.rerun()
 
 # القائمة الرئيسية المنبثقة
@@ -847,7 +870,7 @@ if st.session_state.menu_drawer_open:
 active = st.session_state.selected_tool
 today_str = datetime.date.today().strftime("%Y-%m-%d")
 
-# بطاقة الشعار الدائرية في الرئيسية
+# بطاقة الشعار الدائرية في الرئيسية (بدون خلفية رمادية)
 if active == "home":
   logo_img_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle Logo">' if logo_b64 else '<span style="font-size:32px; font-weight:800;">بازل</span>'
   cat_text = tr("تحليل السلوك التطبيقي • التقييم والتدخل الإكلينيكي", "Applied Behavior Analysis • Clinical Assessment & Intervention")
@@ -880,7 +903,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# بطاقة المشرف بشعار بازل الدائري المصغر
+# بطاقة المشرف بشعار بازل الدائري المصغر (بدون خلفية رمادية)
 mini_logo_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle">' if logo_b64 else 'بازل'
 supervisor_line = tr(
     "إشراف إكلينيكي: غادة فيصل • محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)",
@@ -903,8 +926,7 @@ st.markdown(
 
 # 5. شريط تعريف الحالة الذكي (يربط الكود بالسجل السري مع حماية الاسم)
 registered_codes = list(st.session_state.student_registry.keys())
-col_sel, col_id, col_age, col_rnd = st.columns([1.4, 1.2, 1.1, 1.4])
-
+col_sel, col_id = st.columns([1.2, 1])
 with col_sel:
   chosen_reg = st.selectbox(tr("ملف مسجّل", "Registered Case"), [tr("-- ملف جديد / حر --", "-- New / Custom Case --")] + registered_codes, key="reg_selector")
   if chosen_reg in registered_codes and chosen_reg != st.session_state.case_id:
@@ -912,9 +934,10 @@ with col_sel:
     st.session_state.child_code = st.session_state.student_registry[chosen_reg]["initials"]
     st.session_state.chrono_age = st.session_state.student_registry[chosen_reg]["age_months"]
     st.rerun()
-
 with col_id:
   st.session_state.case_id = st.text_input(tr("كود الطالب (المشفّر)", "Encrypted Case ID"), value=st.session_state.case_id)
+
+col_age, col_rnd = st.columns([1, 1.4])
 with col_age:
   st.session_state.chrono_age = st.number_input(tr("العمر (شهور)", "Age (Months)"), 1, 240, st.session_state.chrono_age)
 with col_rnd:
@@ -965,20 +988,20 @@ def render_nav_bar(key_suffix="top"):
   if active in ACTIVE_PAGES_SEQUENCE and active != "home":
     curr_idx = ACTIVE_PAGES_SEQUENCE.index(active)
     total_pages = len(ACTIVE_PAGES_SEQUENCE) - 1
-    n1, n2, n3, n4 = st.columns([1.4, 1.1, 1.4, 1.1])
+    n1, n2, n3, n4 = st.columns([1.4, 1.0, 1.3, 1.0])
     with n1:
-      if st.button(tr("→ القائمة الرئيسية", "← Main Menu"), key=f"home_{key_suffix}"):
+      if st.button(tr("→ الرئيسية", "← Home"), key=f"home_{key_suffix}"):
         st.session_state.selected_tool = "home"
         st.rerun()
     with n2:
       if curr_idx > 1:
-        if st.button(tr("▶ السابق", "‹ Previous"), key=f"prev_{key_suffix}"):
+        if st.button(tr("▶ السابق", "‹ Prev"), key=f"prev_{key_suffix}"):
           st.session_state.selected_tool = ACTIVE_PAGES_SEQUENCE[curr_idx - 1]
           st.rerun()
     with n3:
-      page_text = tr(f"صفحة {curr_idx} من {total_pages}", f"Page {curr_idx} of {total_pages}")
+      page_text = tr(f"{curr_idx} / {total_pages}", f"{curr_idx} of {total_pages}")
       st.markdown(
-          f"<div style='background:#EEF1F8; border-radius:10px; padding:9px; text-align:center; font-size:12.5px; font-weight:700;'>{page_text}</div>",
+          f"<div style='background:#EEF1F8; border-radius:10px; padding:10px 4px; text-align:center; font-size:12px; font-weight:800;'>{page_text}</div>",
           unsafe_allow_html=True,
       )
     with n4:
@@ -1070,9 +1093,9 @@ def init_official_doc(title_text):
 # =========================================================
 if active == "home":
   m_top1, m_top2, m_top3, m_top4 = st.columns(4)
-  m_top1.metric(tr("المعالم", "Milestones"), f"{total_milestones} / 170")
-  m_top2.metric(tr("العوائق", "Barriers"), f"{total_barriers} / 96")
-  m_top3.metric(tr("الانتقالية", "Transition"), f"{total_transition} / 90")
+  m_top1.metric(tr("المعالم", "Milestones"), f"{total_milestones}/170")
+  m_top2.metric(tr("العوائق", "Barriers"), f"{total_barriers}/96")
+  m_top3.metric(tr("الانتقالية", "Transition"), f"{total_transition}/90")
   m_top4.metric(tr("العمر التطوري", "Dev. Age"), f"{dev_age} {tr('ش', 'm')}")
 
   eval_mods = [m for m in ALL_MODULES_META if m["stage"] == "eval" and st.session_state.cfg_enabled_modules.get(m["id"], True)]
@@ -1081,26 +1104,32 @@ if active == "home":
   if eval_mods:
     sec1_lbl = tr("المرحلة الأولى: منظومة التقييمات الإكلينيكية وتحديد المعززات", "Phase 1: Clinical Assessments & Preference Evaluation (SPA)")
     st.markdown(f"<div class='section-header-pill'>{sec1_lbl}</div>", unsafe_allow_html=True)
-    cols_e = st.columns(2)
-    for idx, mod in enumerate(eval_mods):
-      with cols_e[idx % 2]:
-        t_lbl = mod["title_ar"] if is_ar else mod["title_en"]
-        s_lbl = mod["sub_ar"] if is_ar else mod["sub_en"]
-        if st.button(f"◈ {t_lbl}\n{s_lbl}", key=f"btn_{mod['id']}"):
-          st.session_state.selected_tool = mod["id"]
-          st.rerun()
+    for i in range(0, len(eval_mods), 2):
+      cols_e = st.columns(2)
+      for j in range(2):
+        if i + j < len(eval_mods):
+          mod = eval_mods[i + j]
+          with cols_e[j]:
+            t_lbl = mod["title_ar"] if is_ar else mod["title_en"]
+            s_lbl = mod["sub_ar"] if is_ar else mod["sub_en"]
+            if st.button(f"◈ {t_lbl}\n{s_lbl}", key=f"btn_{mod['id']}"):
+              st.session_state.selected_tool = mod["id"]
+              st.rerun()
 
   if train_mods:
     sec2_lbl = tr("المرحلة الثانية: برامج التدريب (DTT / DTI) والملحقات الرسمية", "Phase 2: DTT / DTI Training & Official Appendages")
     st.markdown(f"<div class='section-header-pill'>{sec2_lbl}</div>", unsafe_allow_html=True)
-    cols_t = st.columns(2)
-    for idx, mod in enumerate(train_mods):
-      with cols_t[idx % 2]:
-        t_lbl = mod["title_ar"] if is_ar else mod["title_en"]
-        s_lbl = mod["sub_ar"] if is_ar else mod["sub_en"]
-        if st.button(f"❖ {t_lbl}\n{s_lbl}", key=f"btn_{mod['id']}"):
-          st.session_state.selected_tool = mod["id"]
-          st.rerun()
+    for i in range(0, len(train_mods), 2):
+      cols_t = st.columns(2)
+      for j in range(2):
+        if i + j < len(train_mods):
+          mod = train_mods[i + j]
+          with cols_t[j]:
+            t_lbl = mod["title_ar"] if is_ar else mod["title_en"]
+            s_lbl = mod["sub_ar"] if is_ar else mod["sub_en"]
+            if st.button(f"❖ {t_lbl}\n{s_lbl}", key=f"btn_{mod['id']}"):
+              st.session_state.selected_tool = mod["id"]
+              st.rerun()
 
 else:
   render_nav_bar("top")
@@ -1261,26 +1290,30 @@ elif active == "mod_milestones":
     c1, c2 = st.columns(2)
     st.session_state.scores["Mand"] = c1.number_input(f"1. {DOMAIN_NAMES['Mand']['ar' if is_ar else 'en']} (/15)", 0.0, 15.0, st.session_state.scores["Mand"], 0.5)
     st.session_state.scores["Tact"] = c2.number_input(f"2. {DOMAIN_NAMES['Tact']['ar' if is_ar else 'en']} (/15)", 0.0, 15.0, st.session_state.scores["Tact"], 0.5)
-    st.session_state.scores["Listener"] = c1.number_input(f"3. {DOMAIN_NAMES['Listener']['ar' if is_ar else 'en']} (/15)", 0.0, 15.0, st.session_state.scores["Listener"], 0.5)
-    st.session_state.scores["VP-MTS"] = c2.number_input(f"4. {DOMAIN_NAMES['VP-MTS']['ar' if is_ar else 'en']} (/15)", 0.0, 15.0, st.session_state.scores["VP-MTS"], 0.5)
-    st.session_state.scores["Play"] = c1.number_input(f"5. {DOMAIN_NAMES['Play']['ar' if is_ar else 'en']} (/15)", 0.0, 15.0, st.session_state.scores["Play"], 0.5)
-    st.session_state.scores["Social"] = c2.number_input(f"6. {DOMAIN_NAMES['Social']['ar' if is_ar else 'en']} (/15)", 0.0, 15.0, st.session_state.scores["Social"], 0.5)
+    c3, c4 = st.columns(2)
+    st.session_state.scores["Listener"] = c3.number_input(f"3. {DOMAIN_NAMES['Listener']['ar' if is_ar else 'en']} (/15)", 0.0, 15.0, st.session_state.scores["Listener"], 0.5)
+    st.session_state.scores["VP-MTS"] = c4.number_input(f"4. {DOMAIN_NAMES['VP-MTS']['ar' if is_ar else 'en']} (/15)", 0.0, 15.0, st.session_state.scores["VP-MTS"], 0.5)
+    c5, c6 = st.columns(2)
+    st.session_state.scores["Play"] = c5.number_input(f"5. {DOMAIN_NAMES['Play']['ar' if is_ar else 'en']} (/15)", 0.0, 15.0, st.session_state.scores["Play"], 0.5)
+    st.session_state.scores["Social"] = c6.number_input(f"6. {DOMAIN_NAMES['Social']['ar' if is_ar else 'en']} (/15)", 0.0, 15.0, st.session_state.scores["Social"], 0.5)
 
   with tab2:
     c1, c2 = st.columns(2)
     st.session_state.scores["Imitation"] = c1.number_input(f"7. {DOMAIN_NAMES['Imitation']['ar' if is_ar else 'en']} (/10)", 0.0, 10.0, st.session_state.scores["Imitation"], 0.5)
     st.session_state.scores["Echoic"] = c2.number_input(f"8. {DOMAIN_NAMES['Echoic']['ar' if is_ar else 'en']} (/10)", 0.0, 10.0, st.session_state.scores["Echoic"], 0.5)
-    st.session_state.scores["Vocal"] = c1.number_input(f"9. {DOMAIN_NAMES['Vocal']['ar' if is_ar else 'en']} (/5)", 0.0, 5.0, st.session_state.scores["Vocal"], 0.5)
-    st.session_state.scores["LRFFC"] = c2.number_input(f"10. {DOMAIN_NAMES['LRFFC']['ar' if is_ar else 'en']} (/10)", 0.0, 10.0, st.session_state.scores["LRFFC"], 0.5)
-    st.session_state.scores["Intraverbal"] = c1.number_input(f"11. {DOMAIN_NAMES['Intraverbal']['ar' if is_ar else 'en']} (/10)", 0.0, 10.0, st.session_state.scores["Intraverbal"], 0.5)
+    c3, c4 = st.columns(2)
+    st.session_state.scores["Vocal"] = c3.number_input(f"9. {DOMAIN_NAMES['Vocal']['ar' if is_ar else 'en']} (/5)", 0.0, 5.0, st.session_state.scores["Vocal"], 0.5)
+    st.session_state.scores["LRFFC"] = c4.number_input(f"10. {DOMAIN_NAMES['LRFFC']['ar' if is_ar else 'en']} (/10)", 0.0, 10.0, st.session_state.scores["LRFFC"], 0.5)
+    st.session_state.scores["Intraverbal"] = st.number_input(f"11. {DOMAIN_NAMES['Intraverbal']['ar' if is_ar else 'en']} (/10)", 0.0, 10.0, st.session_state.scores["Intraverbal"], 0.5)
 
   with tab3:
     c1, c2 = st.columns(2)
     st.session_state.scores["Group"] = c1.number_input(f"12. {DOMAIN_NAMES['Group']['ar' if is_ar else 'en']} (/10)", 0.0, 10.0, st.session_state.scores["Group"], 0.5)
     st.session_state.scores["Linguistic"] = c2.number_input(f"13. {DOMAIN_NAMES['Linguistic']['ar' if is_ar else 'en']} (/10)", 0.0, 10.0, st.session_state.scores["Linguistic"], 0.5)
-    st.session_state.scores["Reading"] = c1.number_input(f"14. {DOMAIN_NAMES['Reading']['ar' if is_ar else 'en']} (/5)", 0.0, 5.0, st.session_state.scores["Reading"], 0.5)
-    st.session_state.scores["Writing"] = c2.number_input(f"15. {DOMAIN_NAMES['Writing']['ar' if is_ar else 'en']} (/5)", 0.0, 5.0, st.session_state.scores["Writing"], 0.5)
-    st.session_state.scores["Math"] = c1.number_input(f"16. {DOMAIN_NAMES['Math']['ar' if is_ar else 'en']} (/5)", 0.0, 5.0, st.session_state.scores["Math"], 0.5)
+    c3, c4 = st.columns(2)
+    st.session_state.scores["Reading"] = c3.number_input(f"14. {DOMAIN_NAMES['Reading']['ar' if is_ar else 'en']} (/5)", 0.0, 5.0, st.session_state.scores["Reading"], 0.5)
+    st.session_state.scores["Writing"] = c4.number_input(f"15. {DOMAIN_NAMES['Writing']['ar' if is_ar else 'en']} (/5)", 0.0, 5.0, st.session_state.scores["Writing"], 0.5)
+    st.session_state.scores["Math"] = st.number_input(f"16. {DOMAIN_NAMES['Math']['ar' if is_ar else 'en']} (/5)", 0.0, 5.0, st.session_state.scores["Math"], 0.5)
 
   with tab_grid:
     grid_domain = st.selectbox(tr("اختاري المجال لتسجيل معالمه تفصيلياً:", "Select Domain for Milestone Grid:"), list(DOMAIN_NAMES.keys()), format_func=lambda x: DOMAIN_NAMES[x]["ar" if is_ar else "en"])
@@ -1371,10 +1404,14 @@ elif active == "mod_barriers":
       "<strong>Overview & Scoring:</strong> Assesses <strong>24 behavioral & learning barriers</strong> on a 0–4 scale: (0–1) Minimal, (2) Moderate requiring instructional modification, (3–4) Severe requiring an individualized Behavior Intervention Plan (BIP).",
   )
   st.markdown(f"<div class='guide-box'>{guide_b}</div>", unsafe_allow_html=True)
-  cols = st.columns(2)
-  for idx, (b_name, b_val) in enumerate(st.session_state.barriers.items()):
-    with cols[idx % 2]:
-      st.session_state.barriers[b_name] = st.slider(b_name, 0, 4, b_val, key=f"b_{idx}")
+  bar_items = list(st.session_state.barriers.items())
+  for i in range(0, len(bar_items), 2):
+    cols = st.columns(2)
+    for j in range(2):
+      if i + j < len(bar_items):
+        b_name, b_val = bar_items[i + j]
+        with cols[j]:
+          st.session_state.barriers[b_name] = st.slider(b_name, 0, 4, b_val, key=f"b_{i+j}")
 
   high_barriers = {k: v for k, v in st.session_state.barriers.items() if v >= 3}
   m1, m2 = st.columns(2)
@@ -1394,10 +1431,13 @@ elif active == "mod_transition":
       "<strong>Overview & LRE Placement:</strong> Clinical benchmark across <strong>18 axes</strong> (1–5 scale, max 90) to guide placement toward the Least Restrictive Environment (LRE).",
   )
   st.markdown(f"<div class='guide-box'>{guide_t}</div>", unsafe_allow_html=True)
-  cols_tr = st.columns(2)
-  for idx, (ax_ar, ax_en) in enumerate(TRANSITION_AXES):
-    with cols_tr[idx % 2]:
-      st.session_state.transition_scores[ax_ar] = st.slider(ax_ar if is_ar else ax_en, 1, 5, st.session_state.transition_scores[ax_ar], key=f"tr_{idx}")
+  for i in range(0, len(TRANSITION_AXES), 2):
+    cols_tr = st.columns(2)
+    for j in range(2):
+      if i + j < len(TRANSITION_AXES):
+        ax_ar, ax_en = TRANSITION_AXES[i + j]
+        with cols_tr[j]:
+          st.session_state.transition_scores[ax_ar] = st.slider(ax_ar if is_ar else ax_en, 1, 5, st.session_state.transition_scores[ax_ar], key=f"tr_{i+j}")
 
   t_total = sum(st.session_state.transition_scores.values())
   placement_msg = get_placement_recommendation(t_total)
@@ -1433,20 +1473,23 @@ elif active == "mod_spa":
     st.session_state.spa_items_6["E"] = c_i5.text_input("Item E", value=st.session_state.spa_items_6["E"])
     st.session_state.spa_items_6["F"] = c_i6.text_input("Item F", value=st.session_state.spa_items_6["F"])
 
-    cols_tr_p = st.columns(3)
-    for idx, (t_num, opt1, opt2) in enumerate(PAIRED_TRIALS_TEMPLATE):
-      with cols_tr_p[idx % 3]:
-        curr_val = st.session_state.spa_paired_choices.get(t_num, opt1)
-        if curr_val not in [opt1, opt2, "None"]:
-          curr_val = opt1
-        choice = st.selectbox(
-            f"Trial {t_num}: {opt1} vs {opt2}",
-            [opt1, opt2, "None"],
-            index=[opt1, opt2, "None"].index(curr_val),
-            format_func=lambda x, o1=opt1, o2=opt2: (f"{o1}: {st.session_state.spa_items_6[o1]}" if x == o1 else (f"{o2}: {st.session_state.spa_items_6[o2]}" if x == o2 else tr("لم يختر", "No Selection"))),
-            key=f"spap_{t_num}",
-        )
-        st.session_state.spa_paired_choices[t_num] = choice
+    for i in range(0, len(PAIRED_TRIALS_TEMPLATE), 3):
+      cols_tr_p = st.columns(3)
+      for j in range(3):
+        if i + j < len(PAIRED_TRIALS_TEMPLATE):
+          t_num, opt1, opt2 = PAIRED_TRIALS_TEMPLATE[i + j]
+          with cols_tr_p[j]:
+            curr_val = st.session_state.spa_paired_choices.get(t_num, opt1)
+            if curr_val not in [opt1, opt2, "None"]:
+              curr_val = opt1
+            choice = st.selectbox(
+                f"T{t_num}: {opt1} vs {opt2}",
+                [opt1, opt2, "None"],
+                index=[opt1, opt2, "None"].index(curr_val),
+                format_func=lambda x, o1=opt1, o2=opt2: (f"{o1}: {st.session_state.spa_items_6[o1]}" if x == o1 else (f"{o2}: {st.session_state.spa_items_6[o2]}" if x == o2 else tr("لم يختر", "No Selection"))),
+                key=f"spap_{t_num}",
+            )
+            st.session_state.spa_paired_choices[t_num] = choice
 
     counts = {k: list(st.session_state.spa_paired_choices.values()).count(k) for k in ["A", "B", "C", "D", "E", "F"]}
     ranked_paired = sorted(counts.items(), key=lambda x: x[1], reverse=True)
@@ -1476,7 +1519,7 @@ elif active == "mod_spa":
     ms_selections = {}
     for idx, t_n in enumerate(range(1, 6)):
       with ms_cols[idx]:
-        ms_selections[t_n] = st.selectbox(f"Trial {t_n}", ["A", "B", "C", "D", "E"], index=idx, format_func=lambda x: f"{x}: {items_5[x]}", key=f"mswo_{t_n}")
+        ms_selections[t_n] = st.selectbox(f"T{t_n}", ["A", "B", "C", "D", "E"], index=idx, format_func=lambda x: f"{x}: {items_5[x]}", key=f"mswo_{t_n}")
     ms_summary = []
     for code, name in items_5.items():
       chosen_trials = [t for t, c in ms_selections.items() if c == code]
@@ -1729,7 +1772,7 @@ elif active == "mod_appendages":
       if p_c2.button("❌ N", key=f"pn_{idx}"):
         item["نتائج الفحص الأسبوعي"].append("N")
         st.rerun()
-      if p_c3.button("A (Absent)", key=f"pa_{idx}"):
+      if p_c3.button("A", key=f"pa_{idx}"):
         item["نتائج الفحص الأسبوعي"].append("A")
         st.rerun()
       if p_c4.button("ND", key=f"pnd_{idx}"):
@@ -1748,11 +1791,15 @@ elif active == "mod_appendages":
 # =========================================================
 elif active == "mod_prepost":
   with st.expander(tr("تعديل درجات التقييم القبلي (Baseline)", "Edit Baseline (Pre) Scores"), expanded=False):
-    cols_pre = st.columns(2)
-    for idx, k in enumerate(st.session_state.pre_scores.keys()):
-      max_v = 15.0 if k in ["Mand", "Tact", "Listener", "VP-MTS", "Play", "Social"] else (10.0 if k in ["Imitation", "Echoic", "LRFFC", "Intraverbal", "Group", "Linguistic"] else 5.0)
-      with cols_pre[idx % 2]:
-        st.session_state.pre_scores[k] = st.number_input(f"Pre: {DOMAIN_NAMES[k]['ar' if is_ar else 'en']}", 0.0, max_v, st.session_state.pre_scores[k], 0.5, key=f"pre_{k}")
+    pre_keys = list(st.session_state.pre_scores.keys())
+    for i in range(0, len(pre_keys), 2):
+      cols_pre = st.columns(2)
+      for j in range(2):
+        if i + j < len(pre_keys):
+          k = pre_keys[i + j]
+          max_v = 15.0 if k in ["Mand", "Tact", "Listener", "VP-MTS", "Play", "Social"] else (10.0 if k in ["Imitation", "Echoic", "LRFFC", "Intraverbal", "Group", "Linguistic"] else 5.0)
+          with cols_pre[j]:
+            st.session_state.pre_scores[k] = st.number_input(f"Pre: {DOMAIN_NAMES[k]['ar' if is_ar else 'en']}", 0.0, max_v, st.session_state.pre_scores[k], 0.5, key=f"pre_{k}")
 
   delta_pts = round(total_milestones - pre_total_milestones, 1)
   delta_age = dev_age - pre_dev_age
