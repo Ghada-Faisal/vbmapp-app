@@ -41,11 +41,16 @@ def get_logo_base64():
 
 logo_b64, logo_filename = get_logo_base64()
 
-# 2. نظام التصميم الدافئ الفاخر (Deep Forest Sage + Warm Terracotta + Linen Paper)
+# 2. نظام التصميم الدافئ الفاخر + حركات تفاعلية دقيقة (Micro-interactions)
 st.markdown(
     """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+@keyframes clinicalFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 
 html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
     direction: RTL !important;
@@ -74,6 +79,7 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {
     border-radius: 18px;
     box-shadow: 0 10px 26px rgba(44, 62, 53, 0.12);
     margin-bottom: 20px;
+    animation: clinicalFadeIn 0.35s ease-out;
 }
 .hero-logo-box {
     display: inline-block;
@@ -83,6 +89,10 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {
     border: 1.5px solid #B85D3B;
     margin-bottom: 14px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    transition: transform 0.25s ease;
+}
+.hero-logo-box:hover {
+    transform: scale(1.02);
 }
 .hero-logo-box img {
     max-height: 85px;
@@ -128,6 +138,7 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {
     border-radius: 10px !important;
     border: 1px solid #DCD5C9 !important;
     direction: LTR !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
 [data-baseweb="input"] input {
     text-align: right !important;
@@ -141,7 +152,7 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {
     box-shadow: 0 0 0 2px rgba(184, 93, 59, 0.15) !important;
 }
 
-/* أزرار الوحدات الإكلينيكية */
+/* أزرار الوحدات الإكلينيكية مع حركة لمسية ناعمة */
 div.stButton > button {
     width: 100%;
     border-radius: 12px !important;
@@ -151,17 +162,20 @@ div.stButton > button {
     padding: 12px 6px !important;
     font-size: 13px !important;
     font-weight: 700 !important;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
     box-shadow: 0 2px 5px rgba(44, 62, 53, 0.03) !important;
     min-height: 64px !important;
     line-height: 1.45 !important;
 }
-div.stButton > button:hover, div.stButton > button:focus {
+div.stButton > button:hover {
     border-color: #B85D3B !important;
     background-color: #2C3E35 !important;
     color: #FAF8F5 !important;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(44, 62, 53, 0.15) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(44, 62, 53, 0.14) !important;
+}
+div.stButton > button:active {
+    transform: translateY(0px) scale(0.985);
 }
 
 /* أزرار التحميل الرسمية */
@@ -173,11 +187,13 @@ div.stDownloadButton > button {
     font-weight: 700 !important;
     font-size: 14px !important;
     padding: 13px 18px !important;
+    transition: all 0.2s ease !important;
     box-shadow: 0 4px 12px rgba(184, 93, 59, 0.2) !important;
 }
 div.stDownloadButton > button:hover {
     background-color: #9E4B2D !important;
     border-color: #2C3E35 !important;
+    transform: translateY(-1px);
 }
 
 /* بطاقات المؤشرات الإكلينيكية */
@@ -188,6 +204,12 @@ div.stDownloadButton > button:hover {
     padding: 14px 16px !important;
     border-radius: 12px !important;
     box-shadow: 0 2px 6px rgba(44, 62, 53, 0.03) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    animation: clinicalFadeIn 0.3s ease-out;
+}
+[data-testid="stMetric"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgba(44, 62, 53, 0.07) !important;
 }
 [data-testid="stMetricLabel"] p {
     color: #5C6660 !important;
@@ -198,6 +220,24 @@ div.stDownloadButton > button:hover {
     color: #2C3E35 !important;
     font-weight: 800 !important;
     font-size: 26px !important;
+}
+
+/* بطاقات الاستنتاج الإكلينيكي */
+.clinical-card {
+    background: #FFFFFF;
+    border: 1px solid #DCD5C9;
+    border-right: 4px solid #B85D3B;
+    padding: 13px 15px;
+    border-radius: 10px;
+    margin-bottom: 9px;
+    color: #222624;
+    font-size: 14px;
+    line-height: 1.6;
+    animation: clinicalFadeIn 0.35s ease-out;
+    transition: border-color 0.2s ease;
+}
+.clinical-card:hover {
+    border-color: #2C3E35;
 }
 
 /* التبويبات */
@@ -212,6 +252,7 @@ button[data-baseweb="tab"] {
     font-size: 13.5px !important;
     color: #6B7570 !important;
     background-color: transparent !important;
+    transition: color 0.2s ease !important;
 }
 button[data-baseweb="tab"][aria-selected="true"] {
     color: #2C3E35 !important;
@@ -219,6 +260,7 @@ button[data-baseweb="tab"][aria-selected="true"] {
 [data-baseweb="tab-highlight"] {
     background-color: #B85D3B !important;
     height: 3px !important;
+    transition: all 0.25s ease !important;
 }
 
 [data-testid="stTable"] {
@@ -227,6 +269,7 @@ button[data-baseweb="tab"][aria-selected="true"] {
     border-radius: 12px !important;
     overflow: hidden;
     border: 1px solid #E5DFD5 !important;
+    animation: clinicalFadeIn 0.3s ease-out;
 }
 th, td {
     text-align: right !important;
@@ -453,18 +496,13 @@ case_id = st.session_state.case_id
 chrono_age = st.session_state.chrono_age
 child_code = st.session_state.child_code
 
-# 5. شبكة الوحدات الإكلينيكية + زر الإدارة الإشرافية الخاص
-col_lbl, col_adm = st.columns([3.2, 1.2])
-with col_lbl:
-  st.markdown(
-      "<div dir='rtl' style='text-align: right; font-size: 14px;"
-      " color: #2C3E35; margin-top: 16px; margin-bottom: 8px;"
-      " font-weight: 800;'>اختر الوحدة الإكلينيكية:</div>",
-      unsafe_allow_html=True,
-  )
-with col_adm:
-  if st.button("⚙ الإدارة", help="لوحة التحكم الخاصة بالمشرفة فقط"):
-    st.session_state.selected_tool = "لوحة التحكم الإشرافية الخاصة"
+# 5. شبكة الوحدات الإكلينيكية الثماني
+st.markdown(
+    "<div dir='rtl' style='text-align: right; width: 100%; font-size: 14px;"
+    " color: #2C3E35; margin-top: 14px; margin-bottom: 8px;"
+    " font-weight: 800;'>اختر الوحدة الإكلينيكية:</div>",
+    unsafe_allow_html=True,
+)
 
 r1c1, r1c2, r1c3, r1c4 = st.columns(4)
 with r1c1:
@@ -869,7 +907,7 @@ elif active == "تقييم VB-MAPP الشامل":
   )
   for f in findings:
     st.markdown(
-        f"<div dir='rtl' style='background:#FFFFFF; border:1px solid #DCD5C9; border-right:4px solid #B85D3B; padding:13px 15px; border-radius:10px; margin-bottom:9px; color:#222624; font-size:14px; line-height:1.6;'>{f}</div>",
+        f"<div dir='rtl' class='clinical-card'>{f}</div>",
         unsafe_allow_html=True,
     )
 
@@ -1374,3 +1412,19 @@ elif active == "تقرير ولي الأمر المبسط":
       value=report_text.strip(),
       height=340,
   )
+
+# =========================================================
+# تذييل الصفحة + بوابة الإدارة الإشرافية الخاصة (مخفية بأناقة في الأسفل)
+# =========================================================
+st.divider()
+f_col1, f_col2 = st.columns([4, 1])
+with f_col1:
+  st.markdown(
+      "<div style='font-size:12px; color:#6B7570; padding-top:8px;'>منظومة بازل"
+      " الإكلينيكية • جميع الحقوق محفوظة لإشراف أ. غادة فيصل</div>",
+      unsafe_allow_html=True,
+  )
+with f_col2:
+  if st.button("⚙", help="لوحة التحكم الخاصة"):
+    st.session_state.selected_tool = "لوحة التحكم الإشرافية الخاصة"
+    st.rerun()
