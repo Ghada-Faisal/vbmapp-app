@@ -11,20 +11,33 @@ from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Inches
 
-# 1. إعداد الصفحة باسم المشروع (حَلْقَة)
+# 1. إعداد الصفحة باسم المشروع (بازل)
 st.set_page_config(
-    page_title="حَلْقَة | نظام الاستدلال السلوكي والتخطيط الإكلينيكي",
+    page_title="بازل | نظام الاستدلال السلوكي والتخطيط الإكلينيكي",
     page_icon="◈",
     layout="centered",
     initial_sidebar_state="collapsed",
 )
 
-# دالة مساعدة لتحميل الشعار وتحويله لصيغة Base64 لعرضه بسلاسة في HTML
+# دالة ذكية للبحث عن ملف الشعار في المستودع وتحويله لعرضه في الواجهة والتقارير
 def get_logo_base64():
-  for fname in ["logo.png", "logo.jpg", "logo.jpeg"]:
+  for fname in [
+      "logo.png",
+      "logo.jpg",
+      "logo.jpeg",
+      "Logo.png",
+      "Logo.jpg",
+      "c4bf9664.jpeg",
+      "c4bf9664.jpg",
+  ]:
     if os.path.exists(fname):
       with open(fname, "rb") as f:
         return base64.b64encode(f.read()).decode(), fname
+  # البحث عن أي صورة في المجلد الرئيسي كخيار احتياطي
+  for f in os.listdir("."):
+    if f.lower().endswith((".png", ".jpg", ".jpeg")):
+      with open(f, "rb") as img_f:
+        return base64.b64encode(img_f.read()).decode(), f
   return None, None
 
 logo_b64, logo_filename = get_logo_base64()
@@ -66,14 +79,14 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {
 .hero-logo-box {
     display: inline-block;
     background-color: #F4F6F8;
-    padding: 10px 18px;
+    padding: 10px 20px;
     border-radius: 14px;
     border: 1.5px solid #B48A3E;
     margin-bottom: 14px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 .hero-logo-box img {
-    max-height: 82px;
+    max-height: 85px;
     width: auto;
     display: block;
     margin: 0 auto;
@@ -384,10 +397,10 @@ DOMAIN_OBJECTIVES = {
     ),
 }
 
-# 3. الترويسة المؤسسية الفخمة المدمجة مع الشعار
+# 3. الترويسة المؤسسية الفخمة المدمجة مع الشعار باسم مشروع (بازل)
 logo_html = (
     f'<div class="hero-logo-box"><img src="data:image/png;base64,{logo_b64}"'
-    ' alt="Halqa Logo"></div>'
+    ' alt="Puzzle Logo"></div>'
     if logo_b64
     else ""
 )
@@ -397,7 +410,7 @@ st.markdown(
 <div class="hero-section" dir="rtl">
     {logo_html}
     <div><span class="hero-badge">إشراف إكلينيكي: غادة فيصل • محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)</span></div>
-    <div class="hero-brand">حَلْقَة</div>
+    <div class="hero-brand">بازل</div>
     <div class="hero-title">نظام الاستدلال السلوكي وتخطيط برامج التدخل الإكلينيكي</div>
     <div class="hero-desc">منظومة سريرية متكاملة للتقييم، المقارنة القبلية والبعدية، وأرشفة ملفات الحالات</div>
 </div>
@@ -678,7 +691,7 @@ if active == "تقييم VB-MAPP الشامل":
   ax.spines["bottom"].set_color("#CBD5E1")
   ax.tick_params(colors="#1E293B", labelsize=9.5)
   ax.set_title(
-      f"Halqa Clinical Engine | Case {case_id} VB-MAPP Profile ({today_str})",
+      f"Puzzle Clinical Engine | Case {case_id} VB-MAPP Profile ({today_str})",
       color="#0B253A",
       fontweight="bold",
       pad=12,
@@ -698,7 +711,7 @@ if active == "تقييم VB-MAPP الشامل":
     )
 
   doc = init_official_doc(
-      f"منظومة حَلْقَة | تقرير التقييم السريري الشامل (VB-MAPP) - ملف {case_id}"
+      f"منظومة بازل | تقرير التقييم السريري الشامل (VB-MAPP) - ملف {case_id}"
   )
   doc.add_paragraph(
       f"تاريخ التقرير: {today_str} | رمز الحالة: {child_code} | العمر الزمني:"
@@ -717,7 +730,7 @@ if active == "تقييم VB-MAPP الشامل":
     doc.add_paragraph(f"{k}: {v}", style="List Bullet")
   doc.add_paragraph("\n---")
   doc.add_paragraph(
-      "صادر عن منظومة حَلْقَة للاستدلال السلوكي وتخطيط برامج التدخل الإكلينيكي | إشراف:"
+      "صادر عن منظومة بازل للاستدلال السلوكي وتخطيط برامج التدخل الإكلينيكي | إشراف:"
       " غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)."
   )
   buf = io.BytesIO()
@@ -725,7 +738,7 @@ if active == "تقييم VB-MAPP الشامل":
   st.download_button(
       "📥 تحميل التقرير السريري الرسمي الموثق (Word)",
       data=buf.getvalue(),
-      file_name=f"Halqa_VBMAPP_{case_id}_{today_str}.docx",
+      file_name=f"Puzzle_VBMAPP_{case_id}_{today_str}.docx",
       use_container_width=True,
   )
 
@@ -831,7 +844,7 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
   ax_cmp.spines["top"].set_visible(False)
   ax_cmp.spines["right"].set_visible(False)
   ax_cmp.set_title(
-      f"Halqa Clinical Engine | Case {case_id} Pre vs. Post ({today_str})",
+      f"Puzzle Clinical Engine | Case {case_id} Pre vs. Post ({today_str})",
       color="#0B253A",
       fontweight="bold",
   )
@@ -840,7 +853,7 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
   st.pyplot(fig_cmp)
 
   doc_cmp = init_official_doc(
-      f"منظومة حَلْقَة | تقرير قياس الأثر والمقارنة القبلية والبعدية - ملف {case_id}"
+      f"منظومة بازل | تقرير قياس الأثر والمقارنة القبلية والبعدية - ملف {case_id}"
   )
   doc_cmp.add_paragraph(
       f"التاريخ: {today_str} | رمز الحالة: {child_code} | العمر الزمني:"
@@ -864,7 +877,7 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
         style="List Bullet",
     )
   doc_cmp.add_paragraph(
-      "\nصادر عن منظومة حَلْقَة | إشراف: غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169"
+      "\nصادر عن منظومة بازل | إشراف: غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169"
       " | QASP-S #14574)."
   )
   cmp_buf = io.BytesIO()
@@ -872,7 +885,7 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
   st.download_button(
       "📥 تحميل تقرير المقارنة القبلية والبعدية (Word)",
       data=cmp_buf.getvalue(),
-      file_name=f"Halqa_PrePost_{case_id}_{today_str}.docx",
+      file_name=f"Puzzle_PrePost_{case_id}_{today_str}.docx",
       use_container_width=True,
   )
 
@@ -933,7 +946,7 @@ elif active == "خطة التدخل الفردية ITP":
     )
 
   doc_itp = init_official_doc(
-      f"منظومة حَلْقَة | خطة التدخل الفردية (ITP) - ملف {case_id} ({today_str})"
+      f"منظومة بازل | خطة التدخل الفردية (ITP) - ملف {case_id} ({today_str})"
   )
   for r in itp_rows:
     doc_itp.add_heading(
@@ -941,7 +954,7 @@ elif active == "خطة التدخل الفردية ITP":
     )
     doc_itp.add_paragraph(r["الهدف السلوكي القابل للقياس (SMART)"])
   doc_itp.add_paragraph(
-      "\nصادر عن منظومة حَلْقَة | إشراف: غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169"
+      "\nصادر عن منظومة بازل | إشراف: غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169"
       " | QASP-S #14574)."
   )
   buf_itp = io.BytesIO()
@@ -949,7 +962,7 @@ elif active == "خطة التدخل الفردية ITP":
   st.download_button(
       "📥 تحميل خطة ITP المعتمدة (Word)",
       data=buf_itp.getvalue(),
-      file_name=f"Halqa_ITP_{case_id}_{today_str}.docx",
+      file_name=f"Puzzle_ITP_{case_id}_{today_str}.docx",
       use_container_width=True,
   )
 
@@ -963,7 +976,7 @@ elif active == "أرشفة واسترجاع ملف الحالة":
   )
 
   case_payload = {
-      "system": "Halqa-Clinical-System",
+      "system": "Puzzle-Clinical-System",
       "date_saved": today_str,
       "case_id": case_id,
       "chrono_age": chrono_age,
@@ -979,7 +992,7 @@ elif active == "أرشفة واسترجاع ملف الحالة":
   st.download_button(
       label=f"◫ حفظ وتنزيل ملف الحالة رقم ({case_id}) للاسترجاع مستقبلاً",
       data=json_str.encode("utf-8"),
-      file_name=f"Halqa_Case_{case_id}_{today_str}.json",
+      file_name=f"Puzzle_Case_{case_id}_{today_str}.json",
       mime="application/json",
       use_container_width=True,
   )
@@ -1017,7 +1030,7 @@ elif active == "أرشفة واسترجاع ملف الحالة":
         st.rerun()
     except Exception:
       st.error(
-          "تعذر قراءة الملف؛ يرجى التأكد من رفع ملف حالة صادر من منظومة حَلْقَة"
+          "تعذر قراءة الملف؛ يرجى التأكد من رفع ملف حالة صادر من منظومة بازل"
           " بصيغة JSON."
       )
 
@@ -1097,7 +1110,7 @@ elif active == "ورقة جمع البيانات DTT":
     st.download_button(
         "📥 تصدير سجل الجلسة (Excel)",
         data=dtt_buf.getvalue(),
-        file_name=f"Halqa_DTT_{case_id}_{today_str}.xlsx",
+        file_name=f"Puzzle_DTT_{case_id}_{today_str}.xlsx",
         use_container_width=True,
     )
   else:
@@ -1165,7 +1178,7 @@ elif active == "تقرير ولي الأمر المبسط":
   report_text = f"""
 عزيزي ولي أمر الطفل ({child_code})، تحية طيبة وبعد،
 
-بناءً على التقييم السلوكي الشامل الذي أُجري للطفل عبر منظومة (حَلْقَة) بتاريخ {today_str} (العمر الزمني: {chrono_age} شهراً)، نشارككم ملخص نقاط القوة وأولويات المرحلة القادمة:
+بناءً على التقييم السلوكي الشامل الذي أُجري للطفل عبر منظومة (بازل) بتاريخ {today_str} (العمر الزمني: {chrono_age} شهراً)، نشارككم ملخص نقاط القوة وأولويات المرحلة القادمة:
 
 1. أبرز نقاط القوة لدى طفلكم حالياً:
 يُظهر الطفل تميزاً واضحاً في مهارات ({strongest[0][0]})، ({strongest[1][0]})، و({strongest[2][0]})، وهي مهارات نعتمد عليها كركيزة أساسية لتطوير تواصله اليومي.
