@@ -10,12 +10,12 @@ from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Inches
 
-# 1. إعداد الصفحة باسم المشروع (بازل | Puzzle)
+# 1. إعداد الصفحة باسم المشروع (بازل | Puzzle) مع تفعيل الشريط الجانبي للتمرير
 st.set_page_config(
     page_title="بازل | Puzzle Clinical Behavioral System",
     page_icon="◈",
     layout="centered",
-    initial_sidebar_state="collapsed",
+    initial_sidebar_state="auto",
 )
 
 def get_logo_base64():
@@ -81,92 +81,92 @@ ALL_MODULES_META = [
     {
         "id": "mod_milestones",
         "stage": "eval",
-        "stage_ar": "التقييمات الإكلينيكية",
+        "stage_ar": "قسم التقييمات الإكلينيكية",
         "stage_en": "Clinical Assessments",
         "title_ar": "1. تقييم المعالم النمائية (170 معلماً)",
         "title_en": "1. Milestones Assessment (170)",
-        "sub_ar": "المستويات الثلاثة والشبكة التفصيلية",
-        "sub_en": "3 Developmental Levels & Master Scoring Grid",
+        "sub_ar": "المستويات الثلاثة والشبكة التفصيلية + تقرير المرحلة",
+        "sub_en": "3 Developmental Levels, Grid & Stage Report",
     },
     {
         "id": "mod_barriers",
         "stage": "eval",
-        "stage_ar": "التقييمات الإكلينيكية",
+        "stage_ar": "قسم التقييمات الإكلينيكية",
         "stage_en": "Clinical Assessments",
         "title_ar": "2. تقييم عوائق التعلم (24 عائقاً)",
         "title_en": "2. Barriers Assessment (24)",
-        "sub_ar": "تحديد أولويات التدخل السلوكي (BIP)",
-        "sub_en": "Behavioral Intervention Plan (BIP) Priorities",
+        "sub_ar": "تحديد أولويات التدخل السلوكي (BIP) + تقرير المرحلة",
+        "sub_en": "Behavioral Intervention Plan (BIP) & Stage Report",
     },
     {
         "id": "mod_transition",
         "stage": "eval",
-        "stage_ar": "التقييمات الإكلينيكية",
+        "stage_ar": "قسم التقييمات الإكلينيكية",
         "stage_en": "Clinical Assessments",
         "title_ar": "3. تقييم الجاهزية الانتقالية (18 محوراً)",
         "title_en": "3. Transition Assessment (18)",
-        "sub_ar": "تحديد التنسيب التعليمي (LRE)",
-        "sub_en": "Least Restrictive Environment (LRE) Placement",
+        "sub_ar": "تحديد التنسيب التعليمي (LRE) + تقرير المرحلة",
+        "sub_en": "LRE Placement & Stage Report",
     },
     {
         "id": "mod_spa",
         "stage": "eval",
-        "stage_ar": "التقييمات الإكلينيكية",
+        "stage_ar": "قسم التقييمات الإكلينيكية",
         "stage_en": "Clinical Assessments",
         "title_ar": "4. تقييم المعززات (SPA)",
         "title_en": "4. Stimulus Preference Assessment (SPA)",
-        "sub_ar": "المفرد، المزدوج، المتعدد، والسلوك الحر",
-        "sub_en": "Paired, Single, MSWO/MSW & Free Operant",
+        "sub_ar": "المفرد، المزدوج، المتعدد، السلوك الحر + تقرير المرحلة",
+        "sub_en": "Paired, Single, MSWO/MSW, Free Operant & Report",
     },
     {
         "id": "mod_itp",
         "stage": "train",
-        "stage_ar": "برامج التدريب والملحقات",
-        "stage_en": "Training & Appendages",
-        "title_ar": "5. خطة البرامج التدريبية (ITP)",
-        "title_en": "5. Individualized Treatment Plan (ITP)",
-        "sub_ar": "ترتيب الأولويات وبناء البرامج النشطة",
-        "sub_en": "Clinical Prioritization & Active Programs",
+        "stage_ar": "قسم التدريب والملحقات",
+        "stage_en": "Training & Follow-up",
+        "title_ar": "1. خطة البرامج التدريبية (ITP)",
+        "title_en": "1. Individualized Treatment Plan (ITP)",
+        "sub_ar": "ترتيب الأولويات وبناء البرامج + وثيقة الخطة",
+        "sub_en": "Clinical Prioritization & ITP Document",
     },
     {
         "id": "mod_dtt",
         "stage": "train",
-        "stage_ar": "برامج التدريب والملحقات",
-        "stage_en": "Training & Appendages",
-        "title_ar": "6. التدريب (DTT / DTI) وتصحيح الأخطاء",
-        "title_en": "6. DTT / DTI & Error Correction",
-        "sub_ar": "المساعدات، الاقتران، المراحل، ونموذج 10 محاولات",
-        "sub_en": "Prompts, Pairing, Phases & 10-Trial Data Sheet",
+        "stage_ar": "قسم التدريب والملحقات",
+        "stage_en": "Training & Follow-up",
+        "title_ar": "2. التدريب (DTT / DTI) وتصحيح الأخطاء",
+        "title_en": "2. DTT / DTI & Error Correction",
+        "sub_ar": "المساعدات، الاقتران، المراحل + ورقة 10 محاولات",
+        "sub_en": "Prompts, Pairing, Phases & 10-Trial Sheet",
     },
     {
         "id": "mod_appendages",
         "stage": "train",
-        "stage_ar": "برامج التدريب والملحقات",
-        "stage_en": "Training & Appendages",
-        "title_ar": "7. ملحقات التدريب الرسمية (1 – 5)",
-        "title_en": "7. Training Appendages (1 – 5)",
-        "sub_ar": "التتبع، الرسم التراكمي، الفحص Y/N، المتقن",
-        "sub_en": "Skill Tracking, Cumulative Graph, Probe & Mastered",
+        "stage_ar": "قسم التدريب والملحقات",
+        "stage_en": "Training & Follow-up",
+        "title_ar": "3. ملحقات التدريب الرسمية (1 – 5)",
+        "title_en": "3. Training Appendages (1 – 5)",
+        "sub_ar": "التتبع، الرسم التراكمي، الفحص Y/N، المتقن + التقرير",
+        "sub_en": "Tracking, Cumulative Graph, Probe & Report",
     },
     {
         "id": "mod_prepost",
         "stage": "train",
-        "stage_ar": "برامج التدريب والملحقات",
-        "stage_en": "Training & Appendages",
-        "title_ar": "8. المقارنة القبلية والبعدية",
-        "title_en": "8. Pre / Post Assessment Comparison",
-        "sub_ar": "قياس الأثر النمائي بين بداية ونهاية العام",
-        "sub_en": "Baseline vs. Current Outcome Analytics",
+        "stage_ar": "قسم التدريب والملحقات",
+        "stage_en": "Training & Follow-up",
+        "title_ar": "4. المقارنة القبلية والبعدية",
+        "title_en": "4. Pre / Post Assessment Comparison",
+        "sub_ar": "قياس الأثر النمائي + تقرير المقارنة",
+        "sub_en": "Baseline vs. Current Outcome & Report",
     },
     {
         "id": "mod_family_archive",
         "stage": "train",
-        "stage_ar": "برامج التدريب والملحقات",
-        "stage_en": "Training & Appendages",
-        "title_ar": "9. تقرير الأسرة وأرشفة الملف (Excel)",
-        "title_en": "9. Family Report & Excel Case Archive",
-        "sub_ar": "تصدير ملخص الأسرة وحفظ/استرجاع ملف Excel",
-        "sub_en": "Caregiver Summary & .xlsx Case Backup/Restore",
+        "stage_ar": "قسم التدريب والملحقات",
+        "stage_en": "Training & Follow-up",
+        "title_ar": "5. تقرير الأسرة، التقرير الشامل والأرشيف",
+        "title_en": "5. Family Report, Master Report & Archive",
+        "sub_ar": "التقرير النهائي المجمّع، أرشيف التقارير، وملف Excel",
+        "sub_en": "Master Report, Reports Log & .xlsx Archive",
     },
 ]
 
@@ -341,9 +341,11 @@ INITIAL_OBJECTIVES = {
     },
 }
 
-# تهيئة حالة الجلسة واللغة (AR / EN)
+# تهيئة حالة الجلسة واللغة والمسار النشط
 if "lang" not in st.session_state:
   st.session_state.lang = "ar"
+if "selected_track" not in st.session_state:
+  st.session_state.selected_track = "eval"  # 'eval' للتقييمات أو 'train' للتدريب
 if "selected_tool" not in st.session_state:
   st.session_state.selected_tool = "home"
 if "menu_drawer_open" not in st.session_state:
@@ -367,6 +369,12 @@ if "transition_scores" not in st.session_state:
 if "grid_cells" not in st.session_state:
   st.session_state.grid_cells = {}
 
+# تتبع المراحل المنجزة وأرشيف التقارير
+if "completed_stages" not in st.session_state:
+  st.session_state.completed_stages = set()
+if "reports_archive" not in st.session_state:
+  st.session_state.reports_archive = []
+
 # سجل الحالات السري الخاص بالمشرفة فقط
 if "student_registry" not in st.session_state:
   st.session_state.student_registry = {
@@ -388,11 +396,18 @@ if "student_registry" not in st.session_state:
 if "reveal_real_name_in_reports" not in st.session_state:
   st.session_state.reveal_real_name_in_reports = False
 
-# ألوان الهوية المعتمدة
 if "admin_unlocked" not in st.session_state:
   st.session_state.admin_unlocked = False
 if "admin_pin" not in st.session_state:
   st.session_state.admin_pin = "14574"
+
+# التحقق من رابط الدخول السري للمشرفة فقط (/?admin=14574)
+query_admin = st.query_params.get("admin", "")
+if query_admin == st.session_state.admin_pin:
+  st.session_state.admin_unlocked = True
+  st.session_state.selected_tool = "admin"
+
+# إعدادات الهوية والتخصيص
 if "cfg_primary_color" not in st.session_state:
   st.session_state.cfg_primary_color = "#1B2A4A"
 if "cfg_accent_color" not in st.session_state:
@@ -415,6 +430,20 @@ if "cfg_clinic_name_ar" not in st.session_state:
   st.session_state.cfg_clinic_name_ar = "منظومة الاستدلال السلوكي والتدخل الإكلينيكي"
 if "cfg_clinic_name_en" not in st.session_state:
   st.session_state.cfg_clinic_name_en = "Behavioral Reasoning & Clinical Intervention System"
+if "cfg_hero_desc_ar" not in st.session_state:
+  st.session_state.cfg_hero_desc_ar = (
+      "منصة سريرية متكاملة مقسمة إلى مسارين مستقلين: مسار التقييمات الإكلينيكية"
+      " (المعالم، العوائق، الانتقالية، المعززات) ومسار برامج التدريب والمتابعة"
+      " (ITP, DTT/DTI, الملحقات، والأرشيف)، مع إمكانية سحب تقرير لكل مرحلة"
+      " وتقرير نهائي شامل."
+  )
+if "cfg_hero_desc_en" not in st.session_state:
+  st.session_state.cfg_hero_desc_en = (
+      "An integrated clinical platform organized into two clear tracks: Clinical"
+      " Assessments (Milestones, Barriers, Transition, SPA) and Training &"
+      " Follow-up (ITP, DTT/DTI, Appendages, Archive), supporting stage-by-stage"
+      " and comprehensive final reports."
+  )
 if "cfg_therapists" not in st.session_state:
   st.session_state.cfg_therapists = [
       "غادة فيصل / Ghada Faisal (IBA / QASP-S)",
@@ -493,7 +522,23 @@ border_side = "border-right" if is_ar else "border-left"
 def tr(ar_text, en_text):
   return ar_text if is_ar else en_text
 
-# 2. CSS متجاوب بالكامل مع تثبيت الأزرار الأفقية دون قصّ على الموبايل
+def archive_report(report_title, report_type, file_name, file_bytes, mime_type, stage_id=None):
+  if stage_id:
+    st.session_state.completed_stages.add(stage_id)
+  exists = any(r["file_name"] == file_name for r in st.session_state.reports_archive)
+  if not exists:
+    st.session_state.reports_archive.insert(0, {
+        "timestamp": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "case_id": st.session_state.case_id,
+        "child_code": st.session_state.child_code,
+        "title": report_title,
+        "type": report_type,
+        "file_name": file_name,
+        "bytes": file_bytes,
+        "mime": mime_type,
+    })
+
+# 2. CSS متجاوب بالكامل
 p_col = st.session_state.cfg_primary_color
 a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
@@ -519,15 +564,22 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{
     overflow-x: hidden !important;
 }}
 
+[data-testid="stSidebar"] {{
+    direction: {dir_css} !important;
+    text-align: {align_css} !important;
+    background-color: {bg_col} !important;
+    border-left: 1px solid #E2DDD5 !important;
+    border-right: 1px solid #E2DDD5 !important;
+}}
+#MainMenu, footer {{visibility: hidden;}}
+
 .block-container {{
-    padding-left: 0.85rem !important;
-    padding-right: 0.85rem !important;
-    padding-top: 1rem !important;
-    max-width: 760px !important;
+    padding-left: 0.9rem !important;
+    padding-right: 0.9rem !important;
+    padding-top: 1.2rem !important;
+    max-width: 780px !important;
     box-sizing: border-box !important;
 }}
-
-#MainMenu, footer, header {{visibility: hidden;}}
 
 label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {{
     direction: {dir_css} !important;
@@ -549,22 +601,18 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     border: 1px solid #E2E6F0 !important;
 }}
 
-/* ضبط الأعمدة الأفقية على الموبايل بدقة تمنع الخروج عن حدود الشاشة */
 [data-testid="stHorizontalBlock"] {{
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
     gap: 8px !important;
 }}
-
-[data-testid="stColumn"],
-[data-testid="column"] {{
+[data-testid="stColumn"], [data-testid="column"] {{
     min-width: 0 !important;
     box-sizing: border-box !important;
 }}
 
 @media (max-width: 640px) {{
-    /* صفوف الأزرار والمؤشرات (بدون حقول إدخال): تبقى أفقية جنباً إلى جنب وتتقاسم العرض بالتساوي */
     [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) {{
         display: flex !important;
         flex-direction: row !important;
@@ -579,7 +627,6 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
         min-width: 0px !important;
         max-width: 100% !important;
     }}
-    /* صفوف حقول الإدخال والقوائم المنسدلة: تلتف عمودياً بعرض 100% */
     [data-testid="stHorizontalBlock"]:has(input),
     [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) {{
         flex-direction: column !important;
@@ -594,7 +641,6 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     }}
 }}
 
-/* الشريط العلوي المؤسسي */
 .top-navbar {{
     background-color: {p_col};
     color: #FFFFFF;
@@ -619,12 +665,11 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     font-weight: 600;
 }}
 
-/* بطاقة الشعار الدائرية الدافئة */
 .editorial-hero-card {{
     background: radial-gradient(circle at center, #FFFFFF 0%, {bg_col} 100%);
     border: 1px solid #EAE6DF;
     border-radius: 18px;
-    padding: 20px 14px 16px 14px;
+    padding: 22px 18px 20px 18px;
     text-align: center !important;
     margin-bottom: 14px;
     animation: editorialFade 0.35s ease-out;
@@ -657,7 +702,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     display: inline-block;
     background-color: #EEF1F8;
     color: #3B4D80 !important;
-    padding: 4px 12px;
+    padding: 4px 14px;
     border-radius: 50px;
     font-size: 11.5px;
     font-weight: 700;
@@ -665,12 +710,22 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
 }}
 
 .editorial-main-title {{
-    font-size: clamp(19px, 5vw, 25px);
+    font-size: clamp(20px, 5vw, 26px);
     font-weight: 800;
     color: {p_col} !important;
     line-height: 1.35;
-    margin: 4px 0 6px 0;
+    margin: 4px 0 10px 0;
     text-align: center !important;
+}}
+
+.hero-user-desc {{
+    font-size: 13.5px;
+    color: #475569 !important;
+    line-height: 1.7;
+    max-width: 620px;
+    margin: 0 auto !important;
+    text-align: center !important;
+    font-weight: 500;
 }}
 
 .breadcrumb-bar {{
@@ -752,7 +807,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     border-radius: 10px;
     font-size: 13.5px;
     font-weight: 800;
-    margin: 16px 0 10px 0;
+    margin: 14px 0 10px 0;
 }}
 
 [data-baseweb="input"], [data-baseweb="base-input"] {{
@@ -863,204 +918,6 @@ th, td {{ text-align: {align_css} !important; font-family: 'Cairo', 'Inter', san
     unsafe_allow_html=True,
 )
 
-# 3. الشريط العلوي المؤسسي + صف أفقي مضبوط للقائمة الرئيسية واللغة
-st.markdown(
-    """
-    <div class='top-navbar'>
-        <div>
-            <div class='top-navbar-brand'>بازل | Puzzle</div>
-            <div class='top-navbar-sub'>Clinical Behavioral Intelligence</div>
-        </div>
-        <div style='font-size:11px; color:#F5B7A6; font-weight:700;'>● ABA / VB-MAPP</div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
-bar_c1, bar_c2 = st.columns([1, 1])
-with bar_c1:
-  menu_label = tr("✕ إغلاق", "✕ Close") if st.session_state.menu_drawer_open else tr("☰ القائمة", "☰ Menu")
-  if st.button(menu_label, key="toggle_main_drawer", use_container_width=True):
-    st.session_state.menu_drawer_open = not st.session_state.menu_drawer_open
-    st.rerun()
-with bar_c2:
-  lang_btn_lbl = "English 🌐" if is_ar else "العربية 🌐"
-  if st.button(lang_btn_lbl, key="switch_lang_btn", use_container_width=True):
-    st.session_state.lang = "en" if is_ar else "ar"
-    st.rerun()
-
-# القائمة الرئيسية المنبثقة
-if st.session_state.menu_drawer_open:
-  st.markdown("<div class='drawer-panel'>", unsafe_allow_html=True)
-  drawer_heading = tr("☰ القائمة الرئيسية السريعة لمنظومة بازل", "☰ Puzzle Quick Navigation Menu")
-  st.markdown(
-      f"<div style='font-weight:800; font-size:14.5px; color:{p_col}; margin-bottom:10px;'>{drawer_heading}</div>",
-      unsafe_allow_html=True,
-  )
-  if st.button(tr("⌂ الصفحة الرئيسية والشعار", "⌂ Home & Overview"), key="drw_home"):
-    st.session_state.selected_tool = "home"
-    st.session_state.menu_drawer_open = False
-    st.rerun()
-  for m in [mod for mod in ALL_MODULES_META if st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
-    m_title = m["title_ar"] if is_ar else m["title_en"]
-    icon_ch = "◈" if m["stage"] == "eval" else "❖"
-    if st.button(f"{icon_ch} {m_title}", key=f"drw_{m['id']}"):
-      st.session_state.selected_tool = m["id"]
-      st.session_state.menu_drawer_open = False
-      st.rerun()
-  if st.button(tr("⚙ لوحة التحكم وسجل الأسماء السري", "⚙ Supervisory Control Panel"), key="drw_admin"):
-    st.session_state.selected_tool = "admin"
-    st.session_state.menu_drawer_open = False
-    st.rerun()
-  st.markdown("</div>", unsafe_allow_html=True)
-
-active = st.session_state.selected_tool
-today_str = datetime.date.today().strftime("%Y-%m-%d")
-
-# بطاقة الشعار الدائرية في الرئيسية
-if active == "home":
-  logo_img_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle Logo">' if logo_b64 else '<span style="font-size:30px; font-weight:800;">بازل</span>'
-  cat_text = tr("تحليل السلوك التطبيقي • التقييم والتدخل الإكلينيكي", "Applied Behavior Analysis • Clinical Assessment & Intervention")
-  clinic_title = tr(st.session_state.cfg_clinic_name_ar, st.session_state.cfg_clinic_name_en)
-  st.markdown(
-      f"""
-      <div class='editorial-hero-card'>
-          <div class='circular-logo-ring'>{logo_img_tag}</div>
-          <div><span class='category-pill'>{cat_text}</span></div>
-          <div class='editorial-main-title'>{clinic_title}</div>
-      </div>
-      """,
-      unsafe_allow_html=True,
-  )
-
-# شريط المسار (Breadcrumb)
-curr_stage_name = tr("الواجهة الرئيسية", "Dashboard")
-curr_page_title = tr("القائمة الرئيسية", "Home")
-for m in ALL_MODULES_META:
-  if m["id"] == active:
-    curr_stage_name = m["stage_ar"] if is_ar else m["stage_en"]
-    curr_page_title = m["title_ar"] if is_ar else m["title_en"]
-if active == "admin":
-  curr_stage_name = tr("الإدارة الإشرافية", "Supervisory Control")
-  curr_page_title = tr("لوحة التحكم وسجل الأسماء السري", "Control Panel & Confidential Registry")
-
-home_word = tr("الرئيسية", "Home")
-st.markdown(
-    f"<div class='breadcrumb-bar'>{home_word} &nbsp;›&nbsp; {curr_stage_name} &nbsp;›&nbsp; <span>{curr_page_title}</span></div>",
-    unsafe_allow_html=True,
-)
-
-# بطاقة المشرف بشعار بازل الدائري المصغر
-mini_logo_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle">' if logo_b64 else 'بازل'
-supervisor_line = tr(
-    "إشراف إكلينيكي: غادة فيصل • محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)",
-    "Clinical Supervision: Ghada Faisal • Certified Behavior Analyst (IBA #108739169 | QASP-S #14574)",
-)
-date_lbl = tr("التاريخ:", "Date:")
-round_lbl = tr("الدورة:", "Round:")
-st.markdown(
-    f"""
-    <div class='author-meta-row'>
-        <div class='author-avatar'>{mini_logo_tag}</div>
-        <div style='font-size:11.5px; line-height:1.5;'>
-            <div style='font-weight:800; color:{p_col};'>{supervisor_line}</div>
-            <div style='color:#64748B;'>{date_lbl} {today_str} • {round_lbl} {st.session_state.eval_round}</div>
-        </div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
-# 5. شريط تعريف الحالة المتجاوب
-registered_codes = list(st.session_state.student_registry.keys())
-col_sel, col_id = st.columns(2)
-with col_sel:
-  chosen_reg = st.selectbox(tr("ملف مسجّل", "Registered Case"), [tr("-- ملف جديد / حر --", "-- New / Custom Case --")] + registered_codes, key="reg_selector")
-  if chosen_reg in registered_codes and chosen_reg != st.session_state.case_id:
-    st.session_state.case_id = chosen_reg
-    st.session_state.child_code = st.session_state.student_registry[chosen_reg]["initials"]
-    st.session_state.chrono_age = st.session_state.student_registry[chosen_reg]["age_months"]
-    st.rerun()
-with col_id:
-  st.session_state.case_id = st.text_input(tr("كود الطالب (المشفّر)", "Encrypted Case ID"), value=st.session_state.case_id)
-
-col_age, col_rnd = st.columns(2)
-with col_age:
-  st.session_state.chrono_age = st.number_input(tr("العمر (شهور)", "Age (Months)"), 1, 240, st.session_state.chrono_age)
-with col_rnd:
-  rounds_list = [
-      "التقييم الأول / Initial Assessment",
-      "التقييم الثاني / 2nd Assessment",
-      "التقييم الثالث / 3rd Assessment",
-      "التقييم الرابع / 4th Assessment",
-  ]
-  st.session_state.eval_round = st.selectbox(
-      tr("دورة التقييم", "Assessment Round"),
-      rounds_list,
-      index=rounds_list.index(st.session_state.eval_round) if st.session_state.eval_round in rounds_list else 0,
-  )
-
-case_id = st.session_state.case_id
-chrono_age = st.session_state.chrono_age
-
-reg_info = st.session_state.student_registry.get(case_id)
-if reg_info:
-  st.session_state.child_code = reg_info["initials"]
-  if st.session_state.admin_unlocked:
-    display_identity = f"{reg_info['full_name']} ({case_id})"
-    privacy_status = tr("🔓 وضع المشرفة نشط", "🔓 Supervisor Mode")
-  else:
-    display_identity = f"[{case_id}] • {reg_info['initials']}"
-    privacy_status = tr("🔒 خصوصية محمية", "🔒 Shield Active")
-else:
-  display_identity = f"[{case_id}] • {st.session_state.child_code}"
-  privacy_status = tr("🔒 خصوصية محمية", "🔒 Shield Active")
-
-child_code = display_identity if (reg_info and st.session_state.admin_unlocked and st.session_state.reveal_real_name_in_reports) else f"{st.session_state.child_code} ({case_id})"
-
-active_case_lbl = tr("الملف النشط:", "Active Case:")
-st.markdown(
-    f"<div style='background:#EEF1F8; border-radius:10px; padding:8px 12px; font-size:12px; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between;'><span><strong>{active_case_lbl}</strong> {display_identity}</span><span>{privacy_status}</span></div>",
-    unsafe_allow_html=True,
-)
-
-# بناء تسلسل الصفحات النشطة للـ Pagination
-ACTIVE_PAGES_SEQUENCE = ["home"] + [
-    m["id"]
-    for m in ALL_MODULES_META
-    if st.session_state.cfg_enabled_modules.get(m["id"], True)
-]
-
-def render_nav_bar(key_suffix="top"):
-  if active in ACTIVE_PAGES_SEQUENCE and active != "home":
-    curr_idx = ACTIVE_PAGES_SEQUENCE.index(active)
-    total_pages = len(ACTIVE_PAGES_SEQUENCE) - 1
-    n1, n2, n3, n4 = st.columns([1.3, 1.0, 1.2, 1.0])
-    with n1:
-      if st.button(tr("→ الرئيسية", "← Home"), key=f"home_{key_suffix}"):
-        st.session_state.selected_tool = "home"
-        st.rerun()
-    with n2:
-      if curr_idx > 1:
-        if st.button(tr("▶ السابق", "‹ Prev"), key=f"prev_{key_suffix}"):
-          st.session_state.selected_tool = ACTIVE_PAGES_SEQUENCE[curr_idx - 1]
-          st.rerun()
-    with n3:
-      page_text = tr(f"{curr_idx} / {total_pages}", f"{curr_idx} of {total_pages}")
-      st.markdown(
-          f"<div style='background:#EEF1F8; border-radius:10px; padding:10px 4px; text-align:center; font-size:12px; font-weight:800;'>{page_text}</div>",
-          unsafe_allow_html=True,
-      )
-    with n4:
-      if curr_idx < total_pages:
-        if st.button(tr("التالي ◀", "Next ›"), key=f"next_{key_suffix}"):
-          st.session_state.selected_tool = ACTIVE_PAGES_SEQUENCE[curr_idx + 1]
-          st.rerun()
-  elif active == "admin":
-    if st.button(tr("→ رجوع للقائمة الرئيسية", "← Back to Main Menu"), key=f"home_adm_{key_suffix}"):
-      st.session_state.selected_tool = "home"
-      st.rerun()
-
 # الحسابات السريرية المشتركة
 def calc_dev_age(total_pts):
   if total_pts <= 25:
@@ -1070,6 +927,8 @@ def calc_dev_age(total_pts):
   else:
     return round(30 + ((total_pts - 75) / 95) * 18)
 
+case_id = st.session_state.case_id
+chrono_age = st.session_state.chrono_age
 total_milestones = sum(st.session_state.scores.values())
 pre_total_milestones = sum(st.session_state.pre_scores.values())
 dev_age = calc_dev_age(total_milestones)
@@ -1077,6 +936,7 @@ pre_dev_age = calc_dev_age(pre_total_milestones)
 clinical_gap = max(0, chrono_age - dev_age)
 total_barriers = sum(st.session_state.barriers.values())
 total_transition = sum(st.session_state.transition_scores.values())
+today_str = datetime.date.today().strftime("%Y-%m-%d")
 
 def get_placement_recommendation(t_score):
   if t_score <= 35:
@@ -1135,8 +995,321 @@ def init_official_doc(title_text):
   h.alignment = WD_ALIGN_PARAGRAPH.RIGHT if is_ar else WD_ALIGN_PARAGRAPH.LEFT
   return doc
 
+# بناء تقرير التقييمات الشامل (المراحل 1–4)
+def build_assessments_summary_report(c_identity):
+  title = tr(
+      f"منظومة بازل | تقرير التقييمات الإكلينيكية الشامل - ملف {case_id}",
+      f"Puzzle Clinical System | Comprehensive Assessments Report - Case {case_id}",
+  )
+  doc = init_official_doc(title)
+  doc.add_paragraph(f"Date: {today_str} | Round: {st.session_state.eval_round} | Case: {c_identity} | Age: {chrono_age} mos")
+  doc.add_heading(tr("1. المعالم النمائية (170 معلماً):", "1. Milestones Assessment (170):"), 2)
+  doc.add_paragraph(f"Score: {total_milestones}/170 | Dev Age: {dev_age} mos | Gap: {clinical_gap} mos")
+  for f in get_clinical_findings():
+    doc.add_paragraph(f, style="List Bullet")
+  doc.add_heading(tr("2. عوائق التعلم (24 عائقاً):", "2. Barriers Assessment (24):"), 2)
+  doc.add_paragraph(f"Total Barriers: {total_barriers}/96")
+  doc.add_heading(tr("3. الجاهزية الانتقالية (18 محوراً):", "3. Transition Assessment (18):"), 2)
+  doc.add_paragraph(f"Score: {total_transition}/90 | {get_placement_recommendation(total_transition)}")
+  doc.add_heading(tr("4. المعززات العليا المعتمدة (SPA):", "4. Top Reinforcers (SPA):"), 2)
+  doc.add_paragraph(f"HP Reinforcers: {', '.join(st.session_state.spa_top_reinforcers)}")
+  a_buf = io.BytesIO()
+  doc.save(a_buf)
+  return title, a_buf.getvalue()
+
+# بناء التقرير النهائي الشامل لكافة المراحل
+def build_master_comprehensive_report(c_identity):
+  title = tr(
+      f"منظومة بازل | التقرير الإكلينيكي النهائي الشامل لكافة المراحل - ملف {case_id}",
+      f"Puzzle Clinical System | Master Comprehensive Final Report - Case {case_id}",
+  )
+  doc = init_official_doc(title)
+  doc.add_paragraph(
+      f"Date: {today_str} | Assessment Round: {st.session_state.eval_round} |"
+      f" Case: {c_identity} | Chronological Age: {chrono_age} mos"
+  )
+
+  doc.add_heading(tr("أولاً: نتائج تقييم المعالم النمائية (170 معلماً)", "1. Milestones Assessment Results (170)"), 2)
+  doc.add_paragraph(f"Total Score: {total_milestones} / 170 | Estimated Developmental Age: {dev_age} mos | Developmental Gap: {clinical_gap} mos")
+  for f in get_clinical_findings():
+    doc.add_paragraph(f, style="List Bullet")
+  for k, v in st.session_state.scores.items():
+    doc.add_paragraph(f"{DOMAIN_NAMES[k]['ar' if is_ar else 'en']}: {v}", style="List Bullet")
+
+  doc.add_heading(tr("ثانياً: تحليل عوائق التعلم (24 عائقاً)", "2. Learning Barriers Assessment (24)"), 2)
+  doc.add_paragraph(f"Total Barriers Burden: {total_barriers} / 96")
+  for b_k, b_v in st.session_state.barriers.items():
+    if b_v >= 2:
+      doc.add_paragraph(f"{b_k}: {b_v} / 4", style="List Bullet")
+
+  doc.add_heading(tr("ثالثاً: تقييم الجاهزية الانتقالية (18 محوراً) والتنسيب التعليمي", "3. Transition Assessment (18 Axes) & LRE Placement"), 2)
+  doc.add_paragraph(f"Transition Total Score: {total_transition} / 90")
+  doc.add_paragraph(get_placement_recommendation(total_transition))
+
+  doc.add_heading(tr("رابعاً: المعززات المفضلة المعتمدة (SPA Hierarchy)", "4. Identified High-Preference Reinforcers (SPA)"), 2)
+  doc.add_paragraph(f"Top HP Reinforcers: {', '.join(st.session_state.spa_top_reinforcers)}")
+
+  doc.add_heading(tr("خامساً: خطة البرامج التدريبية الفردية (ITP)", "5. Individualized Treatment Plan (ITP)"), 2)
+  max_p = st.session_state.cfg_max_programs
+  foundational_keys = ["Mand", "Listener", "Imitation", "Echoic", "Play", "Social", "Tact", "VP-MTS", "Vocal"]
+  candidates = [(k, st.session_state.scores[k]) for k in foundational_keys if st.session_state.scores[k] < 10.0]
+  priority_domains = sorted(candidates, key=lambda x: x[1])[:max_p]
+  for idx, (dom, sc) in enumerate(priority_domains, 1):
+    obj_txt = st.session_state.cfg_objectives.get(dom, INITIAL_OBJECTIVES[dom])["ar" if is_ar else "en"]
+    doc.add_paragraph(f"Program #{idx} - {DOMAIN_NAMES[dom]['ar' if is_ar else 'en']} (Current: {sc}): {obj_txt}", style="List Bullet")
+
+  doc.add_heading(tr("سادساً: المقارنة القبلية والبعدية (Pre vs. Post)", "6. Pre vs. Post Outcome Comparison"), 2)
+  delta_pts = round(total_milestones - pre_total_milestones, 1)
+  doc.add_paragraph(f"Baseline (Pre): {pre_total_milestones}/170 (Dev Age: {pre_dev_age}m) -> Current (Post): {total_milestones}/170 (Dev Age: {dev_age}m) | Net Gain: {delta_pts:+.1f} pts")
+
+  doc.add_heading(tr("سابعاً: ملخص العناصر والمهارات المتقنة (Mastered Items)", "7. Summary of Mastered Items"), 2)
+  for idx, m_item in enumerate(st.session_state.mastered_items, 1):
+    doc.add_paragraph(f"{idx}. {m_item}")
+
+  doc.add_paragraph("\n---")
+  doc.add_paragraph(
+      tr(
+          "صادر عن منظومة بازل الإكلينيكية • إشراف: غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574) © 2025",
+          "Issued by Puzzle Clinical System • Supervised by Ghada Faisal – Certified Behavior Analyst (IBA #108739169 | QASP-S #14574) © 2025",
+      )
+  )
+  m_buf = io.BytesIO()
+  doc.save(m_buf)
+  return title, m_buf.getvalue()
+
 # =========================================================
-# الصفحة الرئيسية (المؤشرات + الوحدات المنظمة بوضوح كامل دون قصّ)
+# الشريط الجانبي للتمرير والتنقل السريع (Sidebar) مفصول المسارين
+# =========================================================
+with st.sidebar:
+  st.markdown(f"### ◈ {tr('بازل | المسارات الإكلينيكية', 'Puzzle | Clinical Tracks')}")
+  if st.button(tr("⌂ الرئيسية", "⌂ Home"), key="sb_home", use_container_width=True):
+    st.session_state.selected_tool = "home"
+    st.rerun()
+  st.divider()
+  st.markdown(f"**{tr('📋 المسار 1: التقييمات الإكلينيكية', '📋 Track 1: Assessments')}**")
+  for m in [mod for mod in ALL_MODULES_META if mod["stage"] == "eval" and st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
+    done_mark = " ✓" if m["id"] in st.session_state.completed_stages else ""
+    if st.button((m["title_ar"] if is_ar else m["title_en"]) + done_mark, key=f"sb_{m['id']}", use_container_width=True):
+      st.session_state.selected_track = "eval"
+      st.session_state.selected_tool = m["id"]
+      st.rerun()
+  st.divider()
+  st.markdown(f"**{tr('🎯 المسار 2: التدريب والمتابعة', '🎯 Track 2: Training')}**")
+  for m in [mod for mod in ALL_MODULES_META if mod["stage"] == "train" and st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
+    done_mark = " ✓" if m["id"] in st.session_state.completed_stages else ""
+    if st.button((m["title_ar"] if is_ar else m["title_en"]) + done_mark, key=f"sb_{m['id']}", use_container_width=True):
+      st.session_state.selected_track = "train"
+      st.session_state.selected_tool = m["id"]
+      st.rerun()
+  st.divider()
+  st.info(f"{tr('المراحل المنجزة:', 'Completed Stages:')} {len(st.session_state.completed_stages)} / 9\n\n{tr('التقارير المؤرشفة:', 'Archived Reports:')} {len(st.session_state.reports_archive)}")
+
+# 3. الشريط العلوي المؤسسي + صف أفقي للقائمة الرئيسية واللغة
+st.markdown(
+    """
+    <div class='top-navbar'>
+        <div>
+            <div class='top-navbar-brand'>بازل | Puzzle</div>
+            <div class='top-navbar-sub'>Clinical Behavioral Intelligence</div>
+        </div>
+        <div style='font-size:11px; color:#F5B7A6; font-weight:700;'>● ABA / VB-MAPP</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+bar_c1, bar_c2 = st.columns([1, 1])
+with bar_c1:
+  menu_label = tr("✕ إغلاق", "✕ Close") if st.session_state.menu_drawer_open else tr("☰ القائمة", "☰ Menu")
+  if st.button(menu_label, key="toggle_main_drawer", use_container_width=True):
+    st.session_state.menu_drawer_open = not st.session_state.menu_drawer_open
+    st.rerun()
+with bar_c2:
+  lang_btn_lbl = "English 🌐" if is_ar else "العربية 🌐"
+  if st.button(lang_btn_lbl, key="switch_lang_btn", use_container_width=True):
+    st.session_state.lang = "en" if is_ar else "ar"
+    st.rerun()
+
+# القائمة الرئيسية المنبثقة مفصولة الخيارات بين التقييم والتدريب
+if st.session_state.menu_drawer_open:
+  st.markdown("<div class='drawer-panel'>", unsafe_allow_html=True)
+  if st.button(tr("⌂ الصفحة الرئيسية واختيار المسار", "⌂ Home & Track Selection"), key="drw_home"):
+    st.session_state.selected_tool = "home"
+    st.session_state.menu_drawer_open = False
+    st.rerun()
+  st.markdown(f"<div style='font-weight:800; font-size:13px; color:{p_col}; margin:8px 0 4px 0;'>📋 {tr('خيارات قسم التقييمات:', 'Assessments Track:')}</div>", unsafe_allow_html=True)
+  for m in [mod for mod in ALL_MODULES_META if mod["stage"] == "eval" and st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
+    m_title = m["title_ar"] if is_ar else m["title_en"]
+    if st.button(f"◈ {m_title}", key=f"drw_{m['id']}"):
+      st.session_state.selected_track = "eval"
+      st.session_state.selected_tool = m["id"]
+      st.session_state.menu_drawer_open = False
+      st.rerun()
+  st.markdown(f"<div style='font-weight:800; font-size:13px; color:{p_col}; margin:8px 0 4px 0;'>🎯 {tr('خيارات قسم التدريب:', 'Training Track:')}</div>", unsafe_allow_html=True)
+  for m in [mod for mod in ALL_MODULES_META if mod["stage"] == "train" and st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
+    m_title = m["title_ar"] if is_ar else m["title_en"]
+    if st.button(f"❖ {m_title}", key=f"drw_{m['id']}"):
+      st.session_state.selected_track = "train"
+      st.session_state.selected_tool = m["id"]
+      st.session_state.menu_drawer_open = False
+      st.rerun()
+  st.markdown("</div>", unsafe_allow_html=True)
+
+active = st.session_state.selected_tool
+
+# 4. بطاقة الشعار الدائرية + الوصف التعريفي في الرئيسية
+if active == "home":
+  logo_img_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle Logo">' if logo_b64 else '<span style="font-size:30px; font-weight:800;">بازل</span>'
+  cat_text = tr("تحليل السلوك التطبيقي • التقييم والتدخل الإكلينيكي", "Applied Behavior Analysis • Clinical Assessment & Intervention")
+  clinic_title = tr(st.session_state.cfg_clinic_name_ar, st.session_state.cfg_clinic_name_en)
+  hero_desc_txt = tr(st.session_state.cfg_hero_desc_ar, st.session_state.cfg_hero_desc_en)
+  st.markdown(
+      f"""
+      <div class='editorial-hero-card'>
+          <div class='circular-logo-ring'>{logo_img_tag}</div>
+          <div><span class='category-pill'>{cat_text}</span></div>
+          <div class='editorial-main-title'>{clinic_title}</div>
+          <p class='hero-user-desc'>{hero_desc_txt}</p>
+      </div>
+      """,
+      unsafe_allow_html=True,
+  )
+
+# شريط المسار (Breadcrumb)
+curr_stage_name = tr("اختيار المسار", "Track Selection")
+curr_page_title = tr("القائمة الرئيسية", "Home")
+for m in ALL_MODULES_META:
+  if m["id"] == active:
+    curr_stage_name = m["stage_ar"] if is_ar else m["stage_en"]
+    curr_page_title = m["title_ar"] if is_ar else m["title_en"]
+if active == "admin":
+  curr_stage_name = tr("الإدارة الإشرافية الخاصة", "Supervisor Private Control")
+  curr_page_title = tr("لوحة التحكم وسجل الأسماء السري", "Control Panel & Confidential Registry")
+
+home_word = tr("الرئيسية", "Home")
+st.markdown(
+    f"<div class='breadcrumb-bar'>{home_word} &nbsp;›&nbsp; {curr_stage_name} &nbsp;›&nbsp; <span>{curr_page_title}</span></div>",
+    unsafe_allow_html=True,
+)
+
+# بطاقة المشرف بشعار بازل الدائري المصغر
+mini_logo_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle">' if logo_b64 else 'بازل'
+supervisor_line = tr(
+    "إشراف إكلينيكي: غادة فيصل • محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)",
+    "Clinical Supervision: Ghada Faisal • Certified Behavior Analyst (IBA #108739169 | QASP-S #14574)",
+)
+date_lbl = tr("التاريخ:", "Date:")
+round_lbl = tr("الدورة:", "Round:")
+st.markdown(
+    f"""
+    <div class='author-meta-row'>
+        <div class='author-avatar'>{mini_logo_tag}</div>
+        <div style='font-size:11.5px; line-height:1.5;'>
+            <div style='font-weight:800; color:{p_col};'>{supervisor_line}</div>
+            <div style='color:#64748B;'>{date_lbl} {today_str} • {round_lbl} {st.session_state.eval_round}</div>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+# 5. شريط تعريف الحالة
+registered_codes = list(st.session_state.student_registry.keys())
+col_sel, col_id = st.columns(2)
+with col_sel:
+  chosen_reg = st.selectbox(tr("ملف مسجّل", "Registered Case"), [tr("-- ملف جديد / حر --", "-- New / Custom Case --")] + registered_codes, key="reg_selector")
+  if chosen_reg in registered_codes and chosen_reg != st.session_state.case_id:
+    st.session_state.case_id = chosen_reg
+    st.session_state.child_code = st.session_state.student_registry[chosen_reg]["initials"]
+    st.session_state.chrono_age = st.session_state.student_registry[chosen_reg]["age_months"]
+    st.rerun()
+with col_id:
+  st.session_state.case_id = st.text_input(tr("كود الطالب (المشفّر)", "Encrypted Case ID"), value=st.session_state.case_id)
+
+col_age, col_rnd = st.columns(2)
+with col_age:
+  st.session_state.chrono_age = st.number_input(tr("العمر (شهور)", "Age (Months)"), 1, 240, st.session_state.chrono_age)
+with col_rnd:
+  rounds_list = [
+      "التقييم الأول / Initial Assessment",
+      "التقييم الثاني / 2nd Assessment",
+      "التقييم الثالث / 3rd Assessment",
+      "التقييم الرابع / 4th Assessment",
+  ]
+  st.session_state.eval_round = st.selectbox(
+      tr("دورة التقييم", "Assessment Round"),
+      rounds_list,
+      index=rounds_list.index(st.session_state.eval_round) if st.session_state.eval_round in rounds_list else 0,
+  )
+
+reg_info = st.session_state.student_registry.get(case_id)
+if reg_info:
+  st.session_state.child_code = reg_info["initials"]
+  if st.session_state.admin_unlocked:
+    display_identity = f"{reg_info['full_name']} ({case_id})"
+    privacy_status = tr("🔓 وضع المشرفة نشط", "🔓 Supervisor Mode")
+  else:
+    display_identity = f"[{case_id}] • {reg_info['initials']}"
+    privacy_status = tr("🔒 خصوصية محمية", "🔒 Shield Active")
+else:
+  display_identity = f"[{case_id}] • {st.session_state.child_code}"
+  privacy_status = tr("🔒 خصوصية محمية", "🔒 Shield Active")
+
+child_code = display_identity if (reg_info and st.session_state.admin_unlocked and st.session_state.reveal_real_name_in_reports) else f"{st.session_state.child_code} ({case_id})"
+
+active_case_lbl = tr("الملف النشط:", "Active Case:")
+st.markdown(
+    f"<div style='background:#EEF1F8; border-radius:10px; padding:8px 12px; font-size:12px; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between;'><span><strong>{active_case_lbl}</strong> {display_identity}</span><span>{privacy_status}</span></div>",
+    unsafe_allow_html=True,
+)
+
+# بناء تسلسل الصفحات داخل كل مسار بشكل مستقل (Pagination خاص بكل مسار)
+EVAL_SEQUENCE = ["home"] + [
+    m["id"]
+    for m in ALL_MODULES_META
+    if m["stage"] == "eval" and st.session_state.cfg_enabled_modules.get(m["id"], True)
+]
+TRAIN_SEQUENCE = ["home"] + [
+    m["id"]
+    for m in ALL_MODULES_META
+    if m["stage"] == "train" and st.session_state.cfg_enabled_modules.get(m["id"], True)
+]
+
+def render_nav_bar(key_suffix="top"):
+  seq = EVAL_SEQUENCE if active in EVAL_SEQUENCE else TRAIN_SEQUENCE
+  if active in seq and active != "home":
+    curr_idx = seq.index(active)
+    total_pages = len(seq) - 1
+    n1, n2, n3, n4 = st.columns([1.3, 1.0, 1.2, 1.0])
+    with n1:
+      if st.button(tr("→ الرئيسية", "← Home"), key=f"home_{key_suffix}"):
+        st.session_state.selected_tool = "home"
+        st.rerun()
+    with n2:
+      if curr_idx > 1:
+        if st.button(tr("▶ السابق", "‹ Prev"), key=f"prev_{key_suffix}"):
+          st.session_state.selected_tool = seq[curr_idx - 1]
+          st.rerun()
+    with n3:
+      page_text = tr(f"{curr_idx} / {total_pages}", f"{curr_idx} of {total_pages}")
+      st.markdown(
+          f"<div style='background:#EEF1F8; border-radius:10px; padding:10px 4px; text-align:center; font-size:12px; font-weight:800;'>{page_text}</div>",
+          unsafe_allow_html=True,
+      )
+    with n4:
+      if curr_idx < total_pages:
+        if st.button(tr("التالي ◀", "Next ›"), key=f"next_{key_suffix}"):
+          st.session_state.selected_tool = seq[curr_idx + 1]
+          st.rerun()
+  elif active == "admin":
+    if st.button(tr("→ الخروج من وضع المشرفة للواجهة الرئيسية", "← Exit Admin to User View"), key=f"home_adm_{key_suffix}"):
+      st.session_state.admin_unlocked = False
+      st.session_state.selected_tool = "home"
+      st.query_params.clear()
+      st.rerun()
+
+# =========================================================
+# الصفحة الرئيسية: فصل خيارات التقييمات عن خيارات التدريب بوضوح
 # =========================================================
 if active == "home":
   m_top1, m_top2 = st.columns(2)
@@ -1145,30 +1318,77 @@ if active == "home":
 
   m_top3, m_top4 = st.columns(2)
   m_top3.metric(tr("الجاهزية الانتقالية", "Transition"), f"{total_transition} / 90")
-  m_top4.metric(tr("العمر التطوري", "Est. Dev. Age"), f"{dev_age} {tr('شهراً', 'mos')}")
+  m_top4.metric(tr("المراحل المنجزة", "Completed Stages"), f"{len(st.session_state.completed_stages)} / 9")
 
-  eval_mods = [m for m in ALL_MODULES_META if m["stage"] == "eval" and st.session_state.cfg_enabled_modules.get(m["id"], True)]
-  train_mods = [m for m in ALL_MODULES_META if m["stage"] == "train" and st.session_state.cfg_enabled_modules.get(m["id"], True)]
+  st.markdown(
+      f"<div class='section-header-pill'>{tr('اختر المسار الإكلينيكي للبدء:', 'Select Clinical Track to Proceed:')}</div>",
+      unsafe_allow_html=True,
+  )
 
-  if eval_mods:
-    sec1_lbl = tr("المرحلة الأولى: منظومة التقييمات الإكلينيكية وتحديد المعززات", "Phase 1: Clinical Assessments & Preference Evaluation (SPA)")
-    st.markdown(f"<div class='section-header-pill'>{sec1_lbl}</div>", unsafe_allow_html=True)
+  tr_c1, tr_c2 = st.columns(2)
+  with tr_c1:
+    eval_active_mark = "● " if st.session_state.selected_track == "eval" else ""
+    if st.button(f"{eval_active_mark}📋 {tr('مسار التقييمات الإكلينيكية (4 مراحل)', 'Clinical Assessments Track (4 Stages)')}", key="pick_track_eval"):
+      st.session_state.selected_track = "eval"
+      st.rerun()
+  with tr_c2:
+    train_active_mark = "● " if st.session_state.selected_track == "train" else ""
+    if st.button(f"{train_active_mark}🎯 {tr('مسار التدريب والمتابعة (5 مراحل)', 'Training & Follow-up Track (5 Stages)')}", key="pick_track_train"):
+      st.session_state.selected_track = "train"
+      st.rerun()
+
+  st.divider()
+
+  # عرض خيارات المسار المختار فقط
+  if st.session_state.selected_track == "eval":
+    eval_mods = [m for m in ALL_MODULES_META if m["stage"] == "eval" and st.session_state.cfg_enabled_modules.get(m["id"], True)]
+    st.markdown(
+        f"<h4 style='color:{p_col}; font-weight:800;'>📋 {tr('خيارات مسار التقييمات الإكلينيكية:', 'Clinical Assessments Options:')}</h4>",
+        unsafe_allow_html=True,
+    )
     for mod in eval_mods:
       t_lbl = mod["title_ar"] if is_ar else mod["title_en"]
       s_lbl = mod["sub_ar"] if is_ar else mod["sub_en"]
-      if st.button(f"◈ {t_lbl} — {s_lbl}", key=f"btn_{mod['id']}"):
+      badge = " ✓" if mod["id"] in st.session_state.completed_stages else ""
+      if st.button(f"◈ {t_lbl}{badge} — {s_lbl}", key=f"btn_{mod['id']}"):
         st.session_state.selected_tool = mod["id"]
         st.rerun()
 
-  if train_mods:
-    sec2_lbl = tr("المرحلة الثانية: برامج التدريب (DTT / DTI) والملحقات الرسمية", "Phase 2: DTT / DTI Training & Official Appendages")
-    st.markdown(f"<div class='section-header-pill'>{sec2_lbl}</div>", unsafe_allow_html=True)
+    st.markdown("<br>", unsafe_allow_html=True)
+    as_title, as_bytes = build_assessments_summary_report(child_code)
+    as_fname = f"Puzzle_Assessments_Summary_{case_id}_{today_str}.docx"
+    if st.download_button(
+        label=tr("📥 سحب تقرير التقييمات الإكلينيكية الشامل (المراحل 1–4) (Word)", "📥 Export Comprehensive Assessments Report (Stages 1–4) (Word)"),
+        data=as_bytes,
+        file_name=as_fname,
+        use_container_width=True,
+    ):
+      archive_report(as_title, "Assessments Summary (.docx)", as_fname, as_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+
+  else:
+    train_mods = [m for m in ALL_MODULES_META if m["stage"] == "train" and st.session_state.cfg_enabled_modules.get(m["id"], True)]
+    st.markdown(
+        f"<h4 style='color:{p_col}; font-weight:800;'>🎯 {tr('خيارات مسار التدريب والمتابعة والأرشيف:', 'Training, Follow-up & Archive Options:')}</h4>",
+        unsafe_allow_html=True,
+    )
     for mod in train_mods:
       t_lbl = mod["title_ar"] if is_ar else mod["title_en"]
       s_lbl = mod["sub_ar"] if is_ar else mod["sub_en"]
-      if st.button(f"❖ {t_lbl} — {s_lbl}", key=f"btn_{mod['id']}"):
+      badge = " ✓" if mod["id"] in st.session_state.completed_stages else ""
+      if st.button(f"❖ {t_lbl}{badge} — {s_lbl}", key=f"btn_{mod['id']}"):
         st.session_state.selected_tool = mod["id"]
         st.rerun()
+
+    st.markdown("<br>", unsafe_allow_html=True)
+    m_title, m_bytes = build_master_comprehensive_report(child_code)
+    m_fname = f"Puzzle_Master_FinalReport_{case_id}_{today_str}.docx"
+    if st.download_button(
+        label=tr("📑 استخراج التقرير الإكلينيكي النهائي الشامل لكافة المراحل (Word)", "📑 Download Master Comprehensive Final Report - All Stages (Word)"),
+        data=m_bytes,
+        file_name=m_fname,
+        use_container_width=True,
+    ):
+      archive_report(m_title, "Master Final Report (.docx)", m_fname, m_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
 
 else:
   render_nav_bar("top")
@@ -1178,139 +1398,132 @@ else:
   )
 
 # =========================================================
-# لوحة التحكم الإشرافية الديناميكية + سجل الحالات السري (Excel)
+# لوحة التحكم الإشرافية الخاصة (تفتح فقط عبر الرابط السري /?admin=14574)
 # =========================================================
-if active == "admin":
-  if not st.session_state.admin_unlocked:
-    st.warning(tr("منطقة مقيدة: هذه اللوحة وسجل الأسماء السري مخصصان للمشرفة الإكلينيكية غادة فيصل فقط.", "Restricted Area: Authorized for Clinical Supervisor Ghada Faisal only."))
-    pin_input = st.text_input(tr("أدخلي رمز الدخول الخاص (PIN):", "Enter Supervisor PIN:"), type="password", placeholder="•••••")
-    if st.button(tr("◈ فتح لوحة التحكم الديناميكية", "◈ Unlock Control Panel")):
-      if pin_input == st.session_state.admin_pin:
-        st.session_state.admin_unlocked = True
+if active == "admin" and st.session_state.admin_unlocked:
+  c_top1, c_top2 = st.columns([3, 1])
+  c_top1.success(tr("وضع الإشراف الخاص نشط (أهلاً أ. غادة فيصل)", "Supervisor Private Mode Active (Welcome Ghada Faisal)"))
+  if c_top2.button(tr("🔒 خروج وقفل", "🔒 Exit & Lock")):
+    st.session_state.admin_unlocked = False
+    st.session_state.selected_tool = "home"
+    st.query_params.clear()
+    st.rerun()
+
+  cp_t0, cp_t1, cp_t2, cp_t3, cp_t4, cp_t5 = st.tabs([
+      tr("0. سجل الأسماء السري", "0. Student Registry"),
+      tr("1. الوحدات الحية", "1. Live Modules"),
+      tr("2. الألوان والمظهر", "2. Theme & Colors"),
+      tr("3. المعايير السريرية", "3. Clinical Rules"),
+      tr("4. المؤسسة والأهداف", "4. Clinic & Objectives"),
+      tr("5. سجل الأسماء (Excel)", "5. Registry Backup"),
+  ])
+
+  with cp_t0:
+    st.subheader(tr("سجل مطابقة الأكواد بالأسماء الحقيقية (سري لكِ فقط):", "Confidential Case ID to Student Name Registry:"))
+    st.session_state.reveal_real_name_in_reports = st.toggle(
+        tr("إظهار الاسم الحقيقي في تقارير Word الصادرة أثناء تفعيل وضع المشرفة", "Include real student name in exported Word reports while unlocked"),
+        value=st.session_state.reveal_real_name_in_reports,
+    )
+    reg_rows = [
+        {
+            tr("كود الطالب", "Case ID"): k,
+            tr("الاسم الحقيقي", "Full Name"): v["full_name"],
+            tr("الأحرف الأولى", "Initials"): v["initials"],
+            tr("العمر (شهور)", "Age (mos)"): v["age_months"],
+            tr("ولي الأمر", "Guardian"): v["guardian"],
+            tr("ملاحظات", "Notes"): v["notes"],
+        }
+        for k, v in st.session_state.student_registry.items()
+    ]
+    st.table(pd.DataFrame(reg_rows))
+
+    with st.expander(tr("➕ تسجيل كود طالب جديد في السجل السري", "➕ Register New Student in Confidential Registry"), expanded=True):
+      r_c1, r_c2 = st.columns(2)
+      new_code = r_c1.text_input(tr("كود الطالب (مثال: PZ-4182):", "Case ID (e.g., PZ-4182):"), value="PZ-4182")
+      new_fullname = r_c2.text_input(tr("الاسم الحقيقي الكامل للطالب:", "Full Student Name:"))
+      r_c3, r_c4, r_c5 = st.columns(3)
+      new_init = r_c3.text_input(tr("الأحرف الأولى (مثال: م. ع.):", "Initials (e.g., M.A.):"))
+      new_age = r_c4.number_input(tr("العمر بالشهور:", "Age (Months):"), 1, 240, 42)
+      new_guard = r_c5.text_input(tr("ولي الأمر / التواصل:", "Guardian / Contact:"))
+      new_notes = st.text_input(tr("ملاحظات إكلينيكية:", "Clinical Notes:"))
+      if st.button(tr("◈ حفظ الطالب في السجل السري", "◈ Save Student to Registry")) and new_code and new_fullname:
+        st.session_state.student_registry[new_code] = {
+            "full_name": new_fullname,
+            "initials": new_init or new_fullname[:4],
+            "age_months": new_age,
+            "guardian": new_guard,
+            "notes": new_notes,
+        }
+        st.success(tr("تم الحفظ بنجاح!", "Saved successfully!"))
         st.rerun()
-      else:
-        st.error(tr("رمز الدخول غير صحيح.", "Invalid PIN."))
-  else:
-    c_top1, c_top2 = st.columns([3, 1])
-    c_top1.success(tr("لوحة التحكم الديناميكية وسجل الأسماء السري نشطان", "Dynamic Control Panel & Confidential Registry Active"))
-    if c_top2.button(tr("🔒 قفل اللوحة", "🔒 Lock Panel")):
-      st.session_state.admin_unlocked = False
+
+  with cp_t1:
+    for mod in ALL_MODULES_META:
+      lbl = f"{mod['title_ar']} — ({mod['sub_ar']})" if is_ar else f"{mod['title_en']} — ({mod['sub_en']})"
+      st.session_state.cfg_enabled_modules[mod["id"]] = st.toggle(lbl, value=st.session_state.cfg_enabled_modules.get(mod["id"], True), key=f"tgl_{mod['id']}")
+
+  with cp_t2:
+    c_col1, c_col2 = st.columns(2)
+    st.session_state.cfg_primary_color = c_col1.color_picker(tr("اللون الأساسي:", "Primary Color:"), value=st.session_state.cfg_primary_color)
+    st.session_state.cfg_accent_color = c_col2.color_picker(tr("اللون المميز:", "Accent Color:"), value=st.session_state.cfg_accent_color)
+    c_col3, c_col4 = st.columns(2)
+    st.session_state.cfg_bg_color = c_col3.color_picker(tr("لون الخلفية:", "Surface Color:"), value=st.session_state.cfg_bg_color)
+    st.session_state.cfg_hover_color = c_col4.color_picker(tr("لون التمرير البارد:", "Cool Hover Color:"), value=st.session_state.cfg_hover_color)
+
+  with cp_t3:
+    st.session_state.cfg_max_programs = st.number_input(tr("الحد الأقصى للبرامج النشطة (ITP):", "Max Active ITP Programs:"), 1, 16, st.session_state.cfg_max_programs)
+    st.session_state.cfg_mastery_pct = st.slider(tr("معيار الإتقان (%):", "Mastery Criterion (%):"), 70, 100, st.session_state.cfg_mastery_pct, 5)
+    st.session_state.cfg_mastery_sessions = st.number_input(tr("عدد استجابات Y المتتالية:", "Consecutive Y Probes:"), 1, 10, st.session_state.cfg_mastery_sessions)
+    st.session_state.cfg_academic_gate = st.number_input(tr("عتبة النقاط الأكاديمية:", "Academic Gate Score:"), 30, 150, st.session_state.cfg_academic_gate, 5)
+    new_pin = st.text_input(tr("تغيير رمز الدخول السري (PIN):", "Change Admin PIN:"), value=st.session_state.admin_pin, type="password")
+    if new_pin and new_pin != st.session_state.admin_pin:
+      st.session_state.admin_pin = new_pin
+      st.success(tr("تم التحديث.", "PIN updated."))
+
+  with cp_t4:
+    st.session_state.cfg_clinic_name_ar = st.text_input("العنوان العربي للمنظومة:", value=st.session_state.cfg_clinic_name_ar)
+    st.session_state.cfg_clinic_name_en = st.text_input("English System Title:", value=st.session_state.cfg_clinic_name_en)
+    st.session_state.cfg_hero_desc_ar = st.text_area("الوصف التعريفي للمستخدم (عربي):", value=st.session_state.cfg_hero_desc_ar, height=80)
+    st.session_state.cfg_hero_desc_en = st.text_area("User Hero Description (English):", value=st.session_state.cfg_hero_desc_en, height=80)
+    therapists_text = st.text_area(tr("قائمة الأخصائيين المعتمدين:", "Authorized Therapists List:"), value="\n".join(st.session_state.cfg_therapists), height=90)
+    st.session_state.cfg_therapists = [t.strip() for t in therapists_text.split("\n") if t.strip()]
+    selected_dom_edit = st.selectbox(tr("تعديل الهدف القياسي لمجال:", "Edit Default Objective for Domain:"), list(st.session_state.cfg_objectives.keys()), format_func=lambda x: DOMAIN_NAMES[x]["ar" if is_ar else "en"])
+    updated_ar = st.text_area("صياغة الهدف بالعربية:", value=st.session_state.cfg_objectives[selected_dom_edit]["ar"], height=70)
+    updated_en = st.text_area("English Objective Statement:", value=st.session_state.cfg_objectives[selected_dom_edit]["en"], height=70)
+    if st.button(tr("◈ حفظ صياغة الهدف", "◈ Save Objective")):
+      st.session_state.cfg_objectives[selected_dom_edit] = {"ar": updated_ar, "en": updated_en}
+      st.success(tr("تم الحفظ.", "Saved."))
+
+  with cp_t5:
+    reg_buf = io.BytesIO()
+    df_reg_export = pd.DataFrame([
+        {"Case_ID": k, "Full_Name": v["full_name"], "Initials": v["initials"], "Age_Months": v["age_months"], "Guardian": v["guardian"], "Notes": v["notes"]}
+        for k, v in st.session_state.student_registry.items()
+    ])
+    with pd.ExcelWriter(reg_buf, engine="openpyxl") as writer:
+      df_reg_export.to_excel(writer, index=False, sheet_name="Confidential_Registry")
+    st.download_button(
+        tr("📥 تصدير سجل الأسماء السري (Excel .xlsx)", "📥 Export Confidential Registry (Excel .xlsx)"),
+        data=reg_buf.getvalue(),
+        file_name=f"Puzzle_Confidential_Registry_{today_str}.xlsx",
+        use_container_width=True,
+    )
+    up_reg_xlsx = st.file_uploader(tr("استرجاع سجل الأسماء السري (.xlsx):", "Restore Confidential Registry (.xlsx):"), type=["xlsx"], key="up_reg_xlsx")
+    if up_reg_xlsx and st.button(tr("◈ استيراد سجل الأسماء من Excel", "◈ Import Registry from Excel")):
+      df_imp = pd.read_excel(up_reg_xlsx, sheet_name="Confidential_Registry")
+      for _, row in df_imp.iterrows():
+        st.session_state.student_registry[str(row["Case_ID"])] = {
+            "full_name": str(row["Full_Name"]),
+            "initials": str(row["Initials"]),
+            "age_months": int(row["Age_Months"]),
+            "guardian": str(row["Guardian"]),
+            "notes": str(row["Notes"]),
+        }
+      st.success(tr("تم استيراد سجل الأسماء السري بنجاح!", "Confidential Registry imported!"))
       st.rerun()
 
-    cp_t0, cp_t1, cp_t2, cp_t3, cp_t4, cp_t5 = st.tabs([
-        tr("0. سجل الأسماء السري", "0. Student Registry"),
-        tr("1. الوحدات الحية", "1. Live Modules"),
-        tr("2. الألوان والمظهر", "2. Theme & Colors"),
-        tr("3. المعايير السريرية", "3. Clinical Rules"),
-        tr("4. المؤسسة والأهداف", "4. Clinic & Objectives"),
-        tr("5. حفظ واسترجاع (Excel)", "5. Excel Backup"),
-    ])
-
-    with cp_t0:
-      st.subheader(tr("سجل مطابقة الأكواد بالأسماء الحقيقية:", "Confidential Case ID to Student Name Registry:"))
-      st.session_state.reveal_real_name_in_reports = st.toggle(
-          tr("إظهار الاسم الحقيقي في تقارير Word الصادرة أثناء تفعيل وضع المشرفة", "Include real student name in exported Word reports while unlocked"),
-          value=st.session_state.reveal_real_name_in_reports,
-      )
-      reg_rows = [
-          {
-              tr("كود الطالب", "Case ID"): k,
-              tr("الاسم الحقيقي", "Full Name"): v["full_name"],
-              tr("الأحرف الأولى", "Initials"): v["initials"],
-              tr("العمر (شهور)", "Age (mos)"): v["age_months"],
-              tr("ولي الأمر", "Guardian"): v["guardian"],
-              tr("ملاحظات", "Notes"): v["notes"],
-          }
-          for k, v in st.session_state.student_registry.items()
-      ]
-      st.table(pd.DataFrame(reg_rows))
-
-      with st.expander(tr("➕ تسجيل كود طالب جديد في السجل السري", "➕ Register New Student in Confidential Registry"), expanded=True):
-        r_c1, r_c2 = st.columns(2)
-        new_code = r_c1.text_input(tr("كود الطالب (مثال: PZ-4182):", "Case ID (e.g., PZ-4182):"), value="PZ-4182")
-        new_fullname = r_c2.text_input(tr("الاسم الحقيقي الكامل للطالب:", "Full Student Name:"))
-        r_c3, r_c4, r_c5 = st.columns(3)
-        new_init = r_c3.text_input(tr("الأحرف الأولى (مثال: م. ع.):", "Initials (e.g., M.A.):"))
-        new_age = r_c4.number_input(tr("العمر بالشهور:", "Age (Months):"), 1, 240, 42)
-        new_guard = r_c5.text_input(tr("ولي الأمر / التواصل:", "Guardian / Contact:"))
-        new_notes = st.text_input(tr("ملاحظات إكلينيكية:", "Clinical Notes:"))
-        if st.button(tr("◈ حفظ الطالب في السجل السري", "◈ Save Student to Registry")) and new_code and new_fullname:
-          st.session_state.student_registry[new_code] = {
-              "full_name": new_fullname,
-              "initials": new_init or new_fullname[:4],
-              "age_months": new_age,
-              "guardian": new_guard,
-              "notes": new_notes,
-          }
-          st.success(tr("تم الحفظ بنجاح!", "Saved successfully!"))
-          st.rerun()
-
-    with cp_t1:
-      for mod in ALL_MODULES_META:
-        lbl = f"{mod['title_ar']} — ({mod['sub_ar']})" if is_ar else f"{mod['title_en']} — ({mod['sub_en']})"
-        st.session_state.cfg_enabled_modules[mod["id"]] = st.toggle(lbl, value=st.session_state.cfg_enabled_modules.get(mod["id"], True), key=f"tgl_{mod['id']}")
-
-    with cp_t2:
-      c_col1, c_col2 = st.columns(2)
-      st.session_state.cfg_primary_color = c_col1.color_picker(tr("اللون الأساسي:", "Primary Color:"), value=st.session_state.cfg_primary_color)
-      st.session_state.cfg_accent_color = c_col2.color_picker(tr("اللون المميز:", "Accent Color:"), value=st.session_state.cfg_accent_color)
-      c_col3, c_col4 = st.columns(2)
-      st.session_state.cfg_bg_color = c_col3.color_picker(tr("لون الخلفية:", "Surface Color:"), value=st.session_state.cfg_bg_color)
-      st.session_state.cfg_hover_color = c_col4.color_picker(tr("لون التمرير البارد:", "Cool Hover Color:"), value=st.session_state.cfg_hover_color)
-
-    with cp_t3:
-      st.session_state.cfg_max_programs = st.number_input(tr("الحد الأقصى للبرامج النشطة (ITP):", "Max Active ITP Programs:"), 1, 16, st.session_state.cfg_max_programs)
-      st.session_state.cfg_mastery_pct = st.slider(tr("معيار الإتقان (%):", "Mastery Criterion (%):"), 70, 100, st.session_state.cfg_mastery_pct, 5)
-      st.session_state.cfg_mastery_sessions = st.number_input(tr("عدد استجابات Y المتتالية:", "Consecutive Y Probes:"), 1, 10, st.session_state.cfg_mastery_sessions)
-      st.session_state.cfg_academic_gate = st.number_input(tr("عتبة النقاط الأكاديمية:", "Academic Gate Score:"), 30, 150, st.session_state.cfg_academic_gate, 5)
-      new_pin = st.text_input(tr("تغيير رمز الدخول السري (PIN):", "Change Admin PIN:"), value=st.session_state.admin_pin, type="password")
-      if new_pin and new_pin != st.session_state.admin_pin:
-        st.session_state.admin_pin = new_pin
-        st.success(tr("تم التحديث.", "PIN updated."))
-
-    with cp_t4:
-      st.session_state.cfg_clinic_name_ar = st.text_input("العنوان العربي للمنظومة:", value=st.session_state.cfg_clinic_name_ar)
-      st.session_state.cfg_clinic_name_en = st.text_input("English System Title:", value=st.session_state.cfg_clinic_name_en)
-      therapists_text = st.text_area(tr("قائمة الأخصائيين المعتمدين:", "Authorized Therapists List:"), value="\n".join(st.session_state.cfg_therapists), height=100)
-      st.session_state.cfg_therapists = [t.strip() for t in therapists_text.split("\n") if t.strip()]
-      selected_dom_edit = st.selectbox(tr("تعديل الهدف القياسي لمجال:", "Edit Default Objective for Domain:"), list(st.session_state.cfg_objectives.keys()), format_func=lambda x: DOMAIN_NAMES[x]["ar" if is_ar else "en"])
-      updated_ar = st.text_area("صياغة الهدف بالعربية:", value=st.session_state.cfg_objectives[selected_dom_edit]["ar"], height=80)
-      updated_en = st.text_area("English Objective Statement:", value=st.session_state.cfg_objectives[selected_dom_edit]["en"], height=80)
-      if st.button(tr("◈ حفظ صياغة الهدف", "◈ Save Objective")):
-        st.session_state.cfg_objectives[selected_dom_edit] = {"ar": updated_ar, "en": updated_en}
-        st.success(tr("تم الحفظ.", "Saved."))
-
-    with cp_t5:
-      st.subheader(tr("تصدير واسترجاع سجل الطلاب السري بصيغة Excel (.xlsx):", "Export & Restore Confidential Registry via Excel (.xlsx):"))
-      reg_buf = io.BytesIO()
-      df_reg_export = pd.DataFrame([
-          {"Case_ID": k, "Full_Name": v["full_name"], "Initials": v["initials"], "Age_Months": v["age_months"], "Guardian": v["guardian"], "Notes": v["notes"]}
-          for k, v in st.session_state.student_registry.items()
-      ])
-      with pd.ExcelWriter(reg_buf, engine="openpyxl") as writer:
-        df_reg_export.to_excel(writer, index=False, sheet_name="Confidential_Registry")
-      st.download_button(
-          tr("📥 تصدير سجل الأسماء السري (Excel .xlsx)", "📥 Export Confidential Registry (Excel .xlsx)"),
-          data=reg_buf.getvalue(),
-          file_name=f"Puzzle_Confidential_Registry_{today_str}.xlsx",
-          use_container_width=True,
-      )
-      up_reg_xlsx = st.file_uploader(tr("استرجاع سجل الأسماء السري (.xlsx):", "Restore Confidential Registry (.xlsx):"), type=["xlsx"], key="up_reg_xlsx")
-      if up_reg_xlsx and st.button(tr("◈ استيراد سجل الأسماء من Excel", "◈ Import Registry from Excel")):
-        df_imp = pd.read_excel(up_reg_xlsx, sheet_name="Confidential_Registry")
-        for _, row in df_imp.iterrows():
-          st.session_state.student_registry[str(row["Case_ID"])] = {
-              "full_name": str(row["Full_Name"]),
-              "initials": str(row["Initials"]),
-              "age_months": int(row["Age_Months"]),
-              "guardian": str(row["Guardian"]),
-              "notes": str(row["Notes"]),
-          }
-        st.success(tr("تم استيراد سجل الأسماء السري بنجاح!", "Confidential Registry imported!"))
-        st.rerun()
-
 # =========================================================
-# 1. تقييم المعالم النمائية (170 معلماً)
+# التقييمات 1: تقييم المعالم النمائية (170 معلماً) + تقرير المرحلة
 # =========================================================
 elif active == "mod_milestones":
   guide_m = tr(
@@ -1422,20 +1635,23 @@ elif active == "mod_milestones":
   for f in findings:
     st.markdown(f"<div class='clinical-card'>{f}</div>", unsafe_allow_html=True)
 
-  doc_title = tr(f"منظومة بازل | التقرير السريري الشامل - ملف {case_id}", f"Puzzle Clinical System | Comprehensive Report - Case {case_id}")
+  doc_title = tr(f"تقرير التقييم (1): المعالم النمائية (170) - ملف {case_id}", f"Assessment Report (1): Milestones (170) - Case {case_id}")
   doc = init_official_doc(doc_title)
   doc.add_paragraph(f"Date: {today_str} | Round: {st.session_state.eval_round} | Case: {child_code} | Chronological Age: {chrono_age} mos")
-  doc.add_paragraph(f"Milestones: {sum(st.session_state.scores.values())}/170 (Dev Age: {dev_age} mos) | Barriers: {total_barriers}/96 | Transition: {total_transition}/90")
+  doc.add_paragraph(f"Milestones: {sum(st.session_state.scores.values())}/170 (Dev Age: {dev_age} mos) | Gap: {clinical_gap} mos")
   for f in findings:
     doc.add_paragraph(f, style="List Bullet")
   for k, v in st.session_state.scores.items():
     doc.add_paragraph(f"{DOMAIN_NAMES[k]['ar' if is_ar else 'en']}: {v}", style="List Bullet")
   buf = io.BytesIO()
   doc.save(buf)
-  st.download_button(tr("📥 تحميل التقرير السريري الرسمي (Word)", "📥 Download Clinical Report (Word)"), data=buf.getvalue(), file_name=f"Puzzle_Report_{case_id}_{today_str}.docx", use_container_width=True)
+  rep_bytes = buf.getvalue()
+  rep_fname = f"Puzzle_Assess1_Milestones_{case_id}_{today_str}.docx"
+  if st.download_button(tr("📥 سحب تقرير تقييم المعالم وحفظه (Word)", "📥 Export Milestones Report (Word)"), data=rep_bytes, file_name=rep_fname, use_container_width=True):
+    archive_report(doc_title, "Assessment 1 (.docx)", rep_fname, rep_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_milestones")
 
 # =========================================================
-# 2. تقييم عوائق التعلم (24 عائقاً)
+# التقييمات 2: تقييم عوائق التعلم (24 عائقاً) + تقرير المرحلة
 # =========================================================
 elif active == "mod_barriers":
   guide_b = tr(
@@ -1461,8 +1677,20 @@ elif active == "mod_barriers":
     for hb, score in high_barriers.items():
       st.warning(f"**{hb} ({score}/4):** {tr('يتطلب خطة تدخل سلوكي مخصصة (BIP).', 'Requires targeted BIP intervention.')}")
 
+  doc_b_title = tr(f"تقرير التقييم (2): تحليل عوائق التعلم الـ 24 - ملف {case_id}", f"Assessment Report (2): Learning Barriers (24) - Case {case_id}")
+  doc_b = init_official_doc(doc_b_title)
+  doc_b.add_paragraph(f"Date: {today_str} | Case: {child_code} | Total Barriers Burden: {sum(st.session_state.barriers.values())} / 96")
+  for b_k, b_v in st.session_state.barriers.items():
+    doc_b.add_paragraph(f"{b_k}: {b_v} / 4", style="List Bullet")
+  buf_b = io.BytesIO()
+  doc_b.save(buf_b)
+  b_bytes = buf_b.getvalue()
+  b_fname = f"Puzzle_Assess2_Barriers_{case_id}_{today_str}.docx"
+  if st.download_button(tr("📥 سحب تقرير عوائق التعلم وحفظه (Word)", "📥 Export Barriers Report (Word)"), data=b_bytes, file_name=b_fname, use_container_width=True):
+    archive_report(doc_b_title, "Assessment 2 (.docx)", b_fname, b_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_barriers")
+
 # =========================================================
-# 3. تقييم الجاهزية الانتقالية (18 محوراً)
+# التقييمات 3: تقييم الجاهزية الانتقالية (18 محوراً) + تقرير المرحلة
 # =========================================================
 elif active == "mod_transition":
   guide_t = tr(
@@ -1485,8 +1713,21 @@ elif active == "mod_transition":
   m2.metric(tr("مستوى التنسيب", "Placement Tier"), tr("منخفض (1:1)", "Low (1:1)") if t_total <= 35 else (tr("متوسط (دمج جزئي)", "Moderate (Partial)") if t_total <= 60 else tr("مرتفع (دمج كامل)", "High (Full LRE)")))
   st.markdown(f"<div class='clinical-card'>{placement_msg}</div>", unsafe_allow_html=True)
 
+  doc_t_title = tr(f"تقرير التقييم (3): الجاهزية الانتقالية والتنسيب (LRE) - ملف {case_id}", f"Assessment Report (3): Transition & LRE Placement - Case {case_id}")
+  doc_t = init_official_doc(doc_t_title)
+  doc_t.add_paragraph(f"Date: {today_str} | Case: {child_code} | Transition Score: {t_total} / 90")
+  doc_t.add_paragraph(placement_msg)
+  for ax_k, ax_v in st.session_state.transition_scores.items():
+    doc_t.add_paragraph(f"{ax_k}: {ax_v} / 5", style="List Bullet")
+  buf_t = io.BytesIO()
+  doc_t.save(buf_t)
+  t_bytes = buf_t.getvalue()
+  t_fname = f"Puzzle_Assess3_Transition_{case_id}_{today_str}.docx"
+  if st.download_button(tr("📥 سحب تقرير الجاهزية الانتقالية وحفظه (Word)", "📥 Export Transition Report (Word)"), data=t_bytes, file_name=t_fname, use_container_width=True):
+    archive_report(doc_t_title, "Assessment 3 (.docx)", t_fname, t_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_transition")
+
 # =========================================================
-# 4. تقييم المثيرات المفضلة كمعززات (SPA)
+# التقييمات 4: تقييم المثيرات المفضلة كمعززات (SPA) + تقرير المرحلة
 # =========================================================
 elif active == "mod_spa":
   guide_s = tr(
@@ -1573,8 +1814,20 @@ elif active == "mod_spa":
     fo_freq = fo_c3.number_input(tr("عدد مرات التفاعل:", "Frequency:"), 0, 50, 4)
     st.metric(tr("نسبة الانخراط الحر", "Free Operant Engagement %"), f"{round((fo_min / 15) * 100, 1)}%")
 
+  doc_s_title = tr(f"تقرير التقييم (4): تقييم المعززات (SPA) - ملف {case_id}", f"Assessment Report (4): Stimulus Preference (SPA) - Case {case_id}")
+  doc_s = init_official_doc(doc_s_title)
+  doc_s.add_paragraph(f"Date: {today_str} | Case: {child_code}")
+  for r in res_rows:
+    doc_s.add_paragraph(f"Item {r[tr('الرمز', 'Code')]} ({r[tr('المثير', 'Stimulus')]}): {r[tr('النسبة', 'Percentage')]} - {r[tr('التصنيف', 'Tier')]}", style="List Bullet")
+  buf_s = io.BytesIO()
+  doc_s.save(buf_s)
+  s_bytes = buf_s.getvalue()
+  s_fname = f"Puzzle_Assess4_SPA_{case_id}_{today_str}.docx"
+  if st.download_button(tr("📥 سحب تقرير تقييم المعززات وحفظه (Word)", "📥 Export SPA Hierarchy Report (Word)"), data=s_bytes, file_name=s_fname, use_container_width=True):
+    archive_report(doc_s_title, "Assessment 4 (.docx)", s_fname, s_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_spa")
+
 # =========================================================
-# 5. خطة البرامج التدريبية (ITP)
+# التدريب 1: خطة البرامج التدريبية (ITP) + وثيقة الخطة
 # =========================================================
 elif active == "mod_itp":
   max_p = st.session_state.cfg_max_programs
@@ -1610,8 +1863,21 @@ elif active == "mod_itp":
     })
   st.table(pd.DataFrame(itp_rows))
 
+  doc_itp_title = tr(f"تقرير التدريب (1): خطة التدخل الفردية (ITP) - ملف {case_id}", f"Training Report (1): Individualized Treatment Plan (ITP) - Case {case_id}")
+  doc_itp = init_official_doc(doc_itp_title)
+  doc_itp.add_paragraph(f"Date: {today_str} | Case: {child_code} | HP Reinforcers: {top_reinf_str}")
+  for r in itp_rows:
+    doc_itp.add_heading(f"{r[tr('البرنامج', 'Program')]} (Score: {r[tr('الرصيد', 'Score')]})", 2)
+    doc_itp.add_paragraph(r[tr("الهدف السلوكي (SMART)", "SMART Behavioral Objective")])
+  buf_itp = io.BytesIO()
+  doc_itp.save(buf_itp)
+  itp_bytes = buf_itp.getvalue()
+  itp_fname = f"Puzzle_Train1_ITP_{case_id}_{today_str}.docx"
+  if st.download_button(tr("📥 سحب وثيقة خطة التدخل الفردية (ITP) وحفظها (Word)", "📥 Export ITP Plan Document (Word)"), data=itp_bytes, file_name=itp_fname, use_container_width=True):
+    archive_report(doc_itp_title, "Training 1 (.docx)", itp_fname, itp_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_itp")
+
 # =========================================================
-# 6. التدريب المتسلسل والتزامني (DTT / DTI) وتصحيح الأخطاء
+# التدريب 2: التدريب المتسلسل والتزامني (DTT / DTI) + ورقة البيانات
 # =========================================================
 elif active == "mod_dtt":
   guide_dtt = tr(
@@ -1659,7 +1925,8 @@ elif active == "mod_dtt":
     st.session_state.dtt_session_notes = n_col2.text_input("Session Notes:", value=st.session_state.dtt_session_notes)
 
     doc_dtt = Document()
-    h_dtt = doc_dtt.add_heading(f"DTT / DTI Data Sheet - Case {case_id}", 1)
+    dtt_doc_title = tr(f"تقرير التدريب (2): ورقة تسجيل بيانات DTT / DTI - ملف {case_id}", f"Training Report (2): DTT / DTI Data Sheet - Case {case_id}")
+    h_dtt = doc_dtt.add_heading(dtt_doc_title, 1)
     h_dtt.alignment = WD_ALIGN_PARAGRAPH.RIGHT if is_ar else WD_ALIGN_PARAGRAPH.LEFT
     doc_dtt.add_paragraph(f"Case: {child_code} | Date: {today_str} | Domain: {dtt_domain} | Trainer: {dtt_trainer}")
     doc_dtt.add_paragraph(f"Phase: {dtt_phase} | SD: {dtt_target_op} | Reinforcers: {dtt_reinforcers}")
@@ -1668,7 +1935,10 @@ elif active == "mod_dtt":
       doc_dtt.add_paragraph(f"Trial {r['المحاولة']}: [{r['الاستجابة']}] | Prompt: {r['نوع المساعدة']} | Notes: {r['ملاحظات']}")
     buf_dtt = io.BytesIO()
     doc_dtt.save(buf_dtt)
-    st.download_button(tr("📥 تحميل ورقة DTT (Word - بدون علامة مائية)", "📥 Download DTT Sheet (Word - Clean)"), data=buf_dtt.getvalue(), file_name=f"DTT_DataSheet_{case_id}_{today_str}.docx", use_container_width=True)
+    dtt_bytes = buf_dtt.getvalue()
+    dtt_fname = f"Puzzle_Train2_DTT_{case_id}_{today_str}.docx"
+    if st.download_button(tr("📥 سحب ورقة بيانات DTT وحفظها (Word)", "📥 Export DTT Data Sheet (Word)"), data=dtt_bytes, file_name=dtt_fname, use_container_width=True):
+      archive_report(dtt_doc_title, "Training 2 (.docx)", dtt_fname, dtt_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_dtt")
 
   with dtt_t2:
     st.markdown(
@@ -1712,7 +1982,7 @@ elif active == "mod_dtt":
       st.warning(tr("تطبيق تسلسل (P - F - D) ثم إعادة الفحص (Check).", "Execute P - F - D sequence and re-run Check."))
 
 # =========================================================
-# 7. ملحقات التدريب والنماذج (1 - 5)
+# التدريب 3: ملحقات التدريب والنماذج (1 - 5) + تقرير الملحقات
 # =========================================================
 elif active == "mod_appendages":
   app_t1, app_t2, app_t3, app_t4, app_t5 = st.tabs([
@@ -1825,8 +2095,25 @@ elif active == "mod_appendages":
       st.rerun()
     st.table(pd.DataFrame([{"# (1-100)": i + 1, "Mastered Item": m} for i, m in enumerate(st.session_state.mastered_items)]))
 
+  st.divider()
+  doc_app_title = tr(f"تقرير التدريب (3): ملحقات التدريب الرسمية (1-5) - ملف {case_id}", f"Training Report (3): Official Training Appendages (1-5) - Case {case_id}")
+  doc_app = init_official_doc(doc_app_title)
+  doc_app.add_paragraph(f"Date: {today_str} | Case: {child_code} | Total Mastered Items: {len(st.session_state.mastered_items)}")
+  doc_app.add_heading("Skill Tracking & Probe Summary:", 2)
+  for item in st.session_state.tracking_items:
+    doc_app.add_paragraph(f"[{item['المجال']}] {item['الهدف / المثير (SD)']} -> {item['تاريخ الإتقان']} (Probes: {'-'.join(item['نتائج الفحص الأسبوعي'])})", style="List Bullet")
+  doc_app.add_heading("Summary of Mastered Items (1-100):", 2)
+  for idx, m in enumerate(st.session_state.mastered_items, 1):
+    doc_app.add_paragraph(f"{idx}. {m}")
+  buf_app = io.BytesIO()
+  doc_app.save(buf_app)
+  app_bytes = buf_app.getvalue()
+  app_fname = f"Puzzle_Train3_Appendages_{case_id}_{today_str}.docx"
+  if st.download_button(tr("📥 سحب تقرير الملحقات التدريبية وحفظه (Word)", "📥 Export Training Appendages Report (Word)"), data=app_bytes, file_name=app_fname, use_container_width=True):
+    archive_report(doc_app_title, "Training 3 (.docx)", app_fname, app_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_appendages")
+
 # =========================================================
-# 8. المقارنة القبلية والبعدية
+# التدريب 4: المقارنة القبلية والبعدية + تقرير المقارنة
 # =========================================================
 elif active == "mod_prepost":
   with st.expander(tr("تعديل درجات التقييم القبلي (Baseline)", "Edit Baseline (Pre) Scores"), expanded=False):
@@ -1862,23 +2149,60 @@ elif active == "mod_prepost":
   ax_cmp.legend(loc="lower right")
   st.pyplot(fig_cmp)
 
+  doc_cmp_title = tr(f"تقرير التدريب (4): المقارنة القبلية والبعدية (Pre/Post) - ملف {case_id}", f"Training Report (4): Pre/Post Comparison - Case {case_id}")
+  doc_cmp = init_official_doc(doc_cmp_title)
+  doc_cmp.add_paragraph(f"Date: {today_str} | Case: {child_code} | Baseline: {pre_total_milestones}/170 -> Post: {total_milestones}/170 | Net Gain: {delta_pts:+.1f} pts")
+  for k in st.session_state.scores.keys():
+    diff = st.session_state.scores[k] - st.session_state.pre_scores[k]
+    doc_cmp.add_paragraph(f"{DOMAIN_NAMES[k]['ar' if is_ar else 'en']}: Pre {st.session_state.pre_scores[k]} -> Post {st.session_state.scores[k]} ({diff:+.1f})", style="List Bullet")
+  buf_cmp = io.BytesIO()
+  doc_cmp.save(buf_cmp)
+  cmp_bytes = buf_cmp.getvalue()
+  cmp_fname = f"Puzzle_Train4_PrePost_{case_id}_{today_str}.docx"
+  if st.download_button(tr("📥 سحب تقرير المقارنة القبلية والبعدية وحفظه (Word)", "📥 Export Pre/Post Comparison Report (Word)"), data=cmp_bytes, file_name=cmp_fname, use_container_width=True):
+    archive_report(doc_cmp_title, "Training 4 (.docx)", cmp_fname, cmp_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_prepost")
+
 # =========================================================
-# 9. تقرير الأسرة وأرشفة الملف بصيغة Excel (.xlsx) فقط
+# التدريب 5: تقرير الأسرة، التقرير النهائي الشامل، والأرشيف
 # =========================================================
 elif active == "mod_family_archive":
-  strongest = sorted(st.session_state.scores.items(), key=lambda x: x[1], reverse=True)[:3]
-  weakest = sorted([(k, v) for k, v in st.session_state.scores.items() if k in ["Mand", "Listener", "Social", "Play", "Tact", "Imitation"]], key=lambda x: x[1])[:3]
-  reinf_line = ", ".join(st.session_state.spa_top_reinforcers)
-  placement_line = get_placement_recommendation(total_transition)
+  tab_master_rep, tab_fam, tab_rep_arch, tab_xl_case = st.tabs([
+      tr("📑 التقرير النهائي الشامل", "📑 Master Final Report"),
+      tr("1. تقرير ولي الأمر", "1. Caregiver Report"),
+      tr(f"2. أرشيف التقارير ({len(st.session_state.reports_archive)})", f"2. Reports Archive ({len(st.session_state.reports_archive)})"),
+      tr("3. حفظ / استرجاع Excel", "3. Excel Backup & Restore"),
+  ])
 
-  if is_ar:
-    s1_ar = DOMAIN_NAMES[strongest[0][0]]["ar"]
-    s2_ar = DOMAIN_NAMES[strongest[1][0]]["ar"]
-    s3_ar = DOMAIN_NAMES[strongest[2][0]]["ar"]
-    w1_ar = DOMAIN_NAMES[weakest[0][0]]["ar"]
-    w2_ar = DOMAIN_NAMES[weakest[1][0]]["ar"]
-    w3_ar = DOMAIN_NAMES[weakest[2][0]]["ar"]
-    report_text = f"""عزيزي ولي أمر الحالة ({child_code})، تحية طيبة وبعد،
+  with tab_master_rep:
+    st.markdown(
+        f"<div class='guide-box'>{tr('<strong>التقرير الإكلينيكي النهائي الشامل:</strong> يجمع هذا التقرير كافة مخرجات مسار التقييمات ومسار التدريب (المعالم الـ 170، العوائق الـ 24، الجاهزية الانتقالية الـ 18، المعززات العليا SPA، خطة التدخل ITP، المقارنة القبلية والبعدية، وملخص العناصر المتقنة) في وثيقة رسمية واحدة.', '<strong>Master Comprehensive Clinical Report:</strong> Consolidates all stages from both Assessment and Training tracks into one formal document.')}</div>",
+        unsafe_allow_html=True,
+    )
+    st.metric(tr("حالة اكتمال المراحل المسجلة", "Recorded Stages Progress"), f"{len(st.session_state.completed_stages)} / 9")
+    m_title, m_bytes = build_master_comprehensive_report(child_code)
+    m_fname = f"Puzzle_Master_FinalReport_{case_id}_{today_str}.docx"
+    if st.download_button(
+        label=tr("📥 استخراج وتحميل التقرير النهائي الشامل لكافة المراحل (Word)", "📥 Export & Download Master Comprehensive Final Report (Word)"),
+        data=m_bytes,
+        file_name=m_fname,
+        use_container_width=True,
+    ):
+      archive_report(m_title, "Master Final Report (.docx)", m_fname, m_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_family_archive")
+
+  with tab_fam:
+    strongest = sorted(st.session_state.scores.items(), key=lambda x: x[1], reverse=True)[:3]
+    weakest = sorted([(k, v) for k, v in st.session_state.scores.items() if k in ["Mand", "Listener", "Social", "Play", "Tact", "Imitation"]], key=lambda x: x[1])[:3]
+    reinf_line = ", ".join(st.session_state.spa_top_reinforcers)
+    placement_line = get_placement_recommendation(total_transition)
+
+    if is_ar:
+      s1_ar = DOMAIN_NAMES[strongest[0][0]]["ar"]
+      s2_ar = DOMAIN_NAMES[strongest[1][0]]["ar"]
+      s3_ar = DOMAIN_NAMES[strongest[2][0]]["ar"]
+      w1_ar = DOMAIN_NAMES[weakest[0][0]]["ar"]
+      w2_ar = DOMAIN_NAMES[weakest[1][0]]["ar"]
+      w3_ar = DOMAIN_NAMES[weakest[2][0]]["ar"]
+      report_text = f"""عزيزي ولي أمر الحالة ({child_code})، تحية طيبة وبعد،
 
 بناءً على التقييم السلوكي الشامل الذي أُجري عبر منظومة (بازل) بتاريخ {today_str} ({st.session_state.eval_round})، نشارككم ملخص النتائج وأولويات المرحلة القادمة:
 
@@ -1896,14 +2220,14 @@ elif active == "mod_family_archive":
 
 مع خالص التقدير،
 غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)"""
-  else:
-    s1_en = DOMAIN_NAMES[strongest[0][0]]["en"]
-    s2_en = DOMAIN_NAMES[strongest[1][0]]["en"]
-    s3_en = DOMAIN_NAMES[strongest[2][0]]["en"]
-    w1_en = DOMAIN_NAMES[weakest[0][0]]["en"]
-    w2_en = DOMAIN_NAMES[weakest[1][0]]["en"]
-    w3_en = DOMAIN_NAMES[weakest[2][0]]["en"]
-    report_text = f"""Dear Parent/Guardian of Case ({child_code}),
+    else:
+      s1_en = DOMAIN_NAMES[strongest[0][0]]["en"]
+      s2_en = DOMAIN_NAMES[strongest[1][0]]["en"]
+      s3_en = DOMAIN_NAMES[strongest[2][0]]["en"]
+      w1_en = DOMAIN_NAMES[weakest[0][0]]["en"]
+      w2_en = DOMAIN_NAMES[weakest[1][0]]["en"]
+      w3_en = DOMAIN_NAMES[weakest[2][0]]["en"]
+      report_text = f"""Dear Parent/Guardian of Case ({child_code}),
 
 Based on the comprehensive behavioral assessment conducted via the Puzzle Clinical System on {today_str} ({st.session_state.eval_round}), below is a summary of current strengths and intervention priorities:
 
@@ -1922,84 +2246,124 @@ Intervention will prioritize developing and generalizing {w1_en}, {w2_en}, and {
 Sincerely,
 Ghada Faisal – Certified Behavior Analyst (IBA #108739169 | QASP-S #14574)"""
 
-  st.text_area(tr("نص تقرير الأسرة الجاهز:", "Caregiver Summary Report:"), value=report_text.strip(), height=260)
+    st.text_area(tr("نص تقرير الأسرة الجاهز للنسخ أو المشاركة:", "Caregiver Summary Report:"), value=report_text.strip(), height=260)
 
-  st.divider()
-  st.subheader(tr("حفظ واسترجاع ملف الحالة الشامل بصيغة Excel (.xlsx):", "Save & Restore Full Case File via Excel (.xlsx):"))
+    fam_doc_title = tr(f"تقرير التدريب (5): تقرير ولي الأمر المبسط - ملف {case_id}", f"Training Report (5): Caregiver Summary - Case {case_id}")
+    doc_fam = init_official_doc(fam_doc_title)
+    for line in report_text.strip().split("\n"):
+      if line.strip():
+        doc_fam.add_paragraph(line.strip())
+    buf_fam = io.BytesIO()
+    doc_fam.save(buf_fam)
+    fam_bytes = buf_fam.getvalue()
+    fam_fname = f"Puzzle_Train5_FamilyReport_{case_id}_{today_str}.docx"
+    if st.download_button(tr("📥 سحب تقرير الأسرة وحفظه (Word)", "📥 Export Caregiver Report (Word)"), data=fam_bytes, file_name=fam_fname, use_container_width=True):
+      archive_report(fam_doc_title, "Training 5 (.docx)", fam_fname, fam_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_family_archive")
 
-  excel_buf = io.BytesIO()
-  df_meta = pd.DataFrame([{
-      "Case_ID": case_id,
-      "Chrono_Age": chrono_age,
-      "Child_Code": st.session_state.child_code,
-      "Eval_Round": st.session_state.eval_round,
-      "Date_Saved": today_str,
-  }])
-  df_scores_xl = pd.DataFrame([
-      {"Domain": k, "Post_Score": st.session_state.scores[k], "Pre_Score": st.session_state.pre_scores[k]}
-      for k in st.session_state.scores.keys()
-  ])
-  df_barriers_xl = pd.DataFrame([
-      {"Barrier": k, "Score": v} for k, v in st.session_state.barriers.items()
-  ])
-  df_trans_xl = pd.DataFrame([
-      {"Axis": k, "Score": v} for k, v in st.session_state.transition_scores.items()
-  ])
-  df_mastered_xl = pd.DataFrame([
-      {"Mastered_Item": m} for m in st.session_state.mastered_items
-  ])
+  with tab_rep_arch:
+    st.subheader(tr("أرشيف التقارير والملفات التي أنشأها الأخصائي أو الأهل:", "Archive of Generated Reports (Therapist / Caregiver):"))
+    if not st.session_state.reports_archive:
+      st.info(tr("لا توجد تقارير مؤرشفة بعد. عند سحب أي تقرير مرحلي أو التقرير النهائي الشامل سيُحفظ هنا تلقائياً لسهولة الرجوع إليه.", "No archived reports yet. Any exported stage report or master report will automatically appear here."))
+    else:
+      df_arch_view = pd.DataFrame([
+          {
+              tr("التاريخ والوقت", "Date & Time"): r["timestamp"],
+              tr("كود الحالة", "Case ID"): r["case_id"],
+              tr("عنوان التقرير", "Report Title"): r["title"],
+              tr("الصيغة", "Format"): r["type"],
+              tr("اسم الملف", "File Name"): r["file_name"],
+          }
+          for r in st.session_state.reports_archive
+      ])
+      st.table(df_arch_view)
 
-  with pd.ExcelWriter(excel_buf, engine="openpyxl") as writer:
-    df_meta.to_excel(writer, index=False, sheet_name="Case_Info")
-    df_scores_xl.to_excel(writer, index=False, sheet_name="Milestones_Scores")
-    df_barriers_xl.to_excel(writer, index=False, sheet_name="Barriers_Scores")
-    df_trans_xl.to_excel(writer, index=False, sheet_name="Transition_Scores")
-    df_mastered_xl.to_excel(writer, index=False, sheet_name="Mastered_Items")
+      for idx, r in enumerate(st.session_state.reports_archive):
+        st.download_button(
+            label=f"📥 {tr('إعادة تحميل:', 'Re-download:')} {r['file_name']} ({r['timestamp']})",
+            data=r["bytes"],
+            file_name=r["file_name"],
+            mime=r["mime"],
+            key=f"arch_dl_{idx}",
+            use_container_width=True,
+        )
 
-  dl_btn_lbl = tr(f"◫ حفظ وتنزيل ملف الحالة الشامل رقم ({case_id}) بصيغة Excel", f"◫ Save & Download Full Case File ({case_id}) as Excel (.xlsx)")
-  st.download_button(
-      label=dl_btn_lbl,
-      data=excel_buf.getvalue(),
-      file_name=f"Puzzle_Case_{case_id}_{today_str}.xlsx",
-      mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      use_container_width=True,
-  )
+  with tab_xl_case:
+    excel_buf = io.BytesIO()
+    df_meta = pd.DataFrame([{
+        "Case_ID": case_id,
+        "Chrono_Age": chrono_age,
+        "Child_Code": st.session_state.child_code,
+        "Eval_Round": st.session_state.eval_round,
+        "Date_Saved": today_str,
+    }])
+    df_scores_xl = pd.DataFrame([
+        {"Domain": k, "Post_Score": st.session_state.scores[k], "Pre_Score": st.session_state.pre_scores[k]}
+        for k in st.session_state.scores.keys()
+    ])
+    df_barriers_xl = pd.DataFrame([
+        {"Barrier": k, "Score": v} for k, v in st.session_state.barriers.items()
+    ])
+    df_trans_xl = pd.DataFrame([
+        {"Axis": k, "Score": v} for k, v in st.session_state.transition_scores.items()
+    ])
+    df_mastered_xl = pd.DataFrame([
+        {"Mastered_Item": m} for m in st.session_state.mastered_items
+    ])
 
-  uploaded_xlsx = st.file_uploader(tr("استرجاع ملف حالة محفوظ سابقاً (.xlsx):", "Restore Saved Case File (.xlsx):"), type=["xlsx"])
-  if uploaded_xlsx is not None:
-    try:
-      if st.button(tr("◈ تحميل كافة بيانات الحالة من ملف Excel الآن", "◈ Restore All Case Data from Excel Now")):
-        xl_meta = pd.read_excel(uploaded_xlsx, sheet_name="Case_Info").iloc[0]
-        st.session_state.case_id = str(xl_meta["Case_ID"])
-        st.session_state.chrono_age = int(xl_meta["Chrono_Age"])
-        st.session_state.child_code = str(xl_meta["Child_Code"])
+    with pd.ExcelWriter(excel_buf, engine="openpyxl") as writer:
+      df_meta.to_excel(writer, index=False, sheet_name="Case_Info")
+      df_scores_xl.to_excel(writer, index=False, sheet_name="Milestones_Scores")
+      df_barriers_xl.to_excel(writer, index=False, sheet_name="Barriers_Scores")
+      df_trans_xl.to_excel(writer, index=False, sheet_name="Transition_Scores")
+      df_mastered_xl.to_excel(writer, index=False, sheet_name="Mastered_Items")
 
-        xl_sc = pd.read_excel(uploaded_xlsx, sheet_name="Milestones_Scores")
-        for _, row in xl_sc.iterrows():
-          dom = str(row["Domain"])
-          if dom in st.session_state.scores:
-            st.session_state.scores[dom] = float(row["Post_Score"])
-            st.session_state.pre_scores[dom] = float(row["Pre_Score"])
+    xl_bytes = excel_buf.getvalue()
+    xl_fname = f"Puzzle_Case_{case_id}_{today_str}.xlsx"
+    dl_btn_lbl = tr(f"◫ حفظ وتنزيل ملف الحالة الشامل رقم ({case_id}) بصيغة Excel", f"◫ Save & Download Full Case File ({case_id}) as Excel (.xlsx)")
+    if st.download_button(
+        label=dl_btn_lbl,
+        data=xl_bytes,
+        file_name=xl_fname,
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        use_container_width=True,
+    ):
+      archive_report(f"Full Case Excel ({case_id})", "Excel (.xlsx)", xl_fname, xl_bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
-        xl_bar = pd.read_excel(uploaded_xlsx, sheet_name="Barriers_Scores")
-        for _, row in xl_bar.iterrows():
-          b_key = str(row["Barrier"])
-          if b_key in st.session_state.barriers:
-            st.session_state.barriers[b_key] = int(row["Score"])
+    uploaded_xlsx = st.file_uploader(tr("استرجاع ملف حالة محفوظ سابقاً (.xlsx):", "Restore Saved Case File (.xlsx):"), type=["xlsx"])
+    if uploaded_xlsx is not None:
+      try:
+        if st.button(tr("◈ تحميل كافة بيانات الحالة من ملف Excel الآن", "◈ Restore All Case Data from Excel Now")):
+          xl_meta = pd.read_excel(uploaded_xlsx, sheet_name="Case_Info").iloc[0]
+          st.session_state.case_id = str(xl_meta["Case_ID"])
+          st.session_state.chrono_age = int(xl_meta["Chrono_Age"])
+          st.session_state.child_code = str(xl_meta["Child_Code"])
 
-        xl_tr = pd.read_excel(uploaded_xlsx, sheet_name="Transition_Scores")
-        for _, row in xl_tr.iterrows():
-          t_key = str(row["Axis"])
-          if t_key in st.session_state.transition_scores:
-            st.session_state.transition_scores[t_key] = int(row["Score"])
+          xl_sc = pd.read_excel(uploaded_xlsx, sheet_name="Milestones_Scores")
+          for _, row in xl_sc.iterrows():
+            dom = str(row["Domain"])
+            if dom in st.session_state.scores:
+              st.session_state.scores[dom] = float(row["Post_Score"])
+              st.session_state.pre_scores[dom] = float(row["Pre_Score"])
 
-        xl_mst = pd.read_excel(uploaded_xlsx, sheet_name="Mastered_Items")
-        st.session_state.mastered_items = [str(x) for x in xl_mst["Mastered_Item"].dropna().tolist()]
+          xl_bar = pd.read_excel(uploaded_xlsx, sheet_name="Barriers_Scores")
+          for _, row in xl_bar.iterrows():
+            b_key = str(row["Barrier"])
+            if b_key in st.session_state.barriers:
+              st.session_state.barriers[b_key] = int(row["Score"])
 
-        st.success(tr("تم استرجاع ملف الحالة من Excel بنجاح!", "Case file restored from Excel successfully!"))
-        st.rerun()
-    except Exception:
-      st.error(tr("تعذر قراءة ملف Excel؛ تأكدي من رفع ملف صادر عن منظومة بازل.", "Could not read Excel file; please ensure it was exported from Puzzle."))
+          xl_tr = pd.read_excel(uploaded_xlsx, sheet_name="Transition_Scores")
+          for _, row in xl_tr.iterrows():
+            t_key = str(row["Axis"])
+            if t_key in st.session_state.transition_scores:
+              st.session_state.transition_scores[t_key] = int(row["Score"])
+
+          xl_mst = pd.read_excel(uploaded_xlsx, sheet_name="Mastered_Items")
+          st.session_state.mastered_items = [str(x) for x in xl_mst["Mastered_Item"].dropna().tolist()]
+
+          st.success(tr("تم استرجاع ملف الحالة من Excel بنجاح!", "Case file restored from Excel successfully!"))
+          st.rerun()
+      except Exception:
+        st.error(tr("تعذر قراءة ملف Excel؛ تأكدي من رفع ملف صادر عن منظومة بازل.", "Could not read Excel file; please ensure it was exported from Puzzle."))
 
 # شريط التنقل وزر الرجوع في أسفل كل صفحة فرعية
 if active != "home":
@@ -2007,17 +2371,11 @@ if active != "home":
   render_nav_bar("bottom")
 
 # =========================================================
-# تذييل الصفحة + بوابة الإدارة الإشرافية الخاصة (حقوق الملكية 2025)
+# تذييل الصفحة النظيف (بدون أي زر أو رمز للوحة التحكم)
 # =========================================================
 st.divider()
-f_col1, f_col2 = st.columns([4, 1])
-with f_col1:
-  footer_txt = tr("منظومة بازل الإكلينيكية • جميع الحقوق محفوظة © 2025 أ. غادة فيصل", "Puzzle Clinical System • All Rights Reserved © 2025 Ghada Faisal")
-  st.markdown(
-      f"<div style='font-size:12px; color:#64748B; padding-top:8px;'>{footer_txt}</div>",
-      unsafe_allow_html=True,
-  )
-with f_col2:
-  if st.button("⚙", help=tr("لوحة التحكم الخاصة", "Supervisory Control Panel")):
-    st.session_state.selected_tool = "admin"
-    st.rerun()
+footer_txt = tr("منظومة بازل الإكلينيكية • جميع الحقوق محفوظة © 2025 أ. غادة فيصل", "Puzzle Clinical System • All Rights Reserved © 2025 Ghada Faisal")
+st.markdown(
+    f"<div style='font-size:12px; color:#64748B; text-align:center; padding-top:4px;'>{footer_txt}</div>",
+    unsafe_allow_html=True,
+)
