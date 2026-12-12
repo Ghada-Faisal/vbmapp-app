@@ -13,7 +13,7 @@ from docx.shared import Inches
 
 # 1. إعداد الصفحة باسم المشروع (بازل)
 st.set_page_config(
-    page_title="بازل | نظام الاستدلال السلوكي والتخطيط الإكلينيكي",
+    page_title="بازل | منظومة التقييم والتخطيط السلوكي المتكاملة",
     page_icon="◈",
     layout="centered",
     initial_sidebar_state="collapsed",
@@ -40,7 +40,7 @@ def get_logo_base64():
 
 logo_b64, logo_filename = get_logo_base64()
 
-# 2. نظام التصميم الدافئ الفاخر + فرض RTL الصارم على كافة الخيارات والقوائم المنسدلة
+# 2. نظام التصميم المؤسسي الدافئ + فرض الاتجاه اليميني (RTL) الصارم
 st.markdown(
     """
 <style>
@@ -61,7 +61,6 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
 
 #MainMenu, footer, header {visibility: hidden;}
 
-/* فرض الاتجاه اليميني الصارم على النصوص والعناوين */
 label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {
     direction: RTL !important;
     text-align: right !important;
@@ -69,7 +68,7 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {
     color: #2C3E35 !important;
 }
 
-/* فرض الاتجاه اليميني الصارم على جميع القوائم المنسدلة والخيارات المنبثقة */
+/* فرض RTL على القوائم المنسدلة والخيارات */
 [data-baseweb="select"], [data-baseweb="select"] > div, [data-baseweb="popover"],
 ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {
     direction: RTL !important;
@@ -81,38 +80,29 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {
     border-radius: 10px !important;
     border: 1px solid #DCD5C9 !important;
 }
-li[role="option"]:hover {
-    background-color: #F3EFEA !important;
-    color: #2C3E35 !important;
-}
 
-/* البطاقة الرئيسية للترويسة (Hero Card) */
+/* الترويسة الرئيسية */
 .hero-section {
     text-align: center !important;
-    padding: 26px 20px 22px 20px;
+    padding: 24px 18px 20px 18px;
     background: linear-gradient(155deg, #2C3E35 0%, #3A5045 100%);
     border: 1px solid #486155;
     border-bottom: 4px solid #B85D3B;
     border-radius: 18px;
     box-shadow: 0 10px 26px rgba(44, 62, 53, 0.12);
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     animation: clinicalFadeIn 0.35s ease-out;
 }
 .hero-logo-box {
     display: inline-block;
     background-color: #FAF8F5;
-    padding: 10px 20px;
+    padding: 8px 18px;
     border-radius: 14px;
     border: 1.5px solid #B85D3B;
-    margin-bottom: 14px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
-    transition: transform 0.25s ease;
-}
-.hero-logo-box:hover {
-    transform: scale(1.02);
+    margin-bottom: 12px;
 }
 .hero-logo-box img {
-    max-height: 85px;
+    max-height: 78px;
     width: auto;
     display: block;
     margin: 0 auto;
@@ -122,40 +112,36 @@ li[role="option"]:hover {
     background-color: rgba(250, 248, 245, 0.1);
     color: #F2D6C9;
     border: 1px solid rgba(242, 214, 201, 0.35);
-    padding: 5px 16px;
+    padding: 4px 14px;
     border-radius: 50px;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 600;
-    margin-bottom: 10px;
-    letter-spacing: 0.2px;
+    margin-bottom: 8px;
 }
 .hero-brand {
-    font-size: 40px;
+    font-size: 36px;
     font-weight: 800;
     color: #FAF8F5 !important;
     margin: 0;
-    letter-spacing: -0.5px;
 }
 .hero-title {
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 700;
     color: #E5ECE8 !important;
-    margin: 6px 0 8px 0;
-    line-height: 1.45;
+    margin: 4px 0 6px 0;
 }
 .hero-desc {
     color: #B9C7C0 !important;
-    font-size: 13px;
+    font-size: 12.5px;
     margin: 0;
 }
 
-/* ضبط حقول الإدخال */
+/* حقول الإدخال */
 [data-baseweb="input"], [data-baseweb="base-input"] {
     background-color: #FFFFFF !important;
     border-radius: 10px !important;
     border: 1px solid #DCD5C9 !important;
     direction: LTR !important;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
 [data-baseweb="input"] input {
     text-align: right !important;
@@ -163,10 +149,6 @@ li[role="option"]:hover {
     font-weight: 700 !important;
     color: #2C3E35 !important;
     padding-right: 12px !important;
-}
-[data-baseweb="input"]:focus-within {
-    border-color: #B85D3B !important;
-    box-shadow: 0 0 0 2px rgba(184, 93, 59, 0.15) !important;
 }
 
 /* أزرار الوحدات الإكلينيكية */
@@ -176,26 +158,22 @@ div.stButton > button {
     border: 1px solid #DCD5C9 !important;
     background-color: #FFFFFF !important;
     color: #2C3E35 !important;
-    padding: 12px 6px !important;
-    font-size: 13px !important;
+    padding: 10px 4px !important;
+    font-size: 12.5px !important;
     font-weight: 700 !important;
-    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    transition: all 0.2s ease !important;
     box-shadow: 0 2px 5px rgba(44, 62, 53, 0.03) !important;
-    min-height: 64px !important;
-    line-height: 1.45 !important;
+    min-height: 62px !important;
+    line-height: 1.4 !important;
 }
 div.stButton > button:hover {
     border-color: #B85D3B !important;
     background-color: #2C3E35 !important;
     color: #FAF8F5 !important;
     transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(44, 62, 53, 0.14) !important;
-}
-div.stButton > button:active {
-    transform: translateY(0px) scale(0.985);
 }
 
-/* أزرار التحميل الرسمية */
+/* أزرار التحميل */
 div.stDownloadButton > button {
     background-color: #B85D3B !important;
     color: #FFFFFF !important;
@@ -203,120 +181,50 @@ div.stDownloadButton > button {
     border-radius: 12px !important;
     font-weight: 700 !important;
     font-size: 14px !important;
-    padding: 13px 18px !important;
-    transition: all 0.2s ease !important;
-    box-shadow: 0 4px 12px rgba(184, 93, 59, 0.2) !important;
+    padding: 12px 16px !important;
 }
 div.stDownloadButton > button:hover {
     background-color: #9E4B2D !important;
-    border-color: #2C3E35 !important;
-    transform: translateY(-1px);
 }
 
-/* بطاقات المؤشرات الإكلينيكية */
+/* بطاقات المؤشرات */
 [data-testid="stMetric"] {
     background-color: #FFFFFF !important;
     border: 1px solid #E5DFD5 !important;
     border-right: 4px solid #B85D3B !important;
-    padding: 14px 16px !important;
+    padding: 12px 14px !important;
     border-radius: 12px !important;
-    box-shadow: 0 2px 6px rgba(44, 62, 53, 0.03) !important;
-    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
     animation: clinicalFadeIn 0.3s ease-out;
-}
-[data-testid="stMetricLabel"] p {
-    color: #5C6660 !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
 }
 [data-testid="stMetricValue"] {
     color: #2C3E35 !important;
     font-weight: 800 !important;
-    font-size: 26px !important;
+    font-size: 24px !important;
 }
 
-/* بطاقات الاستنتاج الإكلينيكي */
 .clinical-card {
     background: #FFFFFF;
     border: 1px solid #DCD5C9;
     border-right: 4px solid #B85D3B;
-    padding: 13px 15px;
+    padding: 12px 14px;
     border-radius: 10px;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
     color: #222624;
-    font-size: 14px;
+    font-size: 13.5px;
     line-height: 1.6;
-    animation: clinicalFadeIn 0.35s ease-out;
 }
 
-/* رؤوس مستويات شبكة المعالم (مطابقة لورقة التسجيل) */
-.lvl-header-1 {
-    background-color: #F4DFC8;
-    color: #5C3A18;
-    border: 1px solid #E2C3A3;
-    padding: 8px 14px;
-    border-radius: 10px;
-    font-weight: 800;
-    text-align: center;
-    margin: 10px 0;
-}
-.lvl-header-2 {
-    background-color: #DCE8D8;
-    color: #25402B;
-    border: 1px solid #B9D1B2;
-    padding: 8px 14px;
-    border-radius: 10px;
-    font-weight: 800;
-    text-align: center;
-    margin: 10px 0;
-}
-.lvl-header-3 {
-    background-color: #DCE4EE;
-    color: #1E324A;
-    border: 1px solid #B8C8DC;
-    padding: 8px 14px;
-    border-radius: 10px;
-    font-weight: 800;
-    text-align: center;
-    margin: 10px 0;
-}
+.lvl-header-1 { background-color: #F4DFC8; color: #5C3A18; border: 1px solid #E2C3A3; padding: 7px; border-radius: 8px; font-weight: 800; text-align: center; margin: 8px 0; }
+.lvl-header-2 { background-color: #DCE8D8; color: #25402B; border: 1px solid #B9D1B2; padding: 7px; border-radius: 8px; font-weight: 800; text-align: center; margin: 8px 0; }
+.lvl-header-3 { background-color: #DCE4EE; color: #1E324A; border: 1px solid #B8C8DC; padding: 7px; border-radius: 8px; font-weight: 800; text-align: center; margin: 8px 0; }
 
-/* التبويبات */
-[data-baseweb="tab-list"] {
-    direction: RTL !important;
-    gap: 8px;
-    border-bottom: 1px solid #DCD5C9 !important;
-}
-button[data-baseweb="tab"] {
-    font-family: 'Cairo', sans-serif !important;
-    font-weight: 700 !important;
-    font-size: 13px !important;
-    color: #6B7570 !important;
-    background-color: transparent !important;
-}
-button[data-baseweb="tab"][aria-selected="true"] {
-    color: #2C3E35 !important;
-}
-[data-baseweb="tab-highlight"] {
-    background-color: #B85D3B !important;
-    height: 3px !important;
-}
+[data-baseweb="tab-list"] { direction: RTL !important; gap: 6px; border-bottom: 1px solid #DCD5C9 !important; }
+button[data-baseweb="tab"] { font-family: 'Cairo', sans-serif !important; font-weight: 700 !important; font-size: 12.5px !important; color: #6B7570 !important; }
+button[data-baseweb="tab"][aria-selected="true"] { color: #2C3E35 !important; }
+[data-baseweb="tab-highlight"] { background-color: #B85D3B !important; height: 3px !important; }
 
-[data-testid="stTable"] {
-    direction: RTL !important;
-    background-color: #FFFFFF !important;
-    border-radius: 12px !important;
-    overflow: hidden;
-    border: 1px solid #E5DFD5 !important;
-}
-th, td {
-    text-align: right !important;
-    font-family: 'Cairo', sans-serif !important;
-}
-hr {
-    border-color: #DCD5C9 !important;
-    margin: 18px 0 !important;
-}
+[data-testid="stTable"] { direction: RTL !important; background-color: #FFFFFF !important; border-radius: 10px; border: 1px solid #E5DFD5 !important; }
+th, td { text-align: right !important; font-family: 'Cairo', sans-serif !important; font-size: 13px !important; }
 </style>
 """,
     unsafe_allow_html=True,
@@ -342,7 +250,28 @@ DOMAIN_ARABIC_NAMES = {
     "Math": "الرياضيات (Math)",
 }
 
-# القيم الافتراضية للمجالات الـ 16
+# محاور تقييم الجاهزية الانتقالية الـ 18 (1 - 5 لكل محور = 90 نقطة)
+TRANSITION_AXES = [
+    "1. الدرجة الكلية للمعالم النمائية (Overall Milestones)",
+    "2. الدرجة الكلية لعوائق التعلم (Overall Barriers)",
+    "3. السلوكيات التنافسية وغير الملائمة (Negative Behaviors)",
+    "4. مهارات الصف والتعلم الجماعي (Classroom & Group Skills)",
+    "5. المهارات الاجتماعية والتفاعل مع الأقران (Social & Peer Play)",
+    "6. العمل المستقل وإكمال المهام (Independent Work)",
+    "7. التعميم عبر المثيرات والبيئات والأشخاص (Generalization)",
+    "8. مدى تنوع وقوة المعززات (Range of Reinforcers)",
+    "9. سرعة اكتساب المهارات الجديدة (Skill Acquisition Rate)",
+    "10. الاحتفاظ بالمهارات المكتسبة واستدامتها (Retention)",
+    "11. التعلم في بيئة طبيعية ومفتوحة (Natural Environment Learning)",
+    "12. الاستجابة لتغيير الروتين والمشتتات (Response to Change)",
+    "13. الاستجابة دون الاعتماد على التلقين (Spontaneous / Prompt Fading)",
+    "14. اللعب التخيلي والرمزي المستقل (Play & Leisure Skills)",
+    "15. مهارات العناية بالذات والاستقلالية (Self-Care & Daily Living)",
+    "16. مهارات الأمان والسلامة (Safety Skills)",
+    "17. التنقل والحركة داخل المبنى التعليمي (Location Transitions)",
+    "18. استخدام أدوات التقييم الذاتي وضبط النفس (Self-Management)",
+]
+
 DEFAULT_SCORES = {
     "Mand": 3.5,
     "Tact": 6.5,
@@ -382,8 +311,13 @@ DEFAULT_PRE_SCORES = {
 }
 
 DEFAULT_BARRIERS = {
-    "السلوكيات السلبية": 3,
+    "السلوكيات التنافسية غير الملائمة": 3,
     "التحكم التعليمي والهروب": 4,
+    "ضعف عمليات الدافعية (MOs)": 3,
+    "الاعتماد على المساعدة والتلقين": 3,
+    "المصاداة غير الوظيفية": 2,
+    "ضعف ضبط المثير": 2,
+    "النشاط الحركي الزائد": 2,
     "ضعف الطلب الوظيفي": 4,
     "ضعف التسمية": 2,
     "ضعف التقليد الحركي": 2,
@@ -392,20 +326,15 @@ DEFAULT_BARRIERS = {
     "ضعف مهارات المستمع": 3,
     "ضعف المداخلات الحوارية": 3,
     "ضعف المهارات الاجتماعية": 3,
-    "الاعتماد على التلقين": 3,
     "التمرير العشوائي (Scrolling)": 2,
     "ضعف المسح البصري": 1,
     "عدم ثبات التمييز الشرطي": 2,
     "الفشل في التعميم": 3,
-    "ضعف الدوافع (MOs)": 3,
     "تطلب التعزيز الفوري": 3,
     "الاعتماد على المعززات المادية": 3,
     "الانتقائية الحسية": 2,
     "سلوكيات التحفيز الذاتي": 2,
-    "صعوبات النطق": 1,
     "السلوك القهري والروتين": 2,
-    "فرط النشاط": 2,
-    "عدم الحفاظ على التواصل البصري": 2,
 }
 
 INITIAL_OBJECTIVES = {
@@ -491,10 +420,46 @@ if "barriers" not in st.session_state:
   st.session_state.barriers = DEFAULT_BARRIERS.copy()
 if "pre_barriers_total" not in st.session_state:
   st.session_state.pre_barriers_total = 72
+if "transition_scores" not in st.session_state:
+  st.session_state.transition_scores = {ax: 2 for ax in TRANSITION_AXES}
 if "trials" not in st.session_state:
   st.session_state.trials = []
 if "grid_cells" not in st.session_state:
   st.session_state.grid_cells = {}
+
+# بيانات الملحقات الخمسة (تتبع المهارات، الفحص الأسبوعي، والرسم التراكمي، والعناصر المتقنة)
+if "tracking_items" not in st.session_state:
+  st.session_state.tracking_items = [
+      {
+          "المجال": "الطلب (Mand)",
+          "الهدف / المثير (SD)": "طلب ماء / عصير تلقائياً",
+          "تاريخ التقديم": "التقييم",
+          "نتائج الفحص الأسبوعي": ["Y", "Y"],
+          "تاريخ الإتقان": "قيد التدريب",
+          "ملاحظات التعميم": "مع الأخصائي والأم",
+      },
+      {
+          "المجال": "التسمية (Tact)",
+          "الهدف / المثير (SD)": "ما هذا؟ (تفاحة / سيارة / كرة)",
+          "تاريخ التقديم": "2026-12-01",
+          "نتائج الفحص الأسبوعي": ["Y", "Y", "Y"],
+          "تاريخ الإتقان": "2026-12-10",
+          "ملاحظات التعميم": "معمم عبر 3 بيئات",
+      },
+  ]
+if "mastered_items" not in st.session_state:
+  st.session_state.mastered_items = [
+      "مطابقة الألوان الأساسية (أحمر، أزرق، أصفر)",
+      "تقليد التصفيق ورفع اليدين",
+      "تسمية: تفاحة، سيارة، كرة",
+  ]
+if "cumulative_history" not in st.session_state:
+  st.session_state.cumulative_history = [
+      {"الأسبوع": "خط الأساس", "التاريخ": "2026-11-15", "المهارات المتقنة التراكمية": 12, "ملاحظة": "بداية البرنامج"},
+      {"الأسبوع": "أسبوع 1", "التاريخ": "2026-11-22", "المهارات المتقنة التراكمية": 15, "ملاحظة": "انتظام التدريب"},
+      {"الأسبوع": "أسبوع 2", "التاريخ": "2026-11-29", "المهارات المتقنة التراكمية": 19, "ملاحظة": "تعميم الطلب"},
+      {"الأسبوع": "أسبوع 3", "التاريخ": "2026-12-06", "المهارات المتقنة التراكمية": 24, "ملاحظة": "إتقان 5 أهداف"},
+  ]
 
 # إعدادات لوحة التحكم الخاصة بالمشرفة فقط
 if "admin_unlocked" not in st.session_state:
@@ -518,7 +483,7 @@ if "cfg_therapists" not in st.session_state:
 if "cfg_objectives" not in st.session_state:
   st.session_state.cfg_objectives = INITIAL_OBJECTIVES.copy()
 
-# 3. الترويسة المؤسسية الفخمة المدمجة مع الشعار باسم مشروع (بازل)
+# 3. الترويسة المؤسسية الفخمة
 logo_html = (
     f'<div class="hero-logo-box"><img src="data:image/png;base64,{logo_b64}"'
     ' alt="Puzzle Logo"></div>'
@@ -533,77 +498,72 @@ st.markdown(
     <div><span class="hero-badge">إشراف إكلينيكي: غادة فيصل • محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)</span></div>
     <div class="hero-brand">بازل</div>
     <div class="hero-title">{st.session_state.cfg_clinic_name}</div>
-    <div class="hero-desc">منظومة سريرية متكاملة للتقييم، المقارنة القبلية والبعدية، وأرشفة ملفات الحالات</div>
+    <div class="hero-desc">تقييم المعالم (170) • عوائق التعلم (24) • الجاهزية الانتقالية (18) • وإنتاج الملحقات التدريبية</div>
 </div>
 """,
     unsafe_allow_html=True,
 )
 
-# 4. شريط تعريف الحالة السريع (مطابق لترويسة ورقة التسجيل: رقم الملف، العمر، الرمز، ودورة التقييم)
+# 4. شريط تعريف الحالة
 col_id, col_age, col_name, col_rnd = st.columns([1.2, 1.2, 1.3, 1.5])
 with col_id:
-  st.session_state.case_id = st.text_input(
-      "رقم الملف", value=st.session_state.case_id
-  )
+  st.session_state.case_id = st.text_input("رقم الملف", value=st.session_state.case_id)
 with col_age:
-  st.session_state.chrono_age = st.number_input(
-      "العمر (شهور)", 1, 240, st.session_state.chrono_age
-  )
+  st.session_state.chrono_age = st.number_input("العمر (شهور)", 1, 240, st.session_state.chrono_age)
 with col_name:
-  st.session_state.child_code = st.text_input(
-      "رمز الحالة", value=st.session_state.child_code
-  )
+  st.session_state.child_code = st.text_input("رمز الحالة", value=st.session_state.child_code)
 with col_rnd:
   st.session_state.eval_round = st.selectbox(
       "دورة التقييم",
       ["التقييم الأول", "التقييم الثاني", "التقييم الثالث", "التقييم الرابع"],
-      index=[
-          "التقييم الأول",
-          "التقييم الثاني",
-          "التقييم الثالث",
-          "التقييم الرابع",
-      ].index(st.session_state.eval_round),
+      index=["التقييم الأول", "التقييم الثاني", "التقييم الثالث", "التقييم الرابع"].index(st.session_state.eval_round),
   )
 
 case_id = st.session_state.case_id
 chrono_age = st.session_state.chrono_age
 child_code = st.session_state.child_code
 
-# 5. شبكة الوحدات الإكلينيكية الثماني
+# 5. شبكة الوحدات الإكلينيكية المتكاملة (10 وحدات في صفين منظمين)
 st.markdown(
     "<div dir='rtl' style='text-align: right; width: 100%; font-size: 14px;"
-    " color: #2C3E35; margin-top: 14px; margin-bottom: 8px;"
-    " font-weight: 800;'>اختر الوحدة الإكلينيكية:</div>",
+    " color: #2C3E35; margin-top: 12px; margin-bottom: 8px;"
+    " font-weight: 800;'>اختر الوحدة الإكلينيكية أو الملحق التدريبي:</div>",
     unsafe_allow_html=True,
 )
 
-r1c1, r1c2, r1c3, r1c4 = st.columns(4)
+r1c1, r1c2, r1c3, r1c4, r1c5 = st.columns(5)
 with r1c1:
-  if st.button("◈\nتقييم VB-MAPP"):
-    st.session_state.selected_tool = "تقييم VB-MAPP الشامل"
+  if st.button("◈\nالمعالم (170)"):
+    st.session_state.selected_tool = "تقييم المعالم النمائية (170)"
 with r1c2:
-  if st.button("⇄\nقبلي / بعدي"):
-    st.session_state.selected_tool = "المقارنة القبلية والبعدية (Pre/Post)"
+  if st.button("▣\nالعوائق (24)"):
+    st.session_state.selected_tool = "تقييم عوائق التعلم (24)"
 with r1c3:
-  if st.button("◎\nخطة ITP فردية"):
-    st.session_state.selected_tool = "خطة التدخل الفردية ITP"
+  if st.button("🧭\nالانتقالية (18)"):
+    st.session_state.selected_tool = "تقييم الجاهزية الانتقالية (18)"
 with r1c4:
-  if st.button("◫\nحفظ / استرجاع"):
-    st.session_state.selected_tool = "أرشفة واسترجاع ملف الحالة"
+  if st.button("◎\nبرامج ITP"):
+    st.session_state.selected_tool = "خطة التدخل والبرامج (حد 5)"
+with r1c5:
+  if st.button("⇄\nقبلي / بعدي"):
+    st.session_state.selected_tool = "المقارنة القبلية والبعدية"
 
-r2c1, r2c2, r2c3, r2c4 = st.columns(4)
+r2c1, r2c2, r2c3, r2c4, r2c5 = st.columns(5)
 with r2c1:
-  if st.button("▣\nتحليل العوائق"):
-    st.session_state.selected_tool = "تحليل العوائق الـ 24"
+  if st.button("📑\nالملحقات (1-5)"):
+    st.session_state.selected_tool = "إنتاج الملحقات والنماذج (1-5)"
 with r2c2:
-  if st.button("◩\nورقة بيانات"):
+  if st.button("◩\nبيانات DTT"):
     st.session_state.selected_tool = "ورقة جمع البيانات DTT"
 with r2c3:
-  if st.button("❖\nبروتوكولات"):
-    st.session_state.selected_tool = "البروتوكولات التأسيسية"
+  if st.button("❖\nتدريب البطاقات"):
+    st.session_state.selected_tool = "بروتوكولات التدريب وقاعدة 80/20"
 with r2c4:
   if st.button("▤\nتقرير الأسرة"):
     st.session_state.selected_tool = "تقرير ولي الأمر المبسط"
+with r2c5:
+  if st.button("◫\nحفظ / استرجاع"):
+    st.session_state.selected_tool = "أرشفة واسترجاع ملف الحالة"
 
 st.divider()
 active = st.session_state.selected_tool
@@ -627,7 +587,28 @@ dev_age = calc_dev_age(total_milestones)
 pre_dev_age = calc_dev_age(pre_total_milestones)
 clinical_gap = max(0, chrono_age - dev_age)
 total_barriers = sum(st.session_state.barriers.values())
+total_transition = sum(st.session_state.transition_scores.values())
 today_str = datetime.date.today().strftime("%Y-%m-%d")
+
+def get_placement_recommendation(t_score):
+  if t_score <= 35:
+    return (
+        "التنسيب المنخفض (18 – 35 نقطة): يتطلب تدخلاً سلوكياً مكثفاً فردياً (1:1)"
+        " في بيئة عالية الضبط والهيكلة للتركيز على المعالم التأسيسية وخفض"
+        " عوائق التعلم."
+    )
+  elif t_score <= 60:
+    return (
+        "التنسيب المتوسط (36 – 60 نقطة): يؤهل الطفل للدمج الجزئي أو الالتحاق"
+        " بصفوف التمكين والتربية الخاصة الصغيرة، مع مساندة فردية للأنشطة"
+        " الأكاديمية والاجتماعية المعقدة."
+    )
+  else:
+    return (
+        "التنسيب المرتفع (61 – 90 نقطة): جاهزية متقدمة للانتقال نحو الدمج الكامل"
+        " في الصفوف الاعتيادية (LRE)، مع إمكانية توفير دعم ميسر (Shadow Teacher)"
+        " أو استشارات دورية فقط."
+    )
 
 def get_clinical_findings():
   findings = []
@@ -643,13 +624,9 @@ def get_clinical_findings():
         " على المهارات المحورية لسد الفجوة النمائية."
     )
   else:
-    findings.append(
-        "توافق نمائي جيد: مستوى الأداء الوظيفي متقارب مع العمر الزمني."
-    )
+    findings.append("توافق نمائي جيد: مستوى الأداء الوظيفي متقارب مع العمر الزمني.")
 
-  if (
-      st.session_state.scores["VP-MTS"] - st.session_state.scores["Mand"]
-  ) >= 5.0:
+  if (st.session_state.scores["VP-MTS"] - st.session_state.scores["Mand"]) >= 5.0:
     findings.append(
         "تباين إجرائي ومهارات معزولة (Splinter Skills): تفوق ملحوظ في الإدراك"
         f" البصري والمطابقة ({st.session_state.scores['VP-MTS']} من 15) مقابل"
@@ -657,15 +634,15 @@ def get_clinical_findings():
         " يجب استثمار القوة البصرية كمدخل لتأسيس الطلب."
     )
 
-  if (
-      st.session_state.barriers["التحكم التعليمي والهروب"] >= 3
-      or st.session_state.barriers["السلوكيات السلبية"] >= 3
-  ):
+  critical_b = [k for k, v in st.session_state.barriers.items() if v >= 3]
+  if critical_b:
     findings.append(
-        "أولوية الضبط السلوكي العاجلة: ارتفاع عوائق الهروب والسلوكيات السلبية"
-        " يُلزم بتطبيق بروتوكولات الألفة والانتظار وقبول الرفض قبل إدخال"
-        " مطالب أكاديمية."
+        f"عوائق حرجة (درجة 3–4) في {len(critical_b)} محاور أبرزها"
+        f" ({', '.join(critical_b[:3])}): تتطلب خطة تدخل سلوكي مخصصة (BIP) قبل أو"
+        " بالتوازي مع تدريس المعالم النمائية."
     )
+
+  findings.append(f"توصية التنسيب التعليمي (LRE): {get_placement_recommendation(total_transition)}")
   return findings
 
 def init_official_doc(title_text):
@@ -674,7 +651,7 @@ def init_official_doc(title_text):
     p_logo = doc.add_paragraph()
     p_logo.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run_logo = p_logo.add_run()
-    run_logo.add_picture(logo_filename, width=Inches(1.6))
+    run_logo.add_picture(logo_filename, width=Inches(1.5))
   h = doc.add_heading(title_text, 1)
   h.alignment = WD_ALIGN_PARAGRAPH.RIGHT
   return doc
@@ -685,9 +662,7 @@ def init_official_doc(title_text):
 if active == "لوحة التحكم الإشرافية الخاصة":
   if not st.session_state.admin_unlocked:
     st.warning("منطقة مقيدة: هذه اللوحة مخصصة للمشرفة الإكلينيكية غادة فيصل فقط.")
-    pin_input = st.text_input(
-        "أدخلي رمز الدخول الخاص (PIN):", type="password", placeholder="•••••"
-    )
+    pin_input = st.text_input("أدخلي رمز الدخول الخاص (PIN):", type="password", placeholder="•••••")
     if st.button("◈ فتح لوحة التحكم"):
       if pin_input == st.session_state.admin_pin:
         st.session_state.admin_unlocked = True
@@ -707,122 +682,49 @@ if active == "لوحة التحكم الإشرافية الخاصة":
         "3. تخصيص الأهداف",
         "4. التدقيق المجمّع",
     ])
-
     with cp_tab1:
-      st.subheader("ضبط قواعد الخوارزمية السريرية:")
-      st.session_state.cfg_mastery_pct = st.slider(
-          "معيار الإتقان المعتمد في الخطط وجلسات DTT (%)",
-          70,
-          100,
-          st.session_state.cfg_mastery_pct,
-          5,
-      )
-      st.session_state.cfg_mastery_sessions = st.number_input(
-          "عدد الجلسات المتتالية لإثبات الإتقان",
-          1,
-          10,
-          st.session_state.cfg_mastery_sessions,
-      )
-      st.session_state.cfg_academic_gate = st.number_input(
-          "عتبة النقاط المطلوبة لفتح المجالات الأكاديمية (القراءة/الكتابة/الحساب)",
-          30,
-          150,
-          st.session_state.cfg_academic_gate,
-          5,
-      )
-      new_pin = st.text_input(
-          "تغيير رمز الدخول السري للوحة التحكم (PIN):",
-          value=st.session_state.admin_pin,
-          type="password",
-      )
+      st.session_state.cfg_mastery_pct = st.slider("معيار الإتقان (%)", 70, 100, st.session_state.cfg_mastery_pct, 5)
+      st.session_state.cfg_mastery_sessions = st.number_input("عدد استجابات Y المتتالية للإتقان", 1, 10, st.session_state.cfg_mastery_sessions)
+      st.session_state.cfg_academic_gate = st.number_input("عتبة النقاط لفتح المجالات الأكاديمية", 30, 150, st.session_state.cfg_academic_gate, 5)
+      new_pin = st.text_input("تغيير رمز الدخول السري (PIN):", value=st.session_state.admin_pin, type="password")
       if new_pin and new_pin != st.session_state.admin_pin:
         st.session_state.admin_pin = new_pin
-        st.success("تم تحديث رمز الدخول السري بنجاح.")
-
+        st.success("تم تحديث رمز الدخول السري.")
     with cp_tab2:
-      st.subheader("هوية المؤسسة وتوثيق الكادر:")
-      st.session_state.cfg_clinic_name = st.text_input(
-          "المسمى الرسمي للمنظومة / المركز في الترويسة والتقارير:",
-          value=st.session_state.cfg_clinic_name,
-      )
-      therapists_text = st.text_area(
-          "قائمة الأخصائيين المعتمدين (اكتبي كل اسم في سطر مستقل):",
-          value="\n".join(st.session_state.cfg_therapists),
-          height=130,
-      )
-      st.session_state.cfg_therapists = [
-          t.strip() for t in therapists_text.split("\n") if t.strip()
-      ]
-
+      st.session_state.cfg_clinic_name = st.text_input("المسمى الرسمي للمنظومة:", value=st.session_state.cfg_clinic_name)
+      therapists_text = st.text_area("قائمة الأخصائيين المعتمدين:", value="\n".join(st.session_state.cfg_therapists), height=120)
+      st.session_state.cfg_therapists = [t.strip() for t in therapists_text.split("\n") if t.strip()]
     with cp_tab3:
-      st.subheader("تحرير القاموس السريري للأهداف السلوكية:")
-      selected_dom_edit = st.selectbox(
-          "اختاري المجال لتعديل صياغة هدفه القياسي:",
-          list(st.session_state.cfg_objectives.keys()),
-          format_func=lambda x: DOMAIN_ARABIC_NAMES.get(x, x),
-      )
-      updated_obj = st.text_area(
-          f"صياغة الهدف القياسي لمجال ({DOMAIN_ARABIC_NAMES.get(selected_dom_edit)}):",
-          value=st.session_state.cfg_objectives[selected_dom_edit],
-          height=120,
-      )
+      selected_dom_edit = st.selectbox("المجال:", list(st.session_state.cfg_objectives.keys()), format_func=lambda x: DOMAIN_ARABIC_NAMES.get(x, x))
+      updated_obj = st.text_area("صياغة الهدف القياسي:", value=st.session_state.cfg_objectives[selected_dom_edit], height=110)
       if st.button("◈ حفظ صياغة الهدف"):
         st.session_state.cfg_objectives[selected_dom_edit] = updated_obj
-        st.success("تم تحديث الهدف القياسي بنجاح.")
-
+        st.success("تم الحفظ بنجاح.")
     with cp_tab4:
-      st.subheader("لوحة التدقيق الإشرافي المجمّعة (Bulk Case Audit):")
-      st.info(
-          "ارفعي عدة ملفات حالات (.json) دفعة واحدة لاستخراج جدول إشرافي شامل"
-          " وتصديره إلى Excel."
-      )
-      multi_files = st.file_uploader(
-          "اختاري ملفات الحالات المحفوظة:",
-          type=["json"],
-          accept_multiple_files=True,
-      )
+      multi_files = st.file_uploader("ارفعي ملفات الحالات (.json) للتدقيق المجمّع:", type=["json"], accept_multiple_files=True)
       if multi_files:
         audit_rows = []
         for f in multi_files:
           try:
             d = json.load(f)
             sc_sum = sum(d.get("scores", {}).values())
-            pre_sum = sum(d.get("pre_scores", {}).values())
-            c_age = d.get("chrono_age", 0)
-            d_age = calc_dev_age(sc_sum)
+            t_sum = sum(d.get("transition_scores", {}).values())
             audit_rows.append({
                 "رقم الملف": d.get("case_id", "-"),
                 "رمز الحالة": d.get("child_code", "-"),
-                "دورة التقييم": d.get("eval_round", "-"),
-                "العمر الزمني": c_age,
-                "العمر التطوري": d_age,
-                "الفجوة (شهور)": max(0, c_age - d_age),
-                "الرصيد القبلي": pre_sum,
-                "الرصيد الحالي": sc_sum,
-                "صافي التحسن": round(sc_sum - pre_sum, 1),
-                "عبء العوائق": sum(d.get("barriers", {}).values()),
+                "المعالم (/170)": sc_sum,
+                "العوائق (/96)": sum(d.get("barriers", {}).values()),
+                "الانتقالية (/90)": t_sum,
             })
           except Exception:
             pass
         if audit_rows:
-          df_audit = pd.DataFrame(audit_rows)
-          st.table(df_audit)
-          audit_buf = io.BytesIO()
-          with pd.ExcelWriter(audit_buf, engine="openpyxl") as writer:
-            df_audit.to_excel(
-                writer, index=False, sheet_name="Supervisory_Audit"
-            )
-          st.download_button(
-              "📥 تصدير التقرير الإشرافي الشامل (Excel)",
-              data=audit_buf.getvalue(),
-              file_name=f"Puzzle_Supervisory_Audit_{today_str}.xlsx",
-              use_container_width=True,
-          )
+          st.table(pd.DataFrame(audit_rows))
 
 # =========================================================
-# الوحدة 1: تقييم VB-MAPP الشامل (إدخال مباشر + شبكة المعالم المطابقة للورقة)
+# الركن الأول: تقييم المعالم النمائية (170 معلماً + الشبكة)
 # =========================================================
-elif active == "تقييم VB-MAPP الشامل":
+elif active == "تقييم المعالم النمائية (170)":
   tab1, tab2, tab3, tab_grid = st.tabs([
       "المجالات الأساسية (1-6)",
       "الاجتماعية والصوتية (7-11)",
@@ -831,242 +733,72 @@ elif active == "تقييم VB-MAPP الشامل":
   ])
   with tab1:
     c1, c2 = st.columns(2)
-    st.session_state.scores["Mand"] = c1.number_input(
-        "1. الطلب (Mand من 15)", 0.0, 15.0, st.session_state.scores["Mand"], 0.5
-    )
-    st.session_state.scores["Tact"] = c2.number_input(
-        "2. التسمية (Tact من 15)",
-        0.0,
-        15.0,
-        st.session_state.scores["Tact"],
-        0.5,
-    )
-    st.session_state.scores["Listener"] = c1.number_input(
-        "3. المستمع (Listener من 15)",
-        0.0,
-        15.0,
-        st.session_state.scores["Listener"],
-        0.5,
-    )
-    st.session_state.scores["VP-MTS"] = c2.number_input(
-        "4. الإدراك البصري والمطابقة (VP-MTS من 15)",
-        0.0,
-        15.0,
-        st.session_state.scores["VP-MTS"],
-        0.5,
-    )
-    st.session_state.scores["Play"] = c1.number_input(
-        "5. اللعب (Play من 15)", 0.0, 15.0, st.session_state.scores["Play"], 0.5
-    )
-    st.session_state.scores["Social"] = c2.number_input(
-        "6. الاجتماعي (Social من 15)",
-        0.0,
-        15.0,
-        st.session_state.scores["Social"],
-        0.5,
-    )
+    st.session_state.scores["Mand"] = c1.number_input("1. الطلب (Mand من 15)", 0.0, 15.0, st.session_state.scores["Mand"], 0.5)
+    st.session_state.scores["Tact"] = c2.number_input("2. التسمية (Tact من 15)", 0.0, 15.0, st.session_state.scores["Tact"], 0.5)
+    st.session_state.scores["Listener"] = c1.number_input("3. المستمع (Listener من 15)", 0.0, 15.0, st.session_state.scores["Listener"], 0.5)
+    st.session_state.scores["VP-MTS"] = c2.number_input("4. الإدراك البصري والمطابقة (VP-MTS من 15)", 0.0, 15.0, st.session_state.scores["VP-MTS"], 0.5)
+    st.session_state.scores["Play"] = c1.number_input("5. اللعب (Play من 15)", 0.0, 15.0, st.session_state.scores["Play"], 0.5)
+    st.session_state.scores["Social"] = c2.number_input("6. الاجتماعي (Social من 15)", 0.0, 15.0, st.session_state.scores["Social"], 0.5)
 
   with tab2:
     c1, c2 = st.columns(2)
-    st.session_state.scores["Imitation"] = c1.number_input(
-        "7. التقليد الحركي (Imitation من 10)",
-        0.0,
-        10.0,
-        st.session_state.scores["Imitation"],
-        0.5,
-    )
-    st.session_state.scores["Echoic"] = c2.number_input(
-        "8. التقليد الصوتي (Echoic من 10)",
-        0.0,
-        10.0,
-        st.session_state.scores["Echoic"],
-        0.5,
-    )
-    st.session_state.scores["Vocal"] = c1.number_input(
-        "9. السلوك الصوتي التلقائي (Vocal من 5)",
-        0.0,
-        5.0,
-        st.session_state.scores["Vocal"],
-        0.5,
-    )
-    st.session_state.scores["LRFFC"] = c2.number_input(
-        "10. استجابة المستمع حسب الفئة والسمة والوظيفة (LRFFC من 10)",
-        0.0,
-        10.0,
-        st.session_state.scores["LRFFC"],
-        0.5,
-    )
-    st.session_state.scores["Intraverbal"] = c1.number_input(
-        "11. الحوار (Intraverbal من 10)",
-        0.0,
-        10.0,
-        st.session_state.scores["Intraverbal"],
-        0.5,
-    )
+    st.session_state.scores["Imitation"] = c1.number_input("7. التقليد الحركي (Imitation من 10)", 0.0, 10.0, st.session_state.scores["Imitation"], 0.5)
+    st.session_state.scores["Echoic"] = c2.number_input("8. التقليد الصوتي (Echoic من 10)", 0.0, 10.0, st.session_state.scores["Echoic"], 0.5)
+    st.session_state.scores["Vocal"] = c1.number_input("9. السلوك الصوتي التلقائي (Vocal من 5)", 0.0, 5.0, st.session_state.scores["Vocal"], 0.5)
+    st.session_state.scores["LRFFC"] = c2.number_input("10. استجابة المستمع حسب الفئة والسمة والوظيفة (LRFFC من 10)", 0.0, 10.0, st.session_state.scores["LRFFC"], 0.5)
+    st.session_state.scores["Intraverbal"] = c1.number_input("11. الحوار (Intraverbal من 10)", 0.0, 10.0, st.session_state.scores["Intraverbal"], 0.5)
 
   with tab3:
     c1, c2 = st.columns(2)
-    st.session_state.scores["Group"] = c1.number_input(
-        "12. المجموعة والروتين الصفي (Group من 10)",
-        0.0,
-        10.0,
-        st.session_state.scores["Group"],
-        0.5,
-    )
-    st.session_state.scores["Linguistic"] = c2.number_input(
-        "13. البنية اللغوية (Linguistic من 10)",
-        0.0,
-        10.0,
-        st.session_state.scores["Linguistic"],
-        0.5,
-    )
-    st.session_state.scores["Reading"] = c1.number_input(
-        "14. القراءة (Reading من 5)",
-        0.0,
-        5.0,
-        st.session_state.scores["Reading"],
-        0.5,
-    )
-    st.session_state.scores["Writing"] = c2.number_input(
-        "15. الكتابة (Writing من 5)",
-        0.0,
-        5.0,
-        st.session_state.scores["Writing"],
-        0.5,
-    )
-    st.session_state.scores["Math"] = c1.number_input(
-        "16. الرياضيات (Math من 5)", 0.0, 5.0, st.session_state.scores["Math"], 0.5
-    )
+    st.session_state.scores["Group"] = c1.number_input("12. المجموعة والروتين الصفي (Group من 10)", 0.0, 10.0, st.session_state.scores["Group"], 0.5)
+    st.session_state.scores["Linguistic"] = c2.number_input("13. البنية اللغوية (Linguistic من 10)", 0.0, 10.0, st.session_state.scores["Linguistic"], 0.5)
+    st.session_state.scores["Reading"] = c1.number_input("14. القراءة (Reading من 5)", 0.0, 5.0, st.session_state.scores["Reading"], 0.5)
+    st.session_state.scores["Writing"] = c2.number_input("15. الكتابة (Writing من 5)", 0.0, 5.0, st.session_state.scores["Writing"], 0.5)
+    st.session_state.scores["Math"] = c1.number_input("16. الرياضيات (Math من 5)", 0.0, 5.0, st.session_state.scores["Math"], 0.5)
 
   with tab_grid:
-    st.info(
-        "شبكة تسجيل المعالم التفصيلية (مطابقة لورقة التسجيل الرسمية): اختاري"
-        " المجال وسجلي درجة كل معلم (1 = متقن، 0.5 = جزئي، 0 = غير متقن) ليتم"
-        " جمع الدرجة الكلية تلقائياً."
-    )
-    grid_domain = st.selectbox(
-        "اختاري المجال لتسجيل معالمه تفصيلياً:",
-        list(DOMAIN_ARABIC_NAMES.keys()),
-        format_func=lambda x: DOMAIN_ARABIC_NAMES[x],
-    )
-
-    # تحديد المعالم المتاحة لكل مجال حسب المستويات الثلاثة في ورقة التسجيل
-    level_1_domains = [
-        "Mand",
-        "Tact",
-        "Listener",
-        "VP-MTS",
-        "Play",
-        "Social",
-        "Imitation",
-        "Echoic",
-        "Vocal",
-    ]
-    level_2_domains = [
-        "Mand",
-        "Tact",
-        "Listener",
-        "VP-MTS",
-        "Play",
-        "Social",
-        "Imitation",
-        "Echoic",
-        "LRFFC",
-        "Intraverbal",
-        "Group",
-        "Linguistic",
-    ]
-    level_3_domains = [
-        "Mand",
-        "Tact",
-        "Listener",
-        "VP-MTS",
-        "Play",
-        "Social",
-        "LRFFC",
-        "Intraverbal",
-        "Group",
-        "Linguistic",
-        "Reading",
-        "Writing",
-        "Math",
-    ]
+    grid_domain = st.selectbox("اختاري المجال لتسجيل معالمه تفصيلياً:", list(DOMAIN_ARABIC_NAMES.keys()), format_func=lambda x: DOMAIN_ARABIC_NAMES[x])
+    level_1_domains = ["Mand", "Tact", "Listener", "VP-MTS", "Play", "Social", "Imitation", "Echoic", "Vocal"]
+    level_2_domains = ["Mand", "Tact", "Listener", "VP-MTS", "Play", "Social", "Imitation", "Echoic", "LRFFC", "Intraverbal", "Group", "Linguistic"]
+    level_3_domains = ["Mand", "Tact", "Listener", "VP-MTS", "Play", "Social", "LRFFC", "Intraverbal", "Group", "Linguistic", "Reading", "Writing", "Math"]
 
     if grid_domain not in st.session_state.grid_cells:
-      st.session_state.grid_cells[grid_domain] = {
-          i: 0.0 for i in range(1, 16)
-      }
+      st.session_state.grid_cells[grid_domain] = {i: 0.0 for i in range(1, 16)}
 
     if grid_domain in level_1_domains:
-      st.markdown(
-          "<div class='lvl-header-1'>المستوى الأول (معالم 1 – 5)</div>",
-          unsafe_allow_html=True,
-      )
+      st.markdown("<div class='lvl-header-1'>المستوى الأول (0–18 شهراً | معالم 1 – 5)</div>", unsafe_allow_html=True)
       cols_l1 = st.columns(5)
       for idx, m_num in enumerate(range(1, 6)):
         with cols_l1[idx]:
-          st.session_state.grid_cells[grid_domain][m_num] = st.selectbox(
-              f"معلم {m_num}",
-              [0.0, 0.5, 1.0],
-              index=[0.0, 0.5, 1.0].index(
-                  st.session_state.grid_cells[grid_domain].get(m_num, 0.0)
-              ),
-              key=f"g_{grid_domain}_{m_num}",
-          )
+          st.session_state.grid_cells[grid_domain][m_num] = st.selectbox(f"معلم {m_num}", [0.0, 0.5, 1.0], index=[0.0, 0.5, 1.0].index(st.session_state.grid_cells[grid_domain].get(m_num, 0.0)), key=f"g_{grid_domain}_{m_num}")
 
     if grid_domain in level_2_domains:
-      st.markdown(
-          "<div class='lvl-header-2'>المستوى الثاني (معالم 6 – 10)</div>",
-          unsafe_allow_html=True,
-      )
+      st.markdown("<div class='lvl-header-2'>المستوى الثاني (18–30 شهراً | معالم 6 – 10)</div>", unsafe_allow_html=True)
       cols_l2 = st.columns(5)
       for idx, m_num in enumerate(range(6, 11)):
         with cols_l2[idx]:
-          st.session_state.grid_cells[grid_domain][m_num] = st.selectbox(
-              f"معلم {m_num}",
-              [0.0, 0.5, 1.0],
-              index=[0.0, 0.5, 1.0].index(
-                  st.session_state.grid_cells[grid_domain].get(m_num, 0.0)
-              ),
-              key=f"g_{grid_domain}_{m_num}",
-          )
+          st.session_state.grid_cells[grid_domain][m_num] = st.selectbox(f"معلم {m_num}", [0.0, 0.5, 1.0], index=[0.0, 0.5, 1.0].index(st.session_state.grid_cells[grid_domain].get(m_num, 0.0)), key=f"g_{grid_domain}_{m_num}")
 
     if grid_domain in level_3_domains:
-      st.markdown(
-          "<div class='lvl-header-3'>المستوى الثالث (معالم 11 – 15)</div>",
-          unsafe_allow_html=True,
-      )
+      st.markdown("<div class='lvl-header-3'>المستوى الثالث (30–48 شهراً | معالم 11 – 15)</div>", unsafe_allow_html=True)
       cols_l3 = st.columns(5)
       for idx, m_num in enumerate(range(11, 16)):
         with cols_l3[idx]:
-          st.session_state.grid_cells[grid_domain][m_num] = st.selectbox(
-              f"معلم {m_num}",
-              [0.0, 0.5, 1.0],
-              index=[0.0, 0.5, 1.0].index(
-                  st.session_state.grid_cells[grid_domain].get(m_num, 0.0)
-              ),
-              key=f"g_{grid_domain}_{m_num}",
-          )
+          st.session_state.grid_cells[grid_domain][m_num] = st.selectbox(f"معلم {m_num}", [0.0, 0.5, 1.0], index=[0.0, 0.5, 1.0].index(st.session_state.grid_cells[grid_domain].get(m_num, 0.0)), key=f"g_{grid_domain}_{m_num}")
 
     grid_sum = sum(st.session_state.grid_cells[grid_domain].values())
-    if st.button(
-        f"◈ اعتماد مجموع الشبكة ({grid_sum} نقطة) وتحديث درجة"
-        f" {DOMAIN_ARABIC_NAMES[grid_domain]}"
-    ):
+    if st.button(f"◈ اعتماد مجموع الشبكة ({grid_sum} نقطة) وتحديث {DOMAIN_ARABIC_NAMES[grid_domain]}"):
       st.session_state.scores[grid_domain] = grid_sum
-      st.success(
-          f"تم تحديث درجة مجال {DOMAIN_ARABIC_NAMES[grid_domain]} إلى {grid_sum}"
-          " نقطة بنجاح!"
-      )
+      st.success("تم التحديث بنجاح!")
       st.rerun()
 
-  m_r1c1, m_r1c2 = st.columns(2)
-  m_r1c1.metric("رصيد المعالم الكلي", f"{sum(st.session_state.scores.values())} من 170")
-  m_r1c2.metric("العمر التطوري التقديري", f"{dev_age} شهراً")
+  m1, m2 = st.columns(2)
+  m1.metric("رصيد المعالم النمائية", f"{sum(st.session_state.scores.values())} من 170")
+  m2.metric("العمر التطوري التقديري", f"{dev_age} شهراً (فجوة {clinical_gap} ش)")
 
-  m_r2c1, m_r2c2 = st.columns(2)
-  m_r2c1.metric("الفجوة النمائية", f"{clinical_gap} شهراً")
-  m_r2c2.metric("عبء العوائق السلوكية", f"{total_barriers} من 96")
+  m3, m4 = st.columns(2)
+  m3.metric("عبء عوائق التعلم", f"{total_barriers} من 96")
+  m4.metric("الجاهزية الانتقالية", f"{total_transition} من 90")
 
   plt.close("all")
   fig, ax = plt.subplots(figsize=(9, 6))
@@ -1081,133 +813,141 @@ elif active == "تقييم VB-MAPP الشامل":
   ax.set_xlim(0, 16.5)
   ax.spines["top"].set_visible(False)
   ax.spines["right"].set_visible(False)
-  ax.spines["left"].set_color("#DCD5C9")
-  ax.spines["bottom"].set_color("#DCD5C9")
-  ax.tick_params(colors="#2C3E35", labelsize=9.5)
-  ax.set_title(
-      f"Puzzle Clinical Engine | Case {case_id} VB-MAPP Profile ({today_str})",
-      color="#2C3E35",
-      fontweight="bold",
-      pad=12,
-  )
-  ax.legend(loc="lower right", facecolor="#FFFFFF", edgecolor="#DCD5C9")
+  ax.set_title(f"Puzzle Clinical Engine | Case {case_id} VB-MAPP Profile ({today_str})", color="#2C3E35", fontweight="bold")
+  ax.legend(loc="lower right")
   st.pyplot(fig)
 
   findings = get_clinical_findings()
-  st.markdown(
-      "<h4 style='color:#2C3E35; font-weight:800; text-align:right; margin-top:14px;'>الاستنتاج الإكلينيكي وتحديد الأولويات:</h4>",
-      unsafe_allow_html=True,
-  )
+  st.markdown("<h4 style='color:#2C3E35; font-weight:800;'>الاستنتاج الإكلينيكي وتحديد الأولويات:</h4>", unsafe_allow_html=True)
   for f in findings:
-    st.markdown(
-        f"<div dir='rtl' class='clinical-card'>{f}</div>",
-        unsafe_allow_html=True,
-    )
+    st.markdown(f"<div dir='rtl' class='clinical-card'>{f}</div>", unsafe_allow_html=True)
 
-  doc = init_official_doc(
-      f"{st.session_state.cfg_clinic_name} | تقرير التقييم السريري الشامل - ملف {case_id}"
-  )
-  doc.add_paragraph(
-      f"تاريخ التقرير: {today_str} | دورة التقييم: {st.session_state.eval_round}"
-      f" | رمز الحالة: {child_code} | العمر الزمني: {chrono_age} شهراً"
-  )
-  doc.add_paragraph(
-      f"رصيد المعالم: {sum(st.session_state.scores.values())} من 170 | العمر"
-      f" التطوري التقديري: {dev_age} شهراً | الفجوة النمائية: {clinical_gap}"
-      f" شهراً | عبء العوائق: {total_barriers} من 96"
-  )
-  doc.add_heading("الاستنتاجات الإكلينيكية والتوصيات:", 2)
+  doc = init_official_doc(f"{st.session_state.cfg_clinic_name} | التقرير السريري الثلاثي الشامل - ملف {case_id}")
+  doc.add_paragraph(f"التاريخ: {today_str} | دورة التقييم: {st.session_state.eval_round} | رمز الحالة: {child_code} | العمر الزمني: {chrono_age} شهراً")
+  doc.add_paragraph(f"أولاً: المعالم النمائية: {sum(st.session_state.scores.values())} من 170 (العمر التطوري: {dev_age} شهراً) | ثانياً: عوائق التعلم: {total_barriers} من 96 | ثالثاً: الجاهزية الانتقالية: {total_transition} من 90")
+  doc.add_heading("الاستنتاجات الإكلينيكية والتنسيب التعليمي (LRE):", 2)
   for f in findings:
     doc.add_paragraph(f, style="List Bullet")
   doc.add_heading("تفصيل الدرجات عبر المجالات الـ 16:", 2)
   for k, v in st.session_state.scores.items():
     doc.add_paragraph(f"{DOMAIN_ARABIC_NAMES[k]}: {v}", style="List Bullet")
-  doc.add_paragraph("\n---")
-  doc.add_paragraph(
-      f"صادر عن {st.session_state.cfg_clinic_name} | إشراف: غادة فيصل – محلل"
-      " سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)."
-  )
+  doc.add_paragraph(f"\nصادر عن {st.session_state.cfg_clinic_name} | إشراف: غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574).")
   buf = io.BytesIO()
   doc.save(buf)
-  st.download_button(
-      "📥 تحميل التقرير السريري الرسمي الموثق (Word)",
-      data=buf.getvalue(),
-      file_name=f"Puzzle_VBMAPP_{case_id}_{today_str}.docx",
-      use_container_width=True,
-  )
+  st.download_button("📥 تحميل التقرير السريري الثلاثي الرسمي (Word)", data=buf.getvalue(), file_name=f"Puzzle_TriReport_{case_id}_{today_str}.docx", use_container_width=True)
 
 # =========================================================
-# الوحدة 2: المقارنة القبلية والبعدية (Pre/Post Assessment)
+# الركن الثاني: تقييم عوائق التعلم (24 عائقاً)
 # =========================================================
-elif active == "المقارنة القبلية والبعدية (Pre/Post)":
-  st.info(
-      "قارني بين التقييم القبلي (خط الأساس Baseline) والتقييم البعدي الحالي"
-      " لقياس فاعلية التدخل ومعدل اكتساب المهارات."
-  )
+elif active == "تقييم عوائق التعلم (24)":
+  st.info("مقياس التقييم من 0 إلى 4: (0–1: غائب/أدنى) | (2: متوسط يتطلب تعديل التدريس) | (3–4: حرج وشديد يتطلب خطة تدخل سلوكي BIP).")
+  cols = st.columns(2)
+  for idx, (b_name, b_val) in enumerate(st.session_state.barriers.items()):
+    with cols[idx % 2]:
+      st.session_state.barriers[b_name] = st.slider(b_name, 0, 4, b_val, key=f"b_{idx}")
 
+  high_barriers = {k: v for k, v in st.session_state.barriers.items() if v >= 3}
+  med_barriers = {k: v for k, v in st.session_state.barriers.items() if v == 2}
+
+  m1, m2 = st.columns(2)
+  m1.metric("إجمالي عبء عوائق التعلم", f"{sum(st.session_state.barriers.values())} من 96")
+  m2.metric("العوائق الحرجة (درجة 3–4)", f"{len(high_barriers)} عوائق")
+
+  st.subheader("العوائق الحرجة ذات الأولوية الإكلينيكية المباشرة (3–4):")
+  if high_barriers:
+    for hb, score in high_barriers.items():
+      st.warning(f"**{hb} ({score} من 4):** أولوية إكلينيكية مباشرة تتطلب خطة تدخل سلوكي مخصصة (BIP) قبل أو بالتوازي مع تدريس المعالم النمائية.")
+  else:
+    st.success("لا توجد عوائق حرجة مرتفعة حالياً.")
+
+  if med_barriers:
+    st.subheader("العوائق متوسطة التأثير (درجة 2):")
+    st.info(f"تحتاج إلى تعديل أساليب التدريس وضبط المثيرات في: {', '.join(med_barriers.keys())}.")
+
+# =========================================================
+# الركن الثالث: تقييم الجاهزية الانتقالية (18 محوراً ومستويات التنسيب LRE)
+# =========================================================
+elif active == "تقييم الجاهزية الانتقالية (18)":
+  st.info("يُقيّم كل محور من 1 إلى 5 نقاط (المجموع الكلي من 90 نقطة) لتحديد التنسيب التعليمي الأنسب ونقل الطفل نحو البيئة الأقل تقييداً (LRE).")
+
+  cols_tr = st.columns(2)
+  for idx, ax_name in enumerate(TRANSITION_AXES):
+    with cols_tr[idx % 2]:
+      st.session_state.transition_scores[ax_name] = st.slider(ax_name, 1, 5, st.session_state.transition_scores[ax_name], key=f"tr_{idx}")
+
+  t_total = sum(st.session_state.transition_scores.values())
+  placement_msg = get_placement_recommendation(t_total)
+
+  m1, m2 = st.columns(2)
+  m1.metric("درجة الجاهزية الانتقالية الكلية", f"{t_total} من 90")
+  level_label = "منخفض (1:1 مكثف)" if t_total <= 35 else ("متوسط (دمج جزئي)" if t_total <= 60 else "مرتفع (دمج كامل LRE)")
+  m2.metric("مستوى التنسيب التعليمي", level_label)
+
+  st.markdown(f"<div dir='rtl' class='clinical-card'><strong>قرار التنسيب التعليمي الموصى به:</strong><br>{placement_msg}</div>", unsafe_allow_html=True)
+
+  doc_tr = init_official_doc(f"{st.session_state.cfg_clinic_name} | تقرير تقييم الجاهزية الانتقالية والتنسيب (LRE) - ملف {case_id}")
+  doc_tr.add_paragraph(f"التاريخ: {today_str} | رمز الحالة: {child_code} | الدرجة الكلية: {t_total} من 90")
+  doc_tr.add_paragraph(placement_msg)
+  doc_tr.add_heading("تفصيل درجات المحاور الـ 18:", 2)
+  for ax_name, val in st.session_state.transition_scores.items():
+    doc_tr.add_paragraph(f"{ax_name}: {val} من 5", style="List Bullet")
+  buf_tr = io.BytesIO()
+  doc_tr.save(buf_tr)
+  st.download_button("📥 تحميل تقرير الجاهزية الانتقالية والتنسيب (Word)", data=buf_tr.getvalue(), file_name=f"Puzzle_Transition_{case_id}_{today_str}.docx", use_container_width=True)
+
+# =========================================================
+# الوحدة 4: خطة البرامج التدريبية (حد أقصى 5 برامج نشطة)
+# =========================================================
+elif active == "خطة التدخل والبرامج (حد 5)":
+  st.success("القاعدة الإكلينيكية: يُنصح بتدريب الطالب على ما لا يزيد عن 5 برامج نشطة في المرة الواحدة مع البناء على المهارات المعروفة/المتقنة.")
+
+  foundational_keys = ["Mand", "Listener", "Imitation", "Echoic", "Play", "Social", "Tact", "VP-MTS", "Vocal"]
+  intermediate_keys = ["LRFFC", "Intraverbal", "Group", "Linguistic"]
+  academic_keys = ["Reading", "Writing", "Math"]
+
+  candidates = [(k, st.session_state.scores[k]) for k in foundational_keys if st.session_state.scores[k] < 10.0]
+  if len(candidates) < 5:
+    candidates += [(k, st.session_state.scores[k]) for k in intermediate_keys if st.session_state.scores[k] < 8.0]
+  if total_milestones >= st.session_state.cfg_academic_gate and len(candidates) < 5:
+    candidates += [(k, st.session_state.scores[k]) for k in academic_keys]
+
+  priority_domains = sorted(candidates, key=lambda x: x[1])[:5]
+  itp_rows = []
+  criterion_suffix = f" بمعيار إتقان {st.session_state.cfg_mastery_pct}% عبر {st.session_state.cfg_mastery_sessions} جلسات متتالية والتعميم عبر الأشخاص والبيئات."
+  for idx, (dom, sc) in enumerate(priority_domains, 1):
+    base_obj = st.session_state.cfg_objectives.get(dom, "")
+    itp_rows.append({
+        "البرنامج": f"برنامج {idx}: {DOMAIN_ARABIC_NAMES[dom]}",
+        "الرصيد": sc,
+        "الهدف السلوكي (SMART)": base_obj + criterion_suffix,
+    })
+
+  st.table(pd.DataFrame(itp_rows))
+
+  doc_itp = init_official_doc(f"{st.session_state.cfg_clinic_name} | خطة البرامج التدريبية (ITP) - ملف {case_id}")
+  for r in itp_rows:
+    doc_itp.add_heading(f"{r['البرنامج']} (الرصيد: {r['الرصيد']})", 2)
+    doc_itp.add_paragraph(r["الهدف السلوكي (SMART)"])
+  buf_itp = io.BytesIO()
+  doc_itp.save(buf_itp)
+  st.download_button("📥 تحميل خطة البرامج التدريبية المعتمدة (Word)", data=buf_itp.getvalue(), file_name=f"Puzzle_ITP_{case_id}_{today_str}.docx", use_container_width=True)
+
+# =========================================================
+# الوحدة 5: المقارنة القبلية والبعدية
+# =========================================================
+elif active == "المقارنة القبلية والبعدية":
   with st.expander("تعديل درجات التقييم القبلي (Baseline)", expanded=False):
     cols_pre = st.columns(2)
     for idx, k in enumerate(st.session_state.pre_scores.keys()):
-      max_v = (
-          15.0
-          if k in ["Mand", "Tact", "Listener", "VP-MTS", "Play", "Social"]
-          else (
-              10.0
-              if k
-              in [
-                  "Imitation",
-                  "Echoic",
-                  "LRFFC",
-                  "Intraverbal",
-                  "Group",
-                  "Linguistic",
-              ]
-              else 5.0
-          )
-      )
+      max_v = 15.0 if k in ["Mand", "Tact", "Listener", "VP-MTS", "Play", "Social"] else (10.0 if k in ["Imitation", "Echoic", "LRFFC", "Intraverbal", "Group", "Linguistic"] else 5.0)
       with cols_pre[idx % 2]:
-        st.session_state.pre_scores[k] = st.number_input(
-            f"قبلي: {DOMAIN_ARABIC_NAMES[k]}",
-            0.0,
-            max_v,
-            st.session_state.pre_scores[k],
-            0.5,
-            key=f"pre_{k}",
-        )
-    st.session_state.pre_barriers_total = st.number_input(
-        "إجمالي العوائق القبلي (من 96)",
-        0,
-        96,
-        st.session_state.pre_barriers_total,
-    )
+        st.session_state.pre_scores[k] = st.number_input(f"قبلي: {DOMAIN_ARABIC_NAMES[k]}", 0.0, max_v, st.session_state.pre_scores[k], 0.5, key=f"pre_{k}")
 
   delta_pts = round(total_milestones - pre_total_milestones, 1)
   delta_age = dev_age - pre_dev_age
-  delta_barriers = total_barriers - st.session_state.pre_barriers_total
-
   m1, m2 = st.columns(2)
-  m1.metric(
-      "تطور رصيد المعالم",
-      f"{total_milestones} من 170",
-      delta=f"{delta_pts:+.1f} نقطة",
-  )
-  m2.metric(
-      "نمو العمر التطوري",
-      f"{dev_age} شهراً",
-      delta=f"{delta_age:+d} شهور",
-  )
-
-  m3, m4 = st.columns(2)
-  m3.metric(
-      "التغير في عبء العوائق",
-      f"{total_barriers} من 96",
-      delta=f"{delta_barriers:+d} نقطة",
-      delta_color="inverse",
-  )
-  m4.metric(
-      "نسبة النمو الإجمالية",
-      f"{round((delta_pts / max(1, pre_total_milestones)) * 100, 1)}%",
-  )
+  m1.metric("تطور رصيد المعالم", f"{total_milestones} من 170", delta=f"{delta_pts:+.1f} نقطة")
+  m2.metric("نمو العمر التطوري", f"{dev_age} شهراً", delta=f"{delta_age:+d} شهور")
 
   plt.close("all")
   fig_cmp, ax_cmp = plt.subplots(figsize=(9, 7))
@@ -1215,276 +955,175 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
   ax_cmp.set_facecolor("#FAF8F5")
   domains_list = list(st.session_state.scores.keys())[::-1]
   y_pos = np.arange(len(domains_list))
-  pre_vals = [st.session_state.pre_scores[k] for k in domains_list]
-  post_vals = [st.session_state.scores[k] for k in domains_list]
-
-  ax_cmp.barh(
-      y_pos - 0.18,
-      pre_vals,
-      height=0.36,
-      color="#B8B0A4",
-      label="Pre-Assessment (القبلي)",
-  )
-  ax_cmp.barh(
-      y_pos + 0.18,
-      post_vals,
-      height=0.36,
-      color="#2C3E35",
-      label="Post-Assessment (البعدي)",
-  )
+  ax_cmp.barh(y_pos - 0.18, [st.session_state.pre_scores[k] for k in domains_list], height=0.36, color="#B8B0A4", label="القبلي (Pre)")
+  ax_cmp.barh(y_pos + 0.18, [st.session_state.scores[k] for k in domains_list], height=0.36, color="#2C3E35", label="البعدي (Post)")
   ax_cmp.set_yticks(y_pos)
   ax_cmp.set_yticklabels(domains_list)
   ax_cmp.set_xlim(0, 16)
   ax_cmp.spines["top"].set_visible(False)
   ax_cmp.spines["right"].set_visible(False)
-  ax_cmp.set_title(
-      f"Puzzle Clinical Engine | Case {case_id} Pre vs. Post ({today_str})",
-      color="#2C3E35",
-      fontweight="bold",
-  )
-  ax_cmp.legend(loc="lower right", facecolor="#FFFFFF", edgecolor="#DCD5C9")
-  ax_cmp.grid(axis="x", linestyle=":", alpha=0.6)
+  ax_cmp.legend(loc="lower right")
   st.pyplot(fig_cmp)
 
-  doc_cmp = init_official_doc(
-      f"{st.session_state.cfg_clinic_name} | تقرير المقارنة القبلية والبعدية - ملف {case_id}"
-  )
-  doc_cmp.add_paragraph(
-      f"التاريخ: {today_str} | دورة التقييم: {st.session_state.eval_round} |"
-      f" رمز الحالة: {child_code} | العمر الزمني: {chrono_age} شهراً"
-  )
-  doc_cmp.add_paragraph(
-      f"الرصيد القبلي: {pre_total_milestones} من 170 (العمر التطوري:"
-      f" {pre_dev_age} شهراً) ⬅ الرصيد البعدي: {total_milestones} من 170 (العمر"
-      f" التطوري: {dev_age} شهراً)"
-  )
-  doc_cmp.add_paragraph(
-      f"صافي المكتسبات النمائية: {delta_pts:+.1f} نقطة | التغير في العوائق:"
-      f" {delta_barriers:+d} نقطة"
-  )
-  doc_cmp.add_heading("تفصيل الفروق حسب المجال:", 2)
-  for k in st.session_state.scores.keys():
-    diff = st.session_state.scores[k] - st.session_state.pre_scores[k]
-    doc_cmp.add_paragraph(
-        f"{DOMAIN_ARABIC_NAMES[k]}: قبلي ({st.session_state.pre_scores[k]}) ⬅"
-        f" بعدي ({st.session_state.scores[k]}) | الفارق: {diff:+.1f}",
-        style="List Bullet",
-    )
-  doc_cmp.add_paragraph(
-      f"\nصادر عن {st.session_state.cfg_clinic_name} | إشراف: غادة فيصل – محلل"
-      " سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)."
-  )
-  cmp_buf = io.BytesIO()
-  doc_cmp.save(cmp_buf)
-  st.download_button(
-      "📥 تحميل تقرير المقارنة القبلية والبعدية (Word)",
-      data=cmp_buf.getvalue(),
-      file_name=f"Puzzle_PrePost_{case_id}_{today_str}.docx",
-      use_container_width=True,
-  )
-
 # =========================================================
-# الوحدة 3: توليد خطة التدخل الفردية (ITP)
+# الوحدة 6: إنتاج الملحقات والنماذج الخمسة الرسمية (1 - 5)
 # =========================================================
-elif active == "خطة التدخل الفردية ITP":
-  st.success(
-      "تم ترتيب الأهداف وفق التسلسل النمائي الصارم (إعطاء الأولوية للمهارات"
-      " التواصلية والتأسيسية قبل المجالات الأكاديمية):"
-  )
+elif active == "إنتاج الملحقات والنماذج (1-5)":
+  st.info("منظومة النماذج التدريبية الخمسة المترابطة: أي مهارة تحقق 3 استجابات (Y) متتالية في الفحص الأسبوعي تنتقل تلقائياً إلى ملخص العناصر المتقنة.")
 
-  foundational_keys = [
-      "Mand",
-      "Listener",
-      "Imitation",
-      "Echoic",
-      "Play",
-      "Social",
-      "Tact",
-      "VP-MTS",
-      "Vocal",
-  ]
-  intermediate_keys = ["LRFFC", "Intraverbal", "Group", "Linguistic"]
-  academic_keys = ["Reading", "Writing", "Math"]
+  app_t1, app_t2, app_t3, app_t4, app_t5 = st.tabs([
+      "ملحق (1): نموذج التقييم",
+      "ملحق (2): تتبع المهارات",
+      "ملحق (3): الرسم التراكمي",
+      "ملحق (4): الفحص الأسبوعي (Y/N)",
+      "ملحق (5): العناصر المتقنة (1-100)",
+  ])
 
-  candidates = [
-      (k, st.session_state.scores[k])
-      for k in foundational_keys
-      if st.session_state.scores[k] < 10.0
-  ]
-  if len(candidates) < 5:
-    candidates += [
-        (k, st.session_state.scores[k])
-        for k in intermediate_keys
-        if st.session_state.scores[k] < 8.0
-    ]
-  if (
-      total_milestones >= st.session_state.cfg_academic_gate
-      and len(candidates) < 5
-  ):
-    candidates += [(k, st.session_state.scores[k]) for k in academic_keys]
+  # ملحق (1): نموذج تسجيل البيانات الرئيسي
+  with app_t1:
+    st.subheader("ملحق (1): نموذج تسجيل البيانات الرئيسي (VB-MAPP Master Sheet)")
+    df_m1 = pd.DataFrame([
+        {
+            "المجال": DOMAIN_ARABIC_NAMES[k],
+            "المستوى 1 (1-5)": min(5.0, st.session_state.scores[k]),
+            "المستوى 2 (6-10)": max(0.0, min(5.0, st.session_state.scores[k] - 5.0)) if k not in ["Vocal", "Reading", "Writing", "Math"] else "-",
+            "المستوى 3 (11-15)": max(0.0, st.session_state.scores[k] - 10.0) if k in ["Mand", "Tact", "Listener", "VP-MTS", "Play", "Social"] else (st.session_state.scores[k] if k in ["Reading", "Writing", "Math"] else "-"),
+            "المجموع": st.session_state.scores[k],
+        }
+        for k in st.session_state.scores.keys()
+    ])
+    st.table(df_m1)
+    buf_m1 = io.BytesIO()
+    with pd.ExcelWriter(buf_m1, engine="openpyxl") as writer:
+      df_m1.to_excel(writer, index=False, sheet_name="Appendix_1_Master_Grid")
+    st.download_button("📥 تصدير ملحق (1): نموذج تسجيل البيانات (Excel)", data=buf_m1.getvalue(), file_name=f"Appendix1_MasterGrid_{case_id}_{today_str}.xlsx", use_container_width=True)
 
-  priority_domains = sorted(candidates, key=lambda x: x[1])[:5]
-
-  itp_rows = []
-  criterion_suffix = (
-      f" بمعيار إتقان {st.session_state.cfg_mastery_pct}% عبر"
-      f" {st.session_state.cfg_mastery_sessions} جلسات متتالية لضمان التعميم."
-  )
-  for dom, sc in priority_domains:
-    base_obj = st.session_state.cfg_objectives.get(dom, "")
-    itp_rows.append({
-        "المجال المستهدف": DOMAIN_ARABIC_NAMES[dom],
-        "الرصيد الحالي": sc,
-        "الهدف السلوكي القابل للقياس (SMART)": base_obj + criterion_suffix,
-    })
-
-  st.table(pd.DataFrame(itp_rows))
-
-  if total_milestones < st.session_state.cfg_academic_gate:
-    st.caption(
-        "ملاحظة سريرية: تم تأجيل أهداف القراءة والكتابة والرياضيات تلقائياً"
-        " لعدم استيفاء الطفل متطلبات الجاهزية التواصلية واللغوية"
-        f" ({st.session_state.cfg_academic_gate} نقطة)."
-    )
-
-  doc_itp = init_official_doc(
-      f"{st.session_state.cfg_clinic_name} | خطة التدخل الفردية (ITP) - ملف {case_id} ({today_str})"
-  )
-  for r in itp_rows:
-    doc_itp.add_heading(
-        f"المجال: {r['المجال المستهدف']} (الرصيد: {r['الرصيد الحالي']})", 2
-    )
-    doc_itp.add_paragraph(r["الهدف السلوكي القابل للقياس (SMART)"])
-  doc_itp.add_paragraph(
-      f"\nصادر عن {st.session_state.cfg_clinic_name} | إشراف: غادة فيصل – محلل"
-      " سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)."
-  )
-  buf_itp = io.BytesIO()
-  doc_itp.save(buf_itp)
-  st.download_button(
-      "📥 تحميل خطة ITP المعتمدة (Word)",
-      data=buf_itp.getvalue(),
-      file_name=f"Puzzle_ITP_{case_id}_{today_str}.docx",
-      use_container_width=True,
-  )
-
-# =========================================================
-# الوحدة 4: أرشفة واسترجاع ملف الحالة (حفظ / استرجاع)
-# =========================================================
-elif active == "أرشفة واسترجاع ملف الحالة":
-  st.info(
-      "احفظي ملف الحالة الرقمي على جهازكِ لاسترجاعه في أي جلسة متابعة قادمة"
-      " دون الحاجة لإعادة إدخال الدرجات يدوياً."
-  )
-
-  case_payload = {
-      "system": "Puzzle-Clinical-System",
-      "date_saved": today_str,
-      "eval_round": st.session_state.eval_round,
-      "case_id": case_id,
-      "chrono_age": chrono_age,
-      "child_code": child_code,
-      "scores": st.session_state.scores,
-      "pre_scores": st.session_state.pre_scores,
-      "barriers": st.session_state.barriers,
-      "pre_barriers_total": st.session_state.pre_barriers_total,
-      "trials": st.session_state.trials,
-  }
-  json_str = json.dumps(case_payload, ensure_ascii=False, indent=2)
-
-  st.download_button(
-      label=f"◫ حفظ وتنزيل ملف الحالة رقم ({case_id}) للاسترجاع مستقبلاً",
-      data=json_str.encode("utf-8"),
-      file_name=f"Puzzle_Case_{case_id}_{today_str}.json",
-      mime="application/json",
-      use_container_width=True,
-  )
-
-  st.divider()
-
-  st.subheader("استرجاع ملف حالة محفوظ سابقاً:")
-  uploaded_case = st.file_uploader(
-      "ارفعي ملف الحالة (.json) الذي تم حفظه مسبقاً:", type=["json"]
-  )
-  if uploaded_case is not None:
-    try:
-      loaded_data = json.load(uploaded_case)
-      if st.button("◈ تحميل البيانات إلى النظام الآن"):
-        st.session_state.case_id = loaded_data.get("case_id", "4180")
-        st.session_state.chrono_age = loaded_data.get("chrono_age", 48)
-        st.session_state.child_code = loaded_data.get("child_code", "أ. م.")
-        st.session_state.eval_round = loaded_data.get(
-            "eval_round", "التقييم الأول"
-        )
-        st.session_state.scores = loaded_data.get(
-            "scores", DEFAULT_SCORES.copy()
-        )
-        st.session_state.pre_scores = loaded_data.get(
-            "pre_scores", DEFAULT_PRE_SCORES.copy()
-        )
-        st.session_state.barriers = loaded_data.get(
-            "barriers", DEFAULT_BARRIERS.copy()
-        )
-        st.session_state.pre_barriers_total = loaded_data.get(
-            "pre_barriers_total", 72
-        )
-        st.session_state.trials = loaded_data.get("trials", [])
-        st.success(
-            f"تم استرجاع بيانات الملف ({st.session_state.case_id}) المحفوظ"
-            f" بتاريخ {loaded_data.get('date_saved')} بنجاح!"
-        )
+  # ملحق (2): ورقة تتبع المهارات (Skill Tracking Sheet)
+  with app_t2:
+    st.subheader("ملحق (2): ورقة تتبع المهارات (Skill Tracking Sheet)")
+    with st.expander("➕ إضافة هدف جديد إلى ورقة تتبع المهارات", expanded=False):
+      new_dom = st.selectbox("البرنامج / المجال:", list(DOMAIN_ARABIC_NAMES.values()), key="trk_dom")
+      new_sd = st.text_input("الهدف التدريبي / المثير التمييزي (SD):", placeholder="مثال: ما هذا؟ (قطة)")
+      new_intro = st.text_input("تاريخ التقديم (اكتبي 'التقييم' أو التاريخ):", value=today_str)
+      new_gen = st.text_input("ملاحظات التعميم (الأشخاص / البيئات):", value="قيد التدريب")
+      if st.button("◈ إضافة الهدف لورقة التتبع") and new_sd:
+        st.session_state.tracking_items.append({
+            "المجال": new_dom,
+            "الهدف / المثير (SD)": new_sd,
+            "تاريخ التقديم": new_intro,
+            "نتائج الفحص الأسبوعي": [],
+            "تاريخ الإتقان": "قيد التدريب",
+            "ملاحظات التعميم": new_gen,
+        })
+        st.success("تمت إضافة الهدف بنجاح.")
         st.rerun()
-    except Exception:
-      st.error(
-          "تعذر قراءة الملف؛ يرجى التأكد من رفع ملف حالة صادر من منظومة بازل"
-          " بصيغة JSON."
-      )
+
+    df_m2 = pd.DataFrame([
+        {
+            "#": idx + 1,
+            "المجال": item["المجال"],
+            "Target (الهدف)": item["الهدف / المثير (SD)"],
+            "Date Introduced": item["تاريخ التقديم"],
+            "Date Mastered": item["تاريخ الإتقان"],
+            "التعميم": item["ملاحظات التعميم"],
+        }
+        for idx, item in enumerate(st.session_state.tracking_items)
+    ])
+    st.table(df_m2)
+
+    doc_m2 = init_official_doc(f"ملحق (2): ورقة تتبع المهارات (Skill Tracking Sheet) - ملف {case_id}")
+    doc_m2.add_paragraph(f"اسم الطالب/الرمز: {child_code} | التاريخ: {today_str} | معيار الإتقان: {st.session_state.cfg_mastery_sessions} استجابات Y متتالية")
+    for idx, item in enumerate(st.session_state.tracking_items, 1):
+      doc_m2.add_paragraph(f"{idx}. [{item['المجال']}] الهدف: {item['الهدف / المثير (SD)']} | التقديم: {item['تاريخ التقديم']} | الإتقان: {item['تاريخ الإتقان']} | التعميم: {item['ملاحظات التعميم']}")
+    buf_m2 = io.BytesIO()
+    doc_m2.save(buf_m2)
+    st.download_button("📥 تحميل ملحق (2): ورقة تتبع المهارات (Word)", data=buf_m2.getvalue(), file_name=f"Appendix2_SkillTracking_{case_id}_{today_str}.docx", use_container_width=True)
+
+  # ملحق (3): ورقة الرسم البياني التراكمي (Cumulative Graph)
+  with app_t3:
+    st.subheader("ملحق (3): الرسم البياني التراكمي للمهارات المكتسبة")
+    with st.expander("➕ تسجيل نقطة بيانات أسبوعية جديدة", expanded=False):
+      wk_lbl = st.text_input("الأسبوع / الفترة الزمنية:", value=f"أسبوع {len(st.session_state.cumulative_history)}")
+      cum_val = st.number_input("إجمالي المهارات المتقنة التراكمية (Y-axis):", 0, 500, st.session_state.cumulative_history[-1]["المهارات المتقنة التراكمية"] + 3)
+      wk_note = st.selectbox("حالة الأسبوع / ملاحظات:", ["انتظام التدريب", "إتقان أهداف جديدة", "عطلة نهاية أسبوع / إجازة", "غياب الطالب (A)", "لا توجد بيانات (ND)"])
+      if st.button("◈ إضافة النقطة للرسم التراكمي"):
+        st.session_state.cumulative_history.append({
+            "الأسبوع": wk_lbl,
+            "التاريخ": today_str,
+            "المهارات المتقنة التراكمية": cum_val,
+            "ملاحظة": wk_note,
+        })
+        st.rerun()
+
+    plt.close("all")
+    fig_cum, ax_cum = plt.subplots(figsize=(8.5, 4.5))
+    fig_cum.patch.set_facecolor("#FFFFFF")
+    ax_cum.set_facecolor("#FAF8F5")
+    x_labels = [f"{r['الأسبوع']}\n({r['التاريخ']})" for r in st.session_state.cumulative_history]
+    y_vals = [r["المهارات المتقنة التراكمية"] for r in st.session_state.cumulative_history]
+    ax_cum.plot(x_labels, y_vals, marker="o", color="#2C3E35", linewidth=2.5, markersize=8)
+    for i, txt in enumerate(y_vals):
+      ax_cum.annotate(f"{txt}", (x_labels[i], y_vals[i]), textcoords="offset points", xytext=(0, 8), ha="center", fontweight="bold", color="#B85D3B")
+    ax_cum.set_ylim(0, max(y_vals + [30]) + 10)
+    ax_cum.set_ylabel("Cumulative # of Skills Acquired")
+    ax_cum.set_title(f"Cumulative Acquisition Graph | Case {case_id}", color="#2C3E35", fontweight="bold")
+    ax_cum.grid(True, linestyle=":", alpha=0.6)
+    st.pyplot(fig_cum)
+    st.table(pd.DataFrame(st.session_state.cumulative_history))
+
+  # ملحق (4): ورقة فحص المهارات الأسبوعية (Probe / Tracking Data Sheet Y / N)
+  with app_t4:
+    st.subheader("ملحق (4): ورقة فحص المهارات الأسبوعية (Probe Sheet: Y / N / A / ND)")
+    st.caption("افحصي العناصر قبل التدريب بدون مساعدة (2–3 ثوانٍ): Y = صحيح | N = خطأ/تأخر | A = غياب | ND = لا توجد بيانات. عند 3 (Y) متتالية يُتقن الهدف تلقائياً.")
+
+    for idx, item in enumerate(st.session_state.tracking_items):
+      probes_str = " - ".join(item["نتائج الفحص الأسبوعي"]) if item["نتائج الفحص الأسبوعي"] else "لا يوجد فحص بعد"
+      st.markdown(f"**{idx + 1}. {item['الهدف / المثير (SD)']}** ({item['المجال']}) | السجل: `{probes_str}` | الحالة: **{item['تاريخ الإتقان']}**")
+      p_c1, p_c2, p_c3, p_c4 = st.columns(4)
+      if p_c1.button("⭕ Y (صحيح)", key=f"py_{idx}"):
+        item["نتائج الفحص الأسبوعي"].append("Y")
+        req_y = st.session_state.cfg_mastery_sessions
+        if len(item["نتائج الفحص الأسبوعي"]) >= req_y and all(x == "Y" for x in item["نتائج الفحص الأسبوعي"][-req_y:]):
+          item["تاريخ الإتقان"] = today_str
+          if item["الهدف / المثير (SD)"] not in st.session_state.mastered_items:
+            st.session_state.mastered_items.append(item["الهدف / المثير (SD)"])
+        st.rerun()
+      if p_c2.button("❌ N (خطأ)", key=f"pn_{idx}"):
+        item["نتائج الفحص الأسبوعي"].append("N")
+        st.rerun()
+      if p_c3.button("A (غياب)", key=f"pa_{idx}"):
+        item["نتائج الفحص الأسبوعي"].append("A")
+        st.rerun()
+      if p_c4.button("ND (لا بيانات)", key=f"pnd_{idx}"):
+        item["نتائج الفحص الأسبوعي"].append("ND")
+        st.rerun()
+
+  # ملحق (5): ملخص العناصر المتقنة (Summary of Mastered Items 1 - 100)
+  with app_t5:
+    st.subheader("ملحق (5): ملخص العناصر المتقنة (Summary of Mastered Items 1–100)")
+    st.caption("تُستخدم هذه القائمة لتجهيز حقيبة البطاقات 'المعروفة' وتطبيق قاعدة 80/20 أثناء التدريب.")
+    new_m_item = st.text_input("إضافة عنصر متقن يدوياً من التقييم:", placeholder="اكتبي المهارة أو البطاقة المتقنة...")
+    if st.button("◈ إضافة إلى ملخص العناصر المتقنة") and new_m_item:
+      st.session_state.mastered_items.append(new_m_item)
+      st.rerun()
+
+    df_m5 = pd.DataFrame([{"الرقم (1-100)": i + 1, "العنصر / المهارة المتقنة (Mastered Target)": m} for i, m in enumerate(st.session_state.mastered_items)])
+    st.table(df_m5)
+
+    doc_m5 = init_official_doc(f"ملحق (5): ملخص العناصر المتقنة (Summary of Mastered Items) - ملف {case_id}")
+    doc_m5.add_paragraph(f"Student: {child_code} | Date: {today_str} | Total Mastered: {len(st.session_state.mastered_items)} / 100")
+    for i, m in enumerate(st.session_state.mastered_items, 1):
+      doc_m5.add_paragraph(f"{i}. {m}")
+    buf_m5 = io.BytesIO()
+    doc_m5.save(buf_m5)
+    st.download_button("📥 تحميل ملحق (5): ملخص العناصر المتقنة (Word)", data=buf_m5.getvalue(), file_name=f"Appendix5_MasteredItems_{case_id}_{today_str}.docx", use_container_width=True)
 
 # =========================================================
-# الوحدة 5: تحليل العوائق السلوكية الـ 24
-# =========================================================
-elif active == "تحليل العوائق الـ 24":
-  st.info(
-      "مقياس التقييم من 0 (لا يوجد عائق) إلى 4 (عائق شديد يعيق اكتساب"
-      " المهارات)."
-  )
-  cols = st.columns(2)
-  for idx, (b_name, b_val) in enumerate(st.session_state.barriers.items()):
-    with cols[idx % 2]:
-      st.session_state.barriers[b_name] = st.slider(
-          b_name, 0, 4, b_val, key=f"b_{idx}"
-      )
-
-  high_barriers = {
-      k: v for k, v in st.session_state.barriers.items() if v >= 3
-  }
-  st.metric("إجمالي عبء العوائق", f"{sum(st.session_state.barriers.values())} من 96")
-
-  st.subheader("العوائق الحرجة ذات الأولوية (درجة 3 أو 4):")
-  if high_barriers:
-    for hb, score in high_barriers.items():
-      st.warning(
-          f"**{hb} ({score} من 4):** يتطلب خطة تدخل سلوكي وظيفي (BIP) وبروتوكول"
-          " تأسيسي قبل التوسع في المطالب المعرفية."
-      )
-  else:
-    st.success("لا توجد عوائق سلوكية حرجة مرتفعة حالياً.")
-
-# =========================================================
-# الوحدة 6: ورقة جمع البيانات الرقمية أثناء الجلسة (DTT)
+# الوحدة 7: ورقة جمع البيانات الرقمية أثناء الجلسة (DTT)
 # =========================================================
 elif active == "ورقة جمع البيانات DTT":
-  therapist_name = st.selectbox(
-      "الأخصائي المنفذ للجلسة:", st.session_state.cfg_therapists
-  )
-  target_skill = st.text_input(
-      "الهدف التدريبي في الجلسة", value="الطلب الوظيفي (Mand) لـ 5 معززات"
-  )
-  prompt_level = st.selectbox(
-      "مستوى التلقين المخطط",
-      ["مستقل (Independent)", "تلقين لفظي جزئي", "تلقين إيمائي", "تلقين جسدي كامل"],
-  )
-
+  therapist_name = st.selectbox("الأخصائي المنفذ للجلسة:", st.session_state.cfg_therapists)
+  target_skill = st.text_input("الهدف التدريبي في الجلسة", value="الطلب الوظيفي (Mand) لـ 5 معززات")
   st.markdown("**تسجيل المحاولات الفوري:**")
   b1, b2, b3, b4 = st.columns(4)
   if b1.button("◈ مستقل (+)"):
@@ -1500,127 +1139,114 @@ elif active == "ورقة جمع البيانات DTT":
   if total_t > 0:
     ind_count = st.session_state.trials.count("+")
     mastery_pct = round((ind_count / total_t) * 100, 1)
-    target_gate = st.session_state.cfg_mastery_pct
-
     m1, m2 = st.columns(2)
     m1.metric("إجمالي المحاولات", total_t)
-    m2.metric("نسبة الاستقلالية", f"{mastery_pct}% (المعيار ≥{target_gate}%)")
+    m2.metric("نسبة الاستقلالية", f"{mastery_pct}% (المعيار ≥{st.session_state.cfg_mastery_pct}%)")
     st.write("سجل المحاولات:", " | ".join(st.session_state.trials))
 
-    dtt_buf = io.BytesIO()
-    df_dtt = pd.DataFrame({
-        "رقم المحاولة": list(range(1, total_t + 1)),
-        "الاستجابة": st.session_state.trials,
-        "الهدف": [target_skill] * total_t,
-        "الأخصائي": [therapist_name] * total_t,
-        "التاريخ": [today_str] * total_t,
-        "رقم الملف": [case_id] * total_t,
-    })
-    with pd.ExcelWriter(dtt_buf, engine="openpyxl") as writer:
-      df_dtt.to_excel(writer, index=False, sheet_name="DTT_Session")
-    st.download_button(
-        "📥 تصدير سجل الجلسة (Excel)",
-        data=dtt_buf.getvalue(),
-        file_name=f"Puzzle_DTT_{case_id}_{today_str}.xlsx",
-        use_container_width=True,
-    )
-  else:
-    st.caption("لم يتم تسجيل أي محاولات في هذه الجلسة بعد.")
-
 # =========================================================
-# الوحدة 7: البروتوكولات التأسيسية
+# الوحدة 8: بروتوكولات التدريب على البطاقات وقاعدة 80/20
 # =========================================================
-elif active == "البروتوكولات التأسيسية":
+elif active == "بروتوكولات التدريب وقاعدة 80/20":
   proto = st.selectbox(
-      "اختاري البروتوكول السلوكي لعرض خطواته التنفيذية:",
+      "اختاري الدليل التنفيذي:",
       [
+          "بروتوكول التدريب على البطاقات وقاعدة 80/20",
           "بروتوكول الانتظار الوظيفي (Waiting Protocol)",
           "بروتوكول قبول الرفض والتوقف (Accepting 'No')",
           "بروتوكول التحكم التعليمي وبناء الألفة (Pairing)",
-          "بروتوكول سحب التلقين الزمني (Time Delay)",
       ],
   )
-  if "الانتظار" in proto:
+  if "80/20" in proto:
     st.markdown("""
-        **الهدف الإكلينيكي:** زيادة تحمل الطفل للانتظار دون ظهور سلوكيات هروب أو نوبات غضب.
-        1. **الخط الأساسي:** البدء بمدة انتظار قصيرة جداً (2 - 3 ثوانٍ) بعد طلب الطفل للمعزز.
-        2. **الإشارة البصرية:** استخدام بطاقة "انتظر" مع عدّ تنازلي هادئ بالأصابع.
-        3. **التعزيز التفاضلي (DRO):** تسليم المعزز فوراً عند مرور المدة بهدوء وتجاهل الاحتجاج البسيط.
-        4. **التدرج:** زيادة المدة تدريجياً (5ث ← 10ث ← 20ث ← 30ث) بعد نجاح 3 جلسات متتالية.
+        **ضوابط التدريب الفعّال على البطاقات (قاعدة 80/20):**
+        1. **توزيع الجلسة:** استخدام **80%** بطاقات «معروفة/متقنة» (من ملحق 5) ممزوجة مع **20%** أهداف تدريبية جديدة للحفاظ على الزخم السلوكي والدافعية.
+        2. **الفصل التنظيمي الصارم:** تُحفظ الأهداف قيد التدريب في كيس بسحّاب مستقل وعليه رمز **(T)** واسم الطالب، منفصلاً تماماً عن صندوق البطاقات المتقنة.
+        3. **البيئة الطبيعية (NET):** لا تُنشأ بطاقات لمهام مثل تجميع الألغاز أو القفز على الترامبولين؛ بل تُدرّب في البيئة الطبيعية أو أوقات اللعب الحر حتى لا تفقد السيطرة التعليمية.
+        4. **التعزيز وضبط البيئة:** تجهيز المعززات في متناول يد المدرب (لا الطالب) قبل إحضار الطالب، وعدم تقديم أي تعزيز أثناء حدوث سلوك مشكل.
         """)
+  elif "الانتظار" in proto:
+    st.markdown("1. البدء بمدة انتظار قصيرة (2–3 ثوانٍ) بعد الطلب.\n2. استخدام بطاقة 'انتظر' مع عدّ تنازلي هادئ.\n3. التعزيز التفاضلي (DRO) عند الهدوء والتدرج إلى 30 ثانية.")
   elif "الرفض" in proto:
-    st.markdown("""
-        **الهدف الإكلينيكي:** تعليم الطفل تقبل كلمة (لا) أو انتهاء النشاط والانتقال لبديل متاح.
-        1. **تقديم البديل الفوري:** عدم قول (لا) مجردة في البداية، بل ربطها ببديل محبب ("لا، التلفاز مغلق، يمكنك اللعب بالسيارة").
-        2. **التعزيز الفوري للتقبل:** تعزيز هدوء الطفل أو اختياره للبديل خلال ثانيتين.
-        3. **الانتقال السلس:** استخدام مؤقت بصري (Visual Timer) قبل انتهاء النشاط بـ 10 ثوانٍ.
-        """)
-  elif "الألفة" in proto:
-    st.markdown("""
-        **الهدف الإكلينيكي:** ربط وجود المعالج وبيئة الجلسة بالمعززات غير المشروطة قبل وضع أي مطالب تعليمية.
-        1. تقديم 70% من المعززات مجاناً دون أوامر خلال أول 3 جلسات.
-        2. تقليد لعب الطفل والانضمام لنشاطه دون مقاطعته أو سحب الألعاب منه.
-        3. إدخال مطالب بسيطة جداً ذات احتمال استجابة مرتفع (High-P) تدريجياً.
-        """)
+    st.markdown("1. تقديم بديل محبب مباشرة مع كلمة (لا).\n2. التعزيز الفوري للتقبل خلال ثانيتين.\n3. استخدام مؤقت بصري قبل انتهاء النشاط بـ 10 ثوانٍ.")
   else:
-    st.markdown("""
-        **الهدف الإكلينيكي:** كسر الاعتماد على التلقين ونقل التحكم للمثير الطبيعي.
-        1. **التلقين الفوري (0 ثانية):** تقديم المثير ثم التلقين المباشر لـ 3 محاولات لضمان النجاح.
-        2. **التأخير الزمني الثابت (3-5 ثوانٍ):** عرض المثير والانتظار بصمت لـ 4 ثوانٍ لإعطاء فرصة للمبادرة المستقلة.
-        3. **التعزيز التفاضلي:** تقديم معزز أقوى للاستجابة المستقلة مقارنة بالاستجابة الملقّنة.
-        """)
+    st.markdown("1. تقديم 70% من المعززات مجاناً دون أوامر في أول 3 جلسات.\n2. تقليد لعب الطفل والانضمام إليه دون مقاطعة.\n3. إدخال مطالب عالية الاحتمال (High-P) تدريجياً.")
 
 # =========================================================
-# الوحدة 8: تقرير ولي الأمر المبسط (Family Report)
+# الوحدة 9: تقرير ولي الأمر المبسط
 # =========================================================
 elif active == "تقرير ولي الأمر المبسط":
-  strongest = sorted(
-      st.session_state.scores.items(), key=lambda x: x[1], reverse=True
-  )[:3]
-  weakest = sorted(
-      [
-          (k, v)
-          for k, v in st.session_state.scores.items()
-          if k in ["Mand", "Listener", "Social", "Play", "Tact", "Imitation"]
-      ],
-      key=lambda x: x[1],
-  )[:3]
-
+  strongest = sorted(st.session_state.scores.items(), key=lambda x: x[1], reverse=True)[:3]
+  weakest = sorted([(k, v) for k, v in st.session_state.scores.items() if k in ["Mand", "Listener", "Social", "Play", "Tact", "Imitation"]], key=lambda x: x[1])[:3]
   report_text = f"""
 عزيزي ولي أمر الطفل ({child_code})، تحية طيبة وبعد،
 
-بناءً على التقييم السلوكي الشامل الذي أُجري للطفل عبر منظومة (بازل) بتاريخ {today_str} (العمر الزمني: {chrono_age} شهراً)، نشارككم ملخص نقاط القوة وأولويات المرحلة القادمة:
+بناءً على التقييم السلوكي الشامل الذي أُجري للطفل عبر منظومة (بازل) بتاريخ {today_str} ({st.session_state.eval_round})، نشارككم ملخص النتائج وأولويات المرحلة القادمة:
 
 1. أبرز نقاط القوة لدى طفلكم حالياً:
-يُظهر الطفل تميزاً واضحاً في مهارات ({DOMAIN_ARABIC_NAMES[strongest[0][0]]})، ({DOMAIN_ARABIC_NAMES[strongest[1][0]]})، و({DOMAIN_ARABIC_NAMES[strongest[2][0]]})، وهي مهارات نعتمد عليها كركيزة أساسية لتطوير تواصله اليومي.
+يُظهر الطفل تميزاً في مهارات ({DOMAIN_ARABIC_NAMES[strongest[0][0]]})، ({DOMAIN_ARABIC_NAMES[strongest[1][0]]})، و({DOMAIN_ARABIC_NAMES[strongest[2][0]]}).
 
-2. المهارات التأسيسية التي سنركز عليها في المركز والمنزل:
-سنعمل معاً خلال الفترة القادمة على تنمية مهارات ({DOMAIN_ARABIC_NAMES[weakest[0][0]]})، ({DOMAIN_ARABIC_NAMES[weakest[1][0]]})، و({DOMAIN_ARABIC_NAMES[weakest[2][0]]}) لمساعدة الطفل على التعبير عن احتياجاته باستقلالية أكبر.
+2. البرامج التأسيسية ذات الأولوية في المرحلة القادمة:
+سنركز على تنمية مهارات ({DOMAIN_ARABIC_NAMES[weakest[0][0]]})، ({DOMAIN_ARABIC_NAMES[weakest[1][0]]})، و({DOMAIN_ARABIC_NAMES[weakest[2][0]]}) وتعميمها في المنزل والمركز.
 
-3. دور الأسرة الداعم في المنزل:
-* تشجيع الطفل على استخدام الكلمة أو الإشارة لطلب الأشياء المحببة قبل إعطائها له مباشرة.
-* الحفاظ على روتين يومي هادئ وتعزيز محاولات التواصل الإيجابية فوراً.
+3. توصية البيئة التعليمية والتنسيب:
+{get_placement_recommendation(total_transition)}
 
 مع خالص التقدير،
 غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)
 """
-  st.text_area(
-      "نص التقرير الجاهز للنسخ أو الإرسال عبر واتساب:",
-      value=report_text.strip(),
-      height=340,
-  )
+  st.text_area("نص التقرير الجاهز للنسخ أو الإرسال عبر واتساب:", value=report_text.strip(), height=340)
 
 # =========================================================
-# تذييل الصفحة + بوابة الإدارة الإشرافية الخاصة (مخفية بأناقة في الأسفل)
+# الوحدة 10: أرشفة واسترجاع ملف الحالة
+# =========================================================
+elif active == "أرشفة واسترجاع ملف الحالة":
+  case_payload = {
+      "system": "Puzzle-Clinical-System",
+      "date_saved": today_str,
+      "eval_round": st.session_state.eval_round,
+      "case_id": case_id,
+      "chrono_age": chrono_age,
+      "child_code": child_code,
+      "scores": st.session_state.scores,
+      "pre_scores": st.session_state.pre_scores,
+      "barriers": st.session_state.barriers,
+      "transition_scores": st.session_state.transition_scores,
+      "tracking_items": st.session_state.tracking_items,
+      "mastered_items": st.session_state.mastered_items,
+      "cumulative_history": st.session_state.cumulative_history,
+  }
+  json_str = json.dumps(case_payload, ensure_ascii=False, indent=2)
+  st.download_button(label=f"◫ حفظ وتنزيل ملف الحالة الشامل رقم ({case_id})", data=json_str.encode("utf-8"), file_name=f"Puzzle_FullCase_{case_id}_{today_str}.json", mime="application/json", use_container_width=True)
+
+  st.divider()
+  uploaded_case = st.file_uploader("استرجاع ملف حالة محفوظ سابقاً (.json):", type=["json"])
+  if uploaded_case is not None:
+    try:
+      loaded_data = json.load(uploaded_case)
+      if st.button("◈ تحميل كافة بيانات الحالة والملحقات الآن"):
+        st.session_state.case_id = loaded_data.get("case_id", "4180")
+        st.session_state.chrono_age = loaded_data.get("chrono_age", 48)
+        st.session_state.child_code = loaded_data.get("child_code", "أ. م.")
+        st.session_state.scores = loaded_data.get("scores", DEFAULT_SCORES.copy())
+        st.session_state.pre_scores = loaded_data.get("pre_scores", DEFAULT_PRE_SCORES.copy())
+        st.session_state.barriers = loaded_data.get("barriers", DEFAULT_BARRIERS.copy())
+        st.session_state.transition_scores = loaded_data.get("transition_scores", {ax: 2 for ax in TRANSITION_AXES})
+        st.session_state.tracking_items = loaded_data.get("tracking_items", [])
+        st.session_state.mastered_items = loaded_data.get("mastered_items", [])
+        st.session_state.cumulative_history = loaded_data.get("cumulative_history", [])
+        st.success("تم استرجاع ملف الحالة وكافة الملحقات بنجاح!")
+        st.rerun()
+    except Exception:
+      st.error("تعذر قراءة الملف.")
+
+# =========================================================
+# تذييل الصفحة + بوابة الإدارة الإشرافية الخاصة
 # =========================================================
 st.divider()
 f_col1, f_col2 = st.columns([4, 1])
 with f_col1:
-  st.markdown(
-      "<div style='font-size:12px; color:#6B7570; padding-top:8px;'>منظومة بازل"
-      " الإكلينيكية • جميع الحقوق محفوظة لإشراف أ. غادة فيصل</div>",
-      unsafe_allow_html=True,
-  )
+  st.markdown("<div style='font-size:12px; color:#6B7570; padding-top:8px;'>منظومة بازل الإكلينيكية • جميع الحقوق محفوظة لإشراف أ. غادة فيصل</div>", unsafe_allow_html=True)
 with f_col2:
   if st.button("⚙", help="لوحة التحكم الخاصة"):
     st.session_state.selected_tool = "لوحة التحكم الإشرافية الخاصة"
