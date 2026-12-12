@@ -10,12 +10,12 @@ from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Inches
 
-# 1. إعداد الصفحة باسم المشروع (بازل | Puzzle) مع تفعيل الشريط الجانبي للتمرير
+# 1. إعداد الصفحة (إغلاق الشريط الجانبي افتراضياً لمنع انضغاطه على الموبايل)
 st.set_page_config(
     page_title="بازل | Puzzle Clinical Behavioral System",
     page_icon="◈",
     layout="centered",
-    initial_sidebar_state="auto",
+    initial_sidebar_state="collapsed",
 )
 
 def get_logo_base64():
@@ -113,10 +113,10 @@ ALL_MODULES_META = [
         "stage": "eval",
         "stage_ar": "قسم التقييمات الإكلينيكية",
         "stage_en": "Clinical Assessments",
-        "title_ar": "4. تقييم المعززات (SPA)",
+        "title_ar": "4. تقييم المعززات (SPA) + الرسم البياني",
         "title_en": "4. Stimulus Preference Assessment (SPA)",
-        "sub_ar": "المفرد، المزدوج، المتعدد، السلوك الحر + تقرير المرحلة",
-        "sub_en": "Paired, Single, MSWO/MSW, Free Operant & Report",
+        "sub_ar": "المفرد، المزدوج، المتعدد، السلوك الحر + الأعمدة البيانية",
+        "sub_en": "Paired, Single, MSWO/MSW, Free Operant & Bar Chart",
     },
     {
         "id": "mod_itp",
@@ -345,7 +345,7 @@ INITIAL_OBJECTIVES = {
 if "lang" not in st.session_state:
   st.session_state.lang = "ar"
 if "selected_track" not in st.session_state:
-  st.session_state.selected_track = "eval"  # 'eval' للتقييمات أو 'train' للتدريب
+  st.session_state.selected_track = "eval"
 if "selected_tool" not in st.session_state:
   st.session_state.selected_tool = "home"
 if "menu_drawer_open" not in st.session_state:
@@ -369,13 +369,11 @@ if "transition_scores" not in st.session_state:
 if "grid_cells" not in st.session_state:
   st.session_state.grid_cells = {}
 
-# تتبع المراحل المنجزة وأرشيف التقارير
 if "completed_stages" not in st.session_state:
   st.session_state.completed_stages = set()
 if "reports_archive" not in st.session_state:
   st.session_state.reports_archive = []
 
-# سجل الحالات السري الخاص بالمشرفة فقط
 if "student_registry" not in st.session_state:
   st.session_state.student_registry = {
       "PZ-4180": {
@@ -401,13 +399,11 @@ if "admin_unlocked" not in st.session_state:
 if "admin_pin" not in st.session_state:
   st.session_state.admin_pin = "14574"
 
-# التحقق من رابط الدخول السري للمشرفة فقط (/?admin=14574)
 query_admin = st.query_params.get("admin", "")
 if query_admin == st.session_state.admin_pin:
   st.session_state.admin_unlocked = True
   st.session_state.selected_tool = "admin"
 
-# إعدادات الهوية والتخصيص
 if "cfg_primary_color" not in st.session_state:
   st.session_state.cfg_primary_color = "#1B2A4A"
 if "cfg_accent_color" not in st.session_state:
@@ -453,7 +449,6 @@ if "cfg_therapists" not in st.session_state:
 if "cfg_objectives" not in st.session_state:
   st.session_state.cfg_objectives = INITIAL_OBJECTIVES.copy()
 
-# بقية حالات البيانات
 if "dtt_block_trials" not in st.session_state:
   st.session_state.dtt_block_trials = [
       {"المحاولة": i, "الاستجابة": "C", "نوع المساعدة": "-", "ملاحظات": ""}
@@ -538,7 +533,7 @@ def archive_report(report_title, report_type, file_name, file_bytes, mime_type, 
         "mime": mime_type,
     })
 
-# 2. CSS متجاوب بالكامل
+# 2. CSS متجاوب بالكامل (مع تثبيت عرض الشريط الجانبي حتى لا ينضغط على الهاتف)
 p_col = st.session_state.cfg_primary_color
 a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
@@ -564,13 +559,19 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{
     overflow-x: hidden !important;
 }}
 
-[data-testid="stSidebar"] {{
+/* ضبط عرض الشريط الجانبي لمنع التكدس العمودي للحروف */
+section[data-testid="stSidebar"] {{
+    min-width: 270px !important;
+    max-width: 300px !important;
+    background-color: {bg_col} !important;
     direction: {dir_css} !important;
     text-align: {align_css} !important;
-    background-color: {bg_col} !important;
-    border-left: 1px solid #E2DDD5 !important;
-    border-right: 1px solid #E2DDD5 !important;
 }}
+section[data-testid="stSidebar"][aria-expanded="false"] {{
+    min-width: 0px !important;
+    max-width: 0px !important;
+}}
+
 #MainMenu, footer {{visibility: hidden;}}
 
 .block-container {{
@@ -995,7 +996,6 @@ def init_official_doc(title_text):
   h.alignment = WD_ALIGN_PARAGRAPH.RIGHT if is_ar else WD_ALIGN_PARAGRAPH.LEFT
   return doc
 
-# بناء تقرير التقييمات الشامل (المراحل 1–4)
 def build_assessments_summary_report(c_identity):
   title = tr(
       f"منظومة بازل | تقرير التقييمات الإكلينيكية الشامل - ملف {case_id}",
@@ -1017,7 +1017,6 @@ def build_assessments_summary_report(c_identity):
   doc.save(a_buf)
   return title, a_buf.getvalue()
 
-# بناء التقرير النهائي الشامل لكافة المراحل
 def build_master_comprehensive_report(c_identity):
   title = tr(
       f"منظومة بازل | التقرير الإكلينيكي النهائي الشامل لكافة المراحل - ملف {case_id}",
@@ -1077,9 +1076,7 @@ def build_master_comprehensive_report(c_identity):
   doc.save(m_buf)
   return title, m_buf.getvalue()
 
-# =========================================================
-# الشريط الجانبي للتمرير والتنقل السريع (Sidebar) مفصول المسارين
-# =========================================================
+# الشريط الجانبي للتنقل السريع (عند فتحه يدوياً)
 with st.sidebar:
   st.markdown(f"### ◈ {tr('بازل | المسارات الإكلينيكية', 'Puzzle | Clinical Tracks')}")
   if st.button(tr("⌂ الرئيسية", "⌂ Home"), key="sb_home", use_container_width=True):
@@ -1263,7 +1260,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# بناء تسلسل الصفحات داخل كل مسار بشكل مستقل (Pagination خاص بكل مسار)
+# بناء تسلسل الصفحات داخل كل مسار بشكل مستقل
 EVAL_SEQUENCE = ["home"] + [
     m["id"]
     for m in ALL_MODULES_META
@@ -1339,7 +1336,6 @@ if active == "home":
 
   st.divider()
 
-  # عرض خيارات المسار المختار فقط
   if st.session_state.selected_track == "eval":
     eval_mods = [m for m in ALL_MODULES_META if m["stage"] == "eval" and st.session_state.cfg_enabled_modules.get(m["id"], True)]
     st.markdown(
@@ -1727,12 +1723,12 @@ elif active == "mod_transition":
     archive_report(doc_t_title, "Assessment 3 (.docx)", t_fname, t_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_transition")
 
 # =========================================================
-# التقييمات 4: تقييم المثيرات المفضلة كمعززات (SPA) + تقرير المرحلة
+# التقييمات 4: تقييم المثيرات المفضلة كمعززات (SPA) + رسم بياني بالأعمدة
 # =========================================================
 elif active == "mod_spa":
   guide_s = tr(
-      "<strong>دليل تقييم المثيرات المفضلة كمعززات (SPA):</strong> بناء قائمة هرمية للمعززات المحتملة من الأعلى تفضيلاً (HP) إلى المتوسطة (MP) فالمنخفضة (LP). تجنب الجمع بين الطعام والألعاب في تقييم واحد.",
-      "<strong>Stimulus Preference Assessment (SPA):</strong> Systematic procedures to establish a hierarchy of potential reinforcers (HP, MP, LP). Avoid mixing edible and tangible items in the same assessment.",
+      "<strong>دليل تقييم المثيرات المفضلة كمعززات (SPA):</strong> بناء قائمة هرمية للمعززات المحتملة من الأعلى تفضيلاً (HP) إلى المتوسطة (MP) فالمنخفضة (LP) مع التمثيل البياني بالأعمدة.",
+      "<strong>Stimulus Preference Assessment (SPA):</strong> Systematic procedures to establish a hierarchy of potential reinforcers (HP, MP, LP) with bar chart visualization.",
   )
   st.markdown(f"<div class='guide-box'>{guide_s}</div>", unsafe_allow_html=True)
 
@@ -1774,15 +1770,42 @@ elif active == "mod_spa":
     counts = {k: list(st.session_state.spa_paired_choices.values()).count(k) for k in ["A", "B", "C", "D", "E", "F"]}
     ranked_paired = sorted(counts.items(), key=lambda x: x[1], reverse=True)
     res_rows = []
+    chart_labels = []
+    chart_pcts = []
+    chart_colors = []
+
     for code, cnt in ranked_paired:
       pct = round((cnt / 5) * 100, 1)
       tier = tr("عالي التفضيل (HP)", "High Preferred (HP)") if pct >= 60 else (tr("متوسط التفضيل (MP)", "Moderately Preferred (MP)") if pct >= 40 else tr("منخفض التفضيل (LP)", "Low Preferred (LP)"))
       res_rows.append({tr("الرمز", "Code"): code, tr("المثير", "Stimulus"): st.session_state.spa_items_6[code], tr("مرات الاختيار (/5)", "Selected (/5)"): cnt, tr("النسبة", "Percentage"): f"{pct}%", tr("التصنيف", "Tier"): tier})
+      chart_labels.append(f"Item {code}")
+      chart_pcts.append(pct)
+      chart_colors.append(a_col if pct >= 60 else (p_col if pct >= 40 else "#94A3B8"))
+
     st.table(pd.DataFrame(res_rows))
     st.session_state.spa_top_reinforcers = [st.session_state.spa_items_6[c] for c, cnt in ranked_paired[:3] if cnt > 0]
 
+    # الرسم البياني بالأعمدة لتقييم المعززات (Paired Stimulus Bar Chart)
+    plt.close("all")
+    fig_spa, ax_spa = plt.subplots(figsize=(8.5, 4.2))
+    fig_spa.patch.set_facecolor("#FFFFFF")
+    ax_spa.set_facecolor(bg_col)
+    bars = ax_spa.bar(chart_labels, chart_pcts, color=chart_colors, width=0.52)
+    ax_spa.axhline(60, color=a_col, linestyle="--", linewidth=1.2, label="HP Threshold (60%)")
+    ax_spa.set_ylim(0, 115)
+    ax_spa.set_ylabel("Selection Percentage (%)")
+    ax_spa.set_title(f"Paired Stimulus Preference Hierarchy | Case {case_id}", color=p_col, fontweight="bold")
+    ax_spa.spines["top"].set_visible(False)
+    ax_spa.spines["right"].set_visible(False)
+    for bar, pct_v in zip(bars, chart_pcts):
+      ax_spa.text(bar.get_x() + bar.get_width() / 2, pct_v + 3, f"{pct_v}%", ha="center", fontweight="bold", color=p_col, fontsize=9.5)
+    ax_spa.legend(loc="upper right")
+    st.pyplot(fig_spa)
+
   with spa_t2:
     ss_rows = []
+    ss_labels = []
+    ss_durations = []
     for i in range(1, 7):
       c1, c2, c3, c4 = st.columns([2, 1.5, 1.2, 1.3])
       item_name = c1.text_input(f"Item {i}", value=st.session_state.spa_items_6.get(chr(64 + i), f"Item {i}"), key=f"ss_n_{i}")
@@ -1791,7 +1814,22 @@ elif active == "mod_spa":
       tier_ss = "LP" if resp_type != "Approach & Engaged" else ("HP" if dur_sec >= 20 else "MP")
       c4.markdown(f"<div style='padding-top:28px; font-weight:700;'>{tier_ss}</div>", unsafe_allow_html=True)
       ss_rows.append({"Item": item_name, "Response": resp_type, "Duration (s)": dur_sec, "Tier": tier_ss})
+      ss_labels.append(f"Item {chr(64 + i)}")
+      ss_durations.append(dur_sec)
     st.table(pd.DataFrame(ss_rows))
+
+    # رسم بياني بالأعمدة لمدة الانخراط (Single Stimulus Duration Bar Chart)
+    plt.close("all")
+    fig_ss, ax_ss = plt.subplots(figsize=(8.5, 3.8))
+    fig_ss.patch.set_facecolor("#FFFFFF")
+    ax_ss.set_facecolor(bg_col)
+    ss_colors = [a_col if d >= 20 else (p_col if d > 0 else "#94A3B8") for d in ss_durations]
+    ax_ss.bar(ss_labels, ss_durations, color=ss_colors, width=0.5)
+    ax_ss.set_ylabel("Engagement Duration (sec)")
+    ax_ss.set_title("Single Stimulus Engagement Duration (sec)", color=p_col, fontweight="bold")
+    ax_ss.spines["top"].set_visible(False)
+    ax_ss.spines["right"].set_visible(False)
+    st.pyplot(fig_ss)
 
   with spa_t3:
     items_5 = {k: st.session_state.spa_items_6[k] for k in ["A", "B", "C", "D", "E"]}
@@ -1801,11 +1839,28 @@ elif active == "mod_spa":
       with ms_cols[idx]:
         ms_selections[t_n] = st.selectbox(f"T{t_n}", ["A", "B", "C", "D", "E"], index=idx, format_func=lambda x: f"{x}: {items_5[x]}", key=f"mswo_{t_n}")
     ms_summary = []
+    ms_labels = []
+    ms_pcts = []
     for code, name in items_5.items():
       chosen_trials = [t for t, c in ms_selections.items() if c == code]
       sum_trials = sum(chosen_trials) if chosen_trials else 6
-      ms_summary.append({"Code": code, "Stimulus": name, "Trials": str(chosen_trials), "Sum of Trials": sum_trials, "%": f"{round((len(chosen_trials)/5)*100, 1)}%"})
+      pct_v = round((len(chosen_trials) / 5) * 100, 1)
+      ms_summary.append({"Code": code, "Stimulus": name, "Trials": str(chosen_trials), "Sum of Trials": sum_trials, "%": f"{pct_v}%"})
+      ms_labels.append(f"Item {code}")
+      ms_pcts.append(pct_v)
     st.table(pd.DataFrame(sorted(ms_summary, key=lambda x: x["Sum of Trials"])))
+
+    plt.close("all")
+    fig_ms, ax_ms = plt.subplots(figsize=(8.5, 3.8))
+    fig_ms.patch.set_facecolor("#FFFFFF")
+    ax_ms.set_facecolor(bg_col)
+    ax_ms.bar(ms_labels, ms_pcts, color=p_col, width=0.5)
+    ax_ms.set_ylim(0, 110)
+    ax_ms.set_ylabel("Selection %")
+    ax_ms.set_title("Multiple Stimulus Selection (%)", color=p_col, fontweight="bold")
+    ax_ms.spines["top"].set_visible(False)
+    ax_ms.spines["right"].set_visible(False)
+    st.pyplot(fig_ms)
 
   with spa_t4:
     fo_c1, fo_c2, fo_c3 = st.columns(3)
