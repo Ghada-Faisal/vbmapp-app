@@ -40,7 +40,7 @@ def get_logo_base64():
 
 logo_b64, logo_filename = get_logo_base64()
 
-# 2. نظام التصميم المؤسسي الدافئ + فرض RTL الصارم
+# 2. نظام التصميم المؤسسي الدافئ + فرض RTL الصارم + ألوان hover باردة واضحة القراءة
 st.markdown(
     """
 <style>
@@ -188,26 +188,47 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {
     padding-right: 12px !important;
 }
 
-/* أزرار الوحدات الإكلينيكية */
+/* أزرار الوحدات الإكلينيكية - لون بارد مريح وتباين قراءة عالٍ */
 div.stButton > button {
     width: 100%;
     border-radius: 12px !important;
-    border: 1px solid #DCD5C9 !important;
+    border: 1px solid #D5CEC2 !important;
     background-color: #FFFFFF !important;
-    color: #2C3E35 !important;
-    padding: 9px 4px !important;
-    font-size: 12.5px !important;
+    color: #1E2E26 !important;
+    padding: 10px 6px !important;
+    font-size: 13px !important;
     font-weight: 700 !important;
-    transition: all 0.2s ease !important;
-    box-shadow: 0 2px 5px rgba(44, 62, 53, 0.03) !important;
-    min-height: 46px !important;
-    line-height: 1.4 !important;
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease !important;
+    box-shadow: 0 2px 5px rgba(44, 62, 53, 0.04) !important;
+    min-height: 48px !important;
+    line-height: 1.45 !important;
 }
+
+/* عند التمرير (Hover): خلفية ثلجية باردة ونص داكن واضح جداً */
 div.stButton > button:hover {
-    border-color: #B85D3B !important;
-    background-color: #2C3E35 !important;
-    color: #FAF8F5 !important;
+    border-color: #5E7A6B !important;
+    background-color: #EBF1EE !important;
+    color: #16241D !important;
     transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(94, 122, 107, 0.14) !important;
+}
+
+/* عند الضغط والتركيز (Active / Focus): منع التحول للأخضر الغامق والحفاظ على وضوح النص */
+div.stButton > button:active,
+div.stButton > button:focus,
+div.stButton > button:focus:not(:active) {
+    border-color: #3D5A4C !important;
+    background-color: #DCE6E1 !important;
+    color: #16241D !important;
+    box-shadow: 0 0 0 2px rgba(94, 122, 107, 0.25) !important;
+    outline: none !important;
+}
+
+/* ضمان بقاء لون النص الداخلي للزر داكناً وواضحاً دائماً */
+div.stButton > button p,
+div.stButton > button span,
+div.stButton > button div {
+    color: #1E2E26 !important;
 }
 
 /* أزرار التحميل */
@@ -222,6 +243,10 @@ div.stDownloadButton > button {
 }
 div.stDownloadButton > button:hover {
     background-color: #9E4B2D !important;
+}
+div.stDownloadButton > button p,
+div.stDownloadButton > button span {
+    color: #FFFFFF !important;
 }
 
 /* بطاقات المؤشرات */
@@ -708,7 +733,6 @@ if active == "القائمة الرئيسية":
       st.rerun()
 
 else:
-  # عرض شريط التنقل وزر الرجوع في أعلى كل صفحة فرعية
   render_nav_bar("top")
   st.markdown(
       f"<h3 style='color:#2C3E35; font-weight:800; text-align:right; margin-top:10px;'>{active}</h3>",
@@ -1058,7 +1082,6 @@ elif active == "6. التدريب (DTT / DTI) وتصحيح الأخطاء":
       "4. تصحيح الأخطاء (4-Steps)",
   ])
 
-  # تبويب 1: ورقة تسجيل بيانات DTT الرسمية (10 محاولات × 6 بلوكات بدون شعار أو علامة مائية)
   with dtt_t1:
     st.markdown("<div class='guide-box'><strong>نموذج تسجيل بيانات DTT (10 محاولات):</strong> سجلي استجابة كل محاولة: <strong>(C)</strong> صحيح مستقل، <strong>(I)</strong> خطأ، <strong>(P)</strong> بمساعدة، <strong>(NR)</strong> لا استجابة. تُحسب النسبة المئوية للاستقلالية تلقائياً، وعند تحقيق 100% (أو 3 محاولات متتالية مستقلة حسب الهدف) يُنتقل للمرحلة التالية في خانة <strong>Next</strong>.</div>", unsafe_allow_html=True)
 
@@ -1114,7 +1137,6 @@ elif active == "6. التدريب (DTT / DTI) وتصحيح الأخطاء":
     st.session_state.dtt_next_step = n_col1.text_input("ملاحظة لزميلي / الخطوة التالية (Next):", value=st.session_state.dtt_next_step)
     st.session_state.dtt_session_notes = n_col2.text_input("ملاحظات الجلسة العامة (Session Notes):", value=st.session_state.dtt_session_notes)
 
-    # تصدير ورقة تسجيل بيانات DTT نظيفة بدون أي شعار أو علامة مائية
     doc_dtt = Document()
     h_dtt = doc_dtt.add_heading(f"ورقة تسجيل بيانات التدريب (DTT / DTI) - ملف {case_id}", 1)
     h_dtt.alignment = WD_ALIGN_PARAGRAPH.RIGHT
@@ -1130,7 +1152,6 @@ elif active == "6. التدريب (DTT / DTI) وتصحيح الأخطاء":
     doc_dtt.save(buf_dtt)
     st.download_button("📥 تحميل ورقة تسجيل بيانات DTT (Word - بدون علامة مائية)", data=buf_dtt.getvalue(), file_name=f"DTT_DataSheet_{case_id}_{today_str}.docx", use_container_width=True)
 
-  # تبويب 2: أنواع المساعدات وإدارة الجلسة والاقتران
   with dtt_t2:
     st.markdown(
         """
@@ -1159,7 +1180,6 @@ elif active == "6. التدريب (DTT / DTI) وتصحيح الأخطاء":
         unsafe_allow_html=True,
     )
 
-  # تبويب 3: مراحل DTT و DTI
   with dtt_t3:
     st.markdown(
         """
@@ -1180,7 +1200,6 @@ elif active == "6. التدريب (DTT / DTI) وتصحيح الأخطاء":
         unsafe_allow_html=True,
     )
 
-  # تبويب 4: مصفوفة تصحيح الأخطاء رباعية الخطوات (4-Step Error Correction)
   with dtt_t4:
     st.markdown(
         """
@@ -1326,7 +1345,6 @@ elif active == "7. ملحقات التدريب والنماذج (1-5)":
     x_labels = [f"{r['الأسبوع']}\n({r['التاريخ']})" for r in st.session_state.cumulative_history]
     y_vals = [r["المهارات المتقنة التراكمية"] if r["المهارات المتقنة التراكمية"] is not None else np.nan for r in st.session_state.cumulative_history]
 
-    # رسم الخط مع كسر المسار تلقائياً عند وجود None (غياب أسبوع كامل)
     ax_cum.plot(x_indices, y_vals, marker="o", color="#2C3E35", linewidth=2.5, markersize=8)
 
     for i, r in enumerate(st.session_state.cumulative_history):
@@ -1483,7 +1501,7 @@ elif active == "9. تقرير الأسرة وأرشفة الملف":
     except Exception:
       st.error("تعذر قراءة الملف.")
 
-# عرض شريط التنقل وزر الرجوع في أسفل كل صفحة فرعية أيضاً لسهولة التصفح على الهاتف
+# عرض شريط التنقل وزر الرجوع في أسفل كل صفحة فرعية
 if active != "القائمة الرئيسية":
   st.divider()
   render_nav_bar("bottom")
