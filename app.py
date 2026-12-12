@@ -493,7 +493,7 @@ border_side = "border-right" if is_ar else "border-left"
 def tr(ar_text, en_text):
   return ar_text if is_ar else en_text
 
-# 2. CSS متجاوب بالكامل مع إبقاء صفوف الأزرار (القائمة + اللغة) أفقية على الموبايل
+# 2. CSS متجاوب بالكامل مع تثبيت الأزرار الأفقية دون قصّ على الموبايل
 p_col = st.session_state.cfg_primary_color
 a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
@@ -520,10 +520,11 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{
 }}
 
 .block-container {{
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
-    padding-top: 1.2rem !important;
+    padding-left: 0.85rem !important;
+    padding-right: 0.85rem !important;
+    padding-top: 1rem !important;
     max-width: 760px !important;
+    box-sizing: border-box !important;
 }}
 
 #MainMenu, footer, header {{visibility: hidden;}}
@@ -548,25 +549,44 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     border: 1px solid #E2E6F0 !important;
 }}
 
-/* إبقاء صفوف الأزرار والمؤشرات أفقية جنباً إلى جنب على الموبايل، وتكديس حقول الإدخال فقط */
+/* ضبط الأعمدة الأفقية على الموبايل بدقة تمنع الخروج عن حدود الشاشة */
+[data-testid="stHorizontalBlock"] {{
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    gap: 8px !important;
+}}
+
+[data-testid="stColumn"],
+[data-testid="column"] {{
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}}
+
 @media (max-width: 640px) {{
+    /* صفوف الأزرار والمؤشرات (بدون حقول إدخال): تبقى أفقية جنباً إلى جنب وتتقاسم العرض بالتساوي */
     [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) {{
         display: flex !important;
         flex-direction: row !important;
         flex-wrap: nowrap !important;
-        gap: 8px !important;
         width: 100% !important;
+        gap: 6px !important;
     }}
+    [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) > [data-testid="stColumn"],
     [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) > [data-testid="column"] {{
-        min-width: 0 !important;
-        flex: 1 1 0% !important;
-        width: auto !important;
+        flex: 1 1 0px !important;
+        width: 0px !important;
+        min-width: 0px !important;
+        max-width: 100% !important;
     }}
+    /* صفوف حقول الإدخال والقوائم المنسدلة: تلتف عمودياً بعرض 100% */
     [data-testid="stHorizontalBlock"]:has(input),
     [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) {{
         flex-direction: column !important;
     }}
+    [data-testid="stHorizontalBlock"]:has(input) > [data-testid="stColumn"],
     [data-testid="stHorizontalBlock"]:has(input) > [data-testid="column"],
+    [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) > [data-testid="stColumn"],
     [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) > [data-testid="column"] {{
         width: 100% !important;
         min-width: 100% !important;
@@ -750,12 +770,13 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
 
 div.stButton > button {{
     width: 100% !important;
+    max-width: 100% !important;
     border-radius: 12px !important;
     border: 1px solid #DCE2EE !important;
     background-color: #FFFFFF !important;
     color: {p_col} !important;
-    padding: 10px 8px !important;
-    font-size: 12.5px !important;
+    padding: 9px 6px !important;
+    font-size: 12px !important;
     font-weight: 700 !important;
     transition: all 0.18s ease !important;
     box-shadow: 0 2px 6px rgba(27, 42, 74, 0.03) !important;
@@ -763,7 +784,7 @@ div.stButton > button {{
     height: auto !important;
     white-space: normal !important;
     word-wrap: break-word !important;
-    line-height: 1.4 !important;
+    line-height: 1.35 !important;
 }}
 div.stButton > button:hover {{
     border-color: {p_col} !important;
@@ -802,16 +823,16 @@ div.stDownloadButton > button p, div.stDownloadButton > button span {{
     background-color: {bg_col} !important;
     border: 1px solid #EAE6DF !important;
     border-top: 3px solid {a_col} !important;
-    padding: 10px 10px !important;
+    padding: 10px 8px !important;
     border-radius: 12px !important;
 }}
 [data-testid="stMetricLabel"] p {{
-    font-size: 11.5px !important;
+    font-size: 11px !important;
 }}
 [data-testid="stMetricValue"] {{
     color: {p_col} !important;
     font-weight: 800 !important;
-    font-size: 18px !important;
+    font-size: 17px !important;
 }}
 
 .clinical-card {{
@@ -842,7 +863,7 @@ th, td {{ text-align: {align_css} !important; font-family: 'Cairo', 'Inter', san
     unsafe_allow_html=True,
 )
 
-# 3. الشريط العلوي المؤسسي + صف أفقي للقائمة الرئيسية واللغة
+# 3. الشريط العلوي المؤسسي + صف أفقي مضبوط للقائمة الرئيسية واللغة
 st.markdown(
     """
     <div class='top-navbar'>
@@ -856,15 +877,15 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-bar_c1, bar_c2 = st.columns(2)
+bar_c1, bar_c2 = st.columns([1, 1])
 with bar_c1:
-  menu_label = tr("✕ إغلاق", "✕ Close") if st.session_state.menu_drawer_open else tr("☰ القائمة الرئيسية", "☰ Main Menu")
-  if st.button(menu_label, key="toggle_main_drawer"):
+  menu_label = tr("✕ إغلاق", "✕ Close") if st.session_state.menu_drawer_open else tr("☰ القائمة", "☰ Menu")
+  if st.button(menu_label, key="toggle_main_drawer", use_container_width=True):
     st.session_state.menu_drawer_open = not st.session_state.menu_drawer_open
     st.rerun()
 with bar_c2:
   lang_btn_lbl = "English 🌐" if is_ar else "العربية 🌐"
-  if st.button(lang_btn_lbl, key="switch_lang_btn"):
+  if st.button(lang_btn_lbl, key="switch_lang_btn", use_container_width=True):
     st.session_state.lang = "en" if is_ar else "ar"
     st.rerun()
 
