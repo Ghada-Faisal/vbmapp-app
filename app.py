@@ -33,7 +33,6 @@ def get_logo_base64():
     if os.path.exists(fname):
       with open(fname, "rb") as f:
         return base64.b64encode(f.read()).decode(), fname
-  # البحث عن أي صورة في المجلد الرئيسي كخيار احتياطي
   for f in os.listdir("."):
     if f.lower().endswith((".png", ".jpg", ".jpeg")):
       with open(f, "rb") as img_f:
@@ -42,7 +41,7 @@ def get_logo_base64():
 
 logo_b64, logo_filename = get_logo_base64()
 
-# 2. نظام التصميم المؤسسي العلمي (Swiss Clinical Precision: Oxford Navy + Alabaster + Muted Gold)
+# 2. نظام التصميم الدافئ الفاخر (Deep Forest Sage + Warm Terracotta + Linen Paper)
 st.markdown(
     """
 <style>
@@ -52,8 +51,8 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
     direction: RTL !important;
     text-align: right !important;
     font-family: 'Cairo', sans-serif !important;
-    background-color: #F4F6F8 !important;
-    color: #0F172A !important;
+    background-color: #FAF8F5 !important;
+    color: #222624 !important;
 }
 
 #MainMenu, footer, header {visibility: hidden;}
@@ -62,28 +61,28 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {
     direction: RTL !important;
     text-align: right !important;
     font-family: 'Cairo', sans-serif !important;
-    color: #0B253A !important;
+    color: #2C3E35 !important;
 }
 
 /* البطاقة الرئيسية للترويسة (Hero Card) */
 .hero-section {
     text-align: center !important;
-    padding: 24px 20px 22px 20px;
-    background: linear-gradient(145deg, #0B253A 0%, #133854 100%);
-    border: 1px solid #1E496B;
-    border-bottom: 4px solid #B48A3E;
+    padding: 26px 20px 22px 20px;
+    background: linear-gradient(155deg, #2C3E35 0%, #3A5045 100%);
+    border: 1px solid #486155;
+    border-bottom: 4px solid #B85D3B;
     border-radius: 18px;
-    box-shadow: 0 10px 25px rgba(11, 37, 58, 0.12);
+    box-shadow: 0 10px 26px rgba(44, 62, 53, 0.12);
     margin-bottom: 20px;
 }
 .hero-logo-box {
     display: inline-block;
-    background-color: #F4F6F8;
+    background-color: #FAF8F5;
     padding: 10px 20px;
     border-radius: 14px;
-    border: 1.5px solid #B48A3E;
+    border: 1.5px solid #B85D3B;
     margin-bottom: 14px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
 }
 .hero-logo-box img {
     max-height: 85px;
@@ -93,9 +92,9 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {
 }
 .hero-badge {
     display: inline-block;
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #E2C07D;
-    border: 1px solid rgba(226, 192, 125, 0.35);
+    background-color: rgba(250, 248, 245, 0.1);
+    color: #F2D6C9;
+    border: 1px solid rgba(242, 214, 201, 0.35);
     padding: 5px 16px;
     border-radius: 50px;
     font-size: 11.5px;
@@ -104,21 +103,21 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {
     letter-spacing: 0.2px;
 }
 .hero-brand {
-    font-size: 38px;
+    font-size: 40px;
     font-weight: 800;
-    color: #FFFFFF !important;
+    color: #FAF8F5 !important;
     margin: 0;
     letter-spacing: -0.5px;
 }
 .hero-title {
     font-size: 19px;
     font-weight: 700;
-    color: #E2E8F0 !important;
+    color: #E5ECE8 !important;
     margin: 6px 0 8px 0;
     line-height: 1.45;
 }
 .hero-desc {
-    color: #94A3B8 !important;
+    color: #B9C7C0 !important;
     font-size: 13px;
     margin: 0;
 }
@@ -127,76 +126,76 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {
 [data-baseweb="input"], [data-baseweb="base-input"] {
     background-color: #FFFFFF !important;
     border-radius: 10px !important;
-    border: 1px solid #CBD5E1 !important;
+    border: 1px solid #DCD5C9 !important;
     direction: LTR !important;
 }
 [data-baseweb="input"] input {
     text-align: right !important;
     font-family: 'Cairo', sans-serif !important;
     font-weight: 700 !important;
-    color: #0B253A !important;
+    color: #2C3E35 !important;
     padding-right: 12px !important;
 }
 [data-baseweb="input"]:focus-within {
-    border-color: #0B253A !important;
-    box-shadow: 0 0 0 2px rgba(11, 37, 58, 0.12) !important;
+    border-color: #B85D3B !important;
+    box-shadow: 0 0 0 2px rgba(184, 93, 59, 0.15) !important;
 }
 
 /* أزرار الوحدات الإكلينيكية */
 div.stButton > button {
     width: 100%;
     border-radius: 12px !important;
-    border: 1px solid #CBD5E1 !important;
+    border: 1px solid #DCD5C9 !important;
     background-color: #FFFFFF !important;
-    color: #0B253A !important;
+    color: #2C3E35 !important;
     padding: 12px 6px !important;
     font-size: 13px !important;
     font-weight: 700 !important;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.03) !important;
+    box-shadow: 0 2px 5px rgba(44, 62, 53, 0.03) !important;
     min-height: 64px !important;
     line-height: 1.45 !important;
 }
 div.stButton > button:hover, div.stButton > button:focus {
-    border-color: #B48A3E !important;
-    background-color: #0B253A !important;
-    color: #FFFFFF !important;
+    border-color: #B85D3B !important;
+    background-color: #2C3E35 !important;
+    color: #FAF8F5 !important;
     transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(11, 37, 58, 0.15) !important;
+    box-shadow: 0 6px 14px rgba(44, 62, 53, 0.15) !important;
 }
 
 /* أزرار التحميل الرسمية */
 div.stDownloadButton > button {
-    background-color: #0B253A !important;
+    background-color: #B85D3B !important;
     color: #FFFFFF !important;
-    border: 1px solid #B48A3E !important;
+    border: 1px solid #9E4B2D !important;
     border-radius: 12px !important;
     font-weight: 700 !important;
     font-size: 14px !important;
     padding: 13px 18px !important;
-    box-shadow: 0 4px 12px rgba(11, 37, 58, 0.14) !important;
+    box-shadow: 0 4px 12px rgba(184, 93, 59, 0.2) !important;
 }
 div.stDownloadButton > button:hover {
-    background-color: #163B59 !important;
-    border-color: #D4AF37 !important;
+    background-color: #9E4B2D !important;
+    border-color: #2C3E35 !important;
 }
 
 /* بطاقات المؤشرات الإكلينيكية */
 [data-testid="stMetric"] {
     background-color: #FFFFFF !important;
-    border: 1px solid #E2E8F0 !important;
-    border-right: 4px solid #0B253A !important;
+    border: 1px solid #E5DFD5 !important;
+    border-right: 4px solid #B85D3B !important;
     padding: 14px 16px !important;
     border-radius: 12px !important;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02) !important;
+    box-shadow: 0 2px 6px rgba(44, 62, 53, 0.03) !important;
 }
 [data-testid="stMetricLabel"] p {
-    color: #475569 !important;
+    color: #5C6660 !important;
     font-size: 13px !important;
     font-weight: 700 !important;
 }
 [data-testid="stMetricValue"] {
-    color: #0B253A !important;
+    color: #2C3E35 !important;
     font-weight: 800 !important;
     font-size: 26px !important;
 }
@@ -205,20 +204,20 @@ div.stDownloadButton > button:hover {
 [data-baseweb="tab-list"] {
     direction: RTL !important;
     gap: 8px;
-    border-bottom: 1px solid #CBD5E1 !important;
+    border-bottom: 1px solid #DCD5C9 !important;
 }
 button[data-baseweb="tab"] {
     font-family: 'Cairo', sans-serif !important;
     font-weight: 700 !important;
     font-size: 13.5px !important;
-    color: #64748B !important;
+    color: #6B7570 !important;
     background-color: transparent !important;
 }
 button[data-baseweb="tab"][aria-selected="true"] {
-    color: #0B253A !important;
+    color: #2C3E35 !important;
 }
 [data-baseweb="tab-highlight"] {
-    background-color: #B48A3E !important;
+    background-color: #B85D3B !important;
     height: 3px !important;
 }
 
@@ -227,14 +226,14 @@ button[data-baseweb="tab"][aria-selected="true"] {
     background-color: #FFFFFF !important;
     border-radius: 12px !important;
     overflow: hidden;
-    border: 1px solid #E2E8F0 !important;
+    border: 1px solid #E5DFD5 !important;
 }
 th, td {
     text-align: right !important;
     font-family: 'Cairo', sans-serif !important;
 }
 hr {
-    border-color: #CBD5E1 !important;
+    border-color: #DCD5C9 !important;
     margin: 18px 0 !important;
 }
 </style>
@@ -308,7 +307,71 @@ DEFAULT_BARRIERS = {
     "عدم الحفاظ على التواصل البصري": 2,
 }
 
-# تهيئة حالة الجلسة
+INITIAL_OBJECTIVES = {
+    "Mand": (
+        "أن يبادر الطفل بطلب 10 معززات أو أنشطة مختلفة تلقائياً وبشكل وظيفي"
+        " (بالكلمة أو الإشارة) عند توفر الدافعية (MO) وبدون تلقين لفظي."
+    ),
+    "Listener": (
+        "أن يستجيب الطفل كـ مستمع لتنفيذ 15 تعليمة حركية وتمييز 25 مثيراً"
+        " بصرياً من بين مصفوفة مشتتات."
+    ),
+    "Tact": (
+        "أن يسمّي الطفل 25 عنصراً وفعلاً مألوفاً في البيئة الطبيعية عند رؤيتها"
+        " دون تلقين إيكوي."
+    ),
+    "Social": (
+        "أن يبادر الطفل بالتفاعل الاجتماعي مع الأقران (المشاركة، تبادل الأدوار،"
+        " أو متابعة اهتمام القرين) لـ 5 مرات في الجلسة."
+    ),
+    "Play": (
+        "أن ينخرط الطفل في لعب وظيفي وبنائي مستقل ومتنوع لمدة 10 دقائق متواصلة"
+        " دون سلوكيات نمطية."
+    ),
+    "Imitation": (
+        "أن يقلد الطفل 15 حركة كبرى ودقيقة مع أشياء وبدونها فور عرض النموذج"
+        " (S^D)."
+    ),
+    "Echoic": (
+        "أن يكرر الطفل 20 مقطعاً صوتياً وكلمة ثنائية المقطع بوضوح وتطابق صوتي"
+        " فور سماعها."
+    ),
+    "VP-MTS": (
+        "أن يطابق الطفل 25 صورة ومجسماً غير متطابق تماماً (Non-identical) ويصنف"
+        " حسب الفئة."
+    ),
+    "Vocal": (
+        "أن يصدر الطفل 15 تنويعاً صوتياً وكلمة تلقائية وظيفية أثناء اللعب"
+        " الحر خلال 30 دقيقة."
+    ),
+    "LRFFC": (
+        "أن يختار الطفل العنصر الصحيح من مصفوفة بناءً على وظيفته أو صفته أو"
+        " فئته لـ 15 مثيراً."
+    ),
+    "Intraverbal": (
+        "أن يجيب الطفل على 15 سؤالاً حوارياً بسيطاً (ماذا، أين، من) ويكمل"
+        " العبارات المألوفة دون مثير بصري."
+    ),
+    "Group": (
+        "أن يتبع الطفل التعليمات الجماعية والروتين الصفي ضمن مجموعة من 3 أطفال"
+        " لمدة 15 دقيقة دون هروب."
+    ),
+    "Linguistic": (
+        "أن يستخدم الطفل جملاً مكونة من 3 كلمات تتضمن الصفات والضمائر وحروف"
+        " الجر بشكل صحيح."
+    ),
+    "Reading": (
+        "أن يطابق الطفل 15 كلمة مكتوبة مع صورها ويميز أصوات الحروف الأساسية."
+    ),
+    "Writing": (
+        "أن ينسخ الطفل اسمه و10 حروف وأشكال هندسية بدقة حركية ضمن السطر."
+    ),
+    "Math": (
+        "أن يطابق الطفل الأرقام (1-10) بالكميات المقابلة ويعدّ الأشياء وظيفياً."
+    ),
+}
+
+# تهيئة حالة الجلسة وإعدادات لوحة التحكم الإشرافية الخاصة
 if "selected_tool" not in st.session_state:
   st.session_state.selected_tool = "تقييم VB-MAPP الشامل"
 if "case_id" not in st.session_state:
@@ -328,74 +391,27 @@ if "pre_barriers_total" not in st.session_state:
 if "trials" not in st.session_state:
   st.session_state.trials = []
 
-# القاموس السريري للأهداف المخصصة
-DOMAIN_OBJECTIVES = {
-    "Mand": (
-        "أن يبادر الطفل بطلب 10 معززات أو أنشطة مختلفة تلقائياً وبشكل وظيفي"
-        " (بالكلمة أو الإشارة) عند توفر الدافعية (MO) وبدون تلقين لفظي،"
-        " بمعيار إتقان 80% عبر 3 جلسات متتالية و3 معالجين."
-    ),
-    "Listener": (
-        "أن يستجيب الطفل كـ مستمع لتنفيذ 15 تعليمة حركية وتمييز 25 مثيراً"
-        " بصرياً من بين مصفوفة مشتتات، بمعيار إتقان 80% عبر 3 جلسات متتالية."
-    ),
-    "Tact": (
-        "أن يسمّي الطفل 25 عنصراً وفعلاً مألوفاً في البيئة الطبيعية عند رؤيتها"
-        " دون تلقين إيكوي، بمعيار إتقان 80% عبر 3 جلسات متتالية و3 بيئات."
-    ),
-    "Social": (
-        "أن يبادر الطفل بالتفاعل الاجتماعي مع الأقران (المشاركة، تبادل الأدوار،"
-        " أو متابعة اهتمام القرين) لـ 5 مرات في الجلسة بمعيار إتقان 80%."
-    ),
-    "Play": (
-        "أن ينخرط الطفل في لعب وظيفي وبنائي مستقل ومتنوع لمدة 10 دقائق متواصلة"
-        " دون سلوكيات نمطية، بمعيار إتقان 80% عبر 3 جلسات."
-    ),
-    "Imitation": (
-        "أن يقلد الطفل 15 حركة كبرى ودقيقة مع أشياء وبدونها فور عرض النموذج"
-        " (S^D)، بمعيار إتقان 80% عبر 3 جلسات متتالية."
-    ),
-    "Echoic": (
-        "أن يكرر الطفل 20 مقطعاً صوتياً وكلمة ثنائية المقطع بوضوح وتطابق صوتي"
-        " فور سماعها، بمعيار إتقان 80% عبر 3 جلسات."
-    ),
-    "VP-MTS": (
-        "أن يطابق الطفل 25 صورة ومجسماً غير متطابق تماماً (Non-identical) ويصنف"
-        " حسب الفئة، بمعيار إتقان 80% عبر 3 جلسات."
-    ),
-    "Vocal": (
-        "أن يصدر الطفل 15 تنويعاً صوتياً وكلمة تلقائية وظيفية أثناء اللعب"
-        " الحر خلال 30 دقيقة، بمعيار إتقان 80%."
-    ),
-    "LRFFC": (
-        "أن يختار الطفل العنصر الصحيح من مصفوفة بناءً على وظيفته أو صفته أو"
-        " فئته لـ 15 مثيراً، بمعيار إتقان 80% عبر 3 جلسات."
-    ),
-    "Intraverbal": (
-        "أن يجيب الطفل على 15 سؤالاً حوارياً بسيطاً (ماذا، أين، من) ويكمل"
-        " العبارات المألوفة دون مثير بصري، بمعيار إتقان 80%."
-    ),
-    "Group": (
-        "أن يتبع الطفل التعليمات الجماعية والروتين الصفي ضمن مجموعة من 3 أطفال"
-        " لمدة 15 دقيقة دون هروب، بمعيار إتقان 80%."
-    ),
-    "Linguistic": (
-        "أن يستخدم الطفل جملاً مكونة من 3 كلمات تتضمن الصفات والضمائر وحروف"
-        " الجر بشكل صحيح، بمعيار إتقان 80%."
-    ),
-    "Reading": (
-        "أن يطابق الطفل 15 كلمة مكتوبة مع صورها ويميز أصوات الحروف الأساسية،"
-        " بمعيار إتقان 80%."
-    ),
-    "Writing": (
-        "أن ينسخ الطفل اسمه و10 حروف وأشكال هندسية بدقة حركية ضمن السطر،"
-        " بمعيار إتقان 80%."
-    ),
-    "Math": (
-        "أن يطابق الطفل الأرقام (1-10) بالكميات المقابلة ويعدّ الأشياء وظيفياً،"
-        " بمعيار إتقان 80%."
-    ),
-}
+# إعدادات لوحة التحكم الخاصة بالمشرفة فقط
+if "admin_unlocked" not in st.session_state:
+  st.session_state.admin_unlocked = False
+if "admin_pin" not in st.session_state:
+  st.session_state.admin_pin = "14574"
+if "cfg_mastery_pct" not in st.session_state:
+  st.session_state.cfg_mastery_pct = 80
+if "cfg_mastery_sessions" not in st.session_state:
+  st.session_state.cfg_mastery_sessions = 3
+if "cfg_academic_gate" not in st.session_state:
+  st.session_state.cfg_academic_gate = 75
+if "cfg_clinic_name" not in st.session_state:
+  st.session_state.cfg_clinic_name = "منظومة بازل للاستدلال السلوكي والتخطيط الإكلينيكي"
+if "cfg_therapists" not in st.session_state:
+  st.session_state.cfg_therapists = [
+      "إشراف مباشر: غادة فيصل (IBA / QASP-S)",
+      "أخصائي تحليل سلوك 1",
+      "أخصائي تحليل سلوك 2",
+  ]
+if "cfg_objectives" not in st.session_state:
+  st.session_state.cfg_objectives = INITIAL_OBJECTIVES.copy()
 
 # 3. الترويسة المؤسسية الفخمة المدمجة مع الشعار باسم مشروع (بازل)
 logo_html = (
@@ -411,7 +427,7 @@ st.markdown(
     {logo_html}
     <div><span class="hero-badge">إشراف إكلينيكي: غادة فيصل • محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)</span></div>
     <div class="hero-brand">بازل</div>
-    <div class="hero-title">نظام الاستدلال السلوكي وتخطيط برامج التدخل الإكلينيكي</div>
+    <div class="hero-title">{st.session_state.cfg_clinic_name}</div>
     <div class="hero-desc">منظومة سريرية متكاملة للتقييم، المقارنة القبلية والبعدية، وأرشفة ملفات الحالات</div>
 </div>
 """,
@@ -437,13 +453,18 @@ case_id = st.session_state.case_id
 chrono_age = st.session_state.chrono_age
 child_code = st.session_state.child_code
 
-# 5. شبكة الوحدات الإكلينيكية الثماني
-st.markdown(
-    "<div dir='rtl' style='text-align: right; width: 100%; font-size: 14px;"
-    " color: #0B253A; margin-top: 14px; margin-bottom: 8px;"
-    " font-weight: 800;'>اختر الوحدة الإكلينيكية:</div>",
-    unsafe_allow_html=True,
-)
+# 5. شبكة الوحدات الإكلينيكية + زر الإدارة الإشرافية الخاص
+col_lbl, col_adm = st.columns([3.2, 1.2])
+with col_lbl:
+  st.markdown(
+      "<div dir='rtl' style='text-align: right; font-size: 14px;"
+      " color: #2C3E35; margin-top: 16px; margin-bottom: 8px;"
+      " font-weight: 800;'>اختر الوحدة الإكلينيكية:</div>",
+      unsafe_allow_html=True,
+  )
+with col_adm:
+  if st.button("⚙ الإدارة", help="لوحة التحكم الخاصة بالمشرفة فقط"):
+    st.session_state.selected_tool = "لوحة التحكم الإشرافية الخاصة"
 
 r1c1, r1c2, r1c3, r1c4 = st.columns(4)
 with r1c1:
@@ -476,7 +497,7 @@ with r2c4:
 st.divider()
 active = st.session_state.selected_tool
 st.markdown(
-    f"<h3 style='color:#0B253A; font-weight:800; text-align:right;'>الوحدة النشطة: {active} (ملف {case_id})</h3>",
+    f"<h3 style='color:#2C3E35; font-weight:800; text-align:right;'>الوحدة النشطة: {active}</h3>",
     unsafe_allow_html=True,
 )
 
@@ -536,7 +557,6 @@ def get_clinical_findings():
     )
   return findings
 
-# دالة لإضافة ترويسة الشعار في تقارير Word
 def init_official_doc(title_text):
   doc = Document()
   if logo_filename and os.path.exists(logo_filename):
@@ -549,9 +569,152 @@ def init_official_doc(title_text):
   return doc
 
 # =========================================================
+# الوحدة الخاصة: لوحة التحكم الإشرافية (Private Control Panel)
+# =========================================================
+if active == "لوحة التحكم الإشرافية الخاصة":
+  if not st.session_state.admin_unlocked:
+    st.warning("منطقة مقيدة: هذه اللوحة مخصصة للمشرفة الإكلينيكية غادة فيصل فقط.")
+    pin_input = st.text_input(
+        "أدخلي رمز الدخول الخاص (PIN):", type="password", placeholder="•••••"
+    )
+    if st.button("◈ فتح لوحة التحكم"):
+      if pin_input == st.session_state.admin_pin:
+        st.session_state.admin_unlocked = True
+        st.rerun()
+      else:
+        st.error("رمز الدخول غير صحيح.")
+  else:
+    c_top1, c_top2 = st.columns([3, 1])
+    c_top1.success("وضع الإشراف والتحكم نشط (أهلاً بكِ أ. غادة فيصل)")
+    if c_top2.button("🔒 قفل اللوحة"):
+      st.session_state.admin_unlocked = False
+      st.rerun()
+
+    cp_tab1, cp_tab2, cp_tab3, cp_tab4 = st.tabs([
+        "1. المعايير السريرية",
+        "2. المؤسسة والكادر",
+        "3. تخصيص الأهداف",
+        "4. التدقيق المجمّع",
+    ])
+
+    with cp_tab1:
+      st.subheader("ضبط قواعد الخوارزمية السريرية:")
+      st.session_state.cfg_mastery_pct = st.slider(
+          "معيار الإتقان المعتمد في الخطط وجلسات DTT (%)",
+          70,
+          100,
+          st.session_state.cfg_mastery_pct,
+          5,
+      )
+      st.session_state.cfg_mastery_sessions = st.number_input(
+          "عدد الجلسات المتتالية لإثبات الإتقان",
+          1,
+          10,
+          st.session_state.cfg_mastery_sessions,
+      )
+      st.session_state.cfg_academic_gate = st.number_input(
+          "عتبة النقاط المطلوبة لفتح المجالات الأكاديمية (القراءة/الكتابة/الحساب)",
+          30,
+          150,
+          st.session_state.cfg_academic_gate,
+          5,
+      )
+      new_pin = st.text_input(
+          "تغيير رمز الدخول السري للوحة التحكم (PIN):",
+          value=st.session_state.admin_pin,
+          type="password",
+      )
+      if new_pin and new_pin != st.session_state.admin_pin:
+        st.session_state.admin_pin = new_pin
+        st.success("تم تحديث رمز الدخول السري بنجاح.")
+
+    with cp_tab2:
+      st.subheader("هوية المؤسسة وتوثيق الكادر:")
+      st.session_state.cfg_clinic_name = st.text_input(
+          "المسمى الرسمي للمنظومة / المركز في الترويسة والتقارير:",
+          value=st.session_state.cfg_clinic_name,
+      )
+      therapists_text = st.text_area(
+          "قائمة الأخصائيين المعتمدين (اكتبي كل اسم في سطر مستقل):",
+          value="\n".join(st.session_state.cfg_therapists),
+          height=130,
+      )
+      st.session_state.cfg_therapists = [
+          t.strip() for t in therapists_text.split("\n") if t.strip()
+      ]
+      st.caption(
+          "تظهر هذه الأسماء في قائمة اختيار الأخصائي المنفذ داخل ورقة جمع البيانات"
+          " DTT."
+      )
+
+    with cp_tab3:
+      st.subheader("تحرير القاموس السريري للأهداف السلوكية:")
+      selected_dom_edit = st.selectbox(
+          "اختاري المجال لتعديل صياغة هدفه القياسي:",
+          list(st.session_state.cfg_objectives.keys()),
+      )
+      updated_obj = st.text_area(
+          f"صياغة الهدف القياسي لمجال ({selected_dom_edit}):",
+          value=st.session_state.cfg_objectives[selected_dom_edit],
+          height=120,
+      )
+      if st.button("◈ حفظ صياغة الهدف"):
+        st.session_state.cfg_objectives[selected_dom_edit] = updated_obj
+        st.success(f"تم تحديث الهدف القياسي لمجال {selected_dom_edit} بنجاح.")
+
+    with cp_tab4:
+      st.subheader("لوحة التدقيق الإشرافي المجمّعة (Bulk Case Audit):")
+      st.info(
+          "ارفعي عدة ملفات حالات (.json) دفعة واحدة لاستخراج جدول إشرافي شامل"
+          " وتصديره إلى Excel."
+      )
+      multi_files = st.file_uploader(
+          "اختاري ملفات الحالات المحفوظة:",
+          type=["json"],
+          accept_multiple_files=True,
+      )
+      if multi_files:
+        audit_rows = []
+        for f in multi_files:
+          try:
+            d = json.load(f)
+            sc_sum = sum(d.get("scores", {}).values())
+            pre_sum = sum(d.get("pre_scores", {}).values())
+            c_age = d.get("chrono_age", 0)
+            d_age = calc_dev_age(sc_sum)
+            audit_rows.append({
+                "رقم الملف": d.get("case_id", "-"),
+                "رمز الحالة": d.get("child_code", "-"),
+                "تاريخ التقييم": d.get("date_saved", "-"),
+                "العمر الزمني": c_age,
+                "العمر التطوري": d_age,
+                "الفجوة (شهور)": max(0, c_age - d_age),
+                "الرصيد القبلي": pre_sum,
+                "الرصيد الحالي": sc_sum,
+                "صافي التحسن": round(sc_sum - pre_sum, 1),
+                "عبء العوائق": sum(d.get("barriers", {}).values()),
+            })
+          except Exception:
+            pass
+        if audit_rows:
+          df_audit = pd.DataFrame(audit_rows)
+          st.table(df_audit)
+          audit_buf = io.BytesIO()
+          with pd.ExcelWriter(audit_buf, engine="openpyxl") as writer:
+            df_audit.to_excel(
+                writer, index=False, sheet_name="Supervisory_Audit"
+            )
+          st.download_button(
+              "📥 تصدير التقرير الإشرافي الشامل (Excel)",
+              data=audit_buf.getvalue(),
+              file_name=f"Puzzle_Supervisory_Audit_{today_str}.xlsx",
+              use_container_width=True,
+          )
+
+# =========================================================
 # الوحدة 1: تقييم VB-MAPP الشامل (16 مجالاً)
 # =========================================================
-if active == "تقييم VB-MAPP الشامل":
+elif active == "تقييم VB-MAPP الشامل":
   tab1, tab2, tab3 = st.tabs([
       "المجالات الأساسية (1-6)",
       "الاجتماعية واللفظية (7-11)",
@@ -677,41 +840,41 @@ if active == "تقييم VB-MAPP الشامل":
   plt.close("all")
   fig, ax = plt.subplots(figsize=(9, 6))
   fig.patch.set_facecolor("#FFFFFF")
-  ax.set_facecolor("#F8FAFC")
+  ax.set_facecolor("#FAF8F5")
   labels = list(st.session_state.scores.keys())[::-1]
   vals = [st.session_state.scores[k] for k in labels]
-  ax.barh(labels, vals, color="#0B253A", height=0.62)
-  ax.axvline(5, color="#B48A3E", linestyle="--", linewidth=1.2, label="Level 1 (5)")
-  ax.axvline(10, color="#0E7490", linestyle="--", linewidth=1.2, label="Level 2 (10)")
-  ax.axvline(15, color="#475569", linestyle="-.", linewidth=1.2, label="Level 3 (15)")
+  ax.barh(labels, vals, color="#2C3E35", height=0.62)
+  ax.axvline(5, color="#B85D3B", linestyle="--", linewidth=1.2, label="Level 1 (5)")
+  ax.axvline(10, color="#5E7A6B", linestyle="--", linewidth=1.2, label="Level 2 (10)")
+  ax.axvline(15, color="#8C6D46", linestyle="-.", linewidth=1.2, label="Level 3 (15)")
   ax.set_xlim(0, 16.5)
   ax.spines["top"].set_visible(False)
   ax.spines["right"].set_visible(False)
-  ax.spines["left"].set_color("#CBD5E1")
-  ax.spines["bottom"].set_color("#CBD5E1")
-  ax.tick_params(colors="#1E293B", labelsize=9.5)
+  ax.spines["left"].set_color("#DCD5C9")
+  ax.spines["bottom"].set_color("#DCD5C9")
+  ax.tick_params(colors="#2C3E35", labelsize=9.5)
   ax.set_title(
       f"Puzzle Clinical Engine | Case {case_id} VB-MAPP Profile ({today_str})",
-      color="#0B253A",
+      color="#2C3E35",
       fontweight="bold",
       pad=12,
   )
-  ax.legend(loc="lower right", facecolor="#FFFFFF", edgecolor="#CBD5E1")
+  ax.legend(loc="lower right", facecolor="#FFFFFF", edgecolor="#DCD5C9")
   st.pyplot(fig)
 
   findings = get_clinical_findings()
   st.markdown(
-      "<h4 style='color:#0B253A; font-weight:800; text-align:right; margin-top:14px;'>الاستنتاج الإكلينيكي وتحديد الأولويات:</h4>",
+      "<h4 style='color:#2C3E35; font-weight:800; text-align:right; margin-top:14px;'>الاستنتاج الإكلينيكي وتحديد الأولويات:</h4>",
       unsafe_allow_html=True,
   )
   for f in findings:
     st.markdown(
-        f"<div dir='rtl' style='background:#FFFFFF; border:1px solid #CBD5E1; border-right:4px solid #B48A3E; padding:13px 15px; border-radius:10px; margin-bottom:9px; color:#0F172A; font-size:14px; line-height:1.6;'>{f}</div>",
+        f"<div dir='rtl' style='background:#FFFFFF; border:1px solid #DCD5C9; border-right:4px solid #B85D3B; padding:13px 15px; border-radius:10px; margin-bottom:9px; color:#222624; font-size:14px; line-height:1.6;'>{f}</div>",
         unsafe_allow_html=True,
     )
 
   doc = init_official_doc(
-      f"منظومة بازل | تقرير التقييم السريري الشامل (VB-MAPP) - ملف {case_id}"
+      f"{st.session_state.cfg_clinic_name} | تقرير التقييم السريري الشامل - ملف {case_id}"
   )
   doc.add_paragraph(
       f"تاريخ التقرير: {today_str} | رمز الحالة: {child_code} | العمر الزمني:"
@@ -730,8 +893,8 @@ if active == "تقييم VB-MAPP الشامل":
     doc.add_paragraph(f"{k}: {v}", style="List Bullet")
   doc.add_paragraph("\n---")
   doc.add_paragraph(
-      "صادر عن منظومة بازل للاستدلال السلوكي وتخطيط برامج التدخل الإكلينيكي | إشراف:"
-      " غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)."
+      f"صادر عن {st.session_state.cfg_clinic_name} | إشراف: غادة فيصل – محلل"
+      " سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)."
   )
   buf = io.BytesIO()
   doc.save(buf)
@@ -818,7 +981,7 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
   plt.close("all")
   fig_cmp, ax_cmp = plt.subplots(figsize=(9, 7))
   fig_cmp.patch.set_facecolor("#FFFFFF")
-  ax_cmp.set_facecolor("#F8FAFC")
+  ax_cmp.set_facecolor("#FAF8F5")
   domains_list = list(st.session_state.scores.keys())[::-1]
   y_pos = np.arange(len(domains_list))
   pre_vals = [st.session_state.pre_scores[k] for k in domains_list]
@@ -828,14 +991,14 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
       y_pos - 0.18,
       pre_vals,
       height=0.36,
-      color="#94A3B8",
+      color="#B8B0A4",
       label="Pre-Assessment (القبلي)",
   )
   ax_cmp.barh(
       y_pos + 0.18,
       post_vals,
       height=0.36,
-      color="#0B253A",
+      color="#2C3E35",
       label="Post-Assessment (البعدي)",
   )
   ax_cmp.set_yticks(y_pos)
@@ -845,15 +1008,15 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
   ax_cmp.spines["right"].set_visible(False)
   ax_cmp.set_title(
       f"Puzzle Clinical Engine | Case {case_id} Pre vs. Post ({today_str})",
-      color="#0B253A",
+      color="#2C3E35",
       fontweight="bold",
   )
-  ax_cmp.legend(loc="lower right", facecolor="#FFFFFF", edgecolor="#CBD5E1")
+  ax_cmp.legend(loc="lower right", facecolor="#FFFFFF", edgecolor="#DCD5C9")
   ax_cmp.grid(axis="x", linestyle=":", alpha=0.6)
   st.pyplot(fig_cmp)
 
   doc_cmp = init_official_doc(
-      f"منظومة بازل | تقرير قياس الأثر والمقارنة القبلية والبعدية - ملف {case_id}"
+      f"{st.session_state.cfg_clinic_name} | تقرير المقارنة القبلية والبعدية - ملف {case_id}"
   )
   doc_cmp.add_paragraph(
       f"التاريخ: {today_str} | رمز الحالة: {child_code} | العمر الزمني:"
@@ -877,8 +1040,8 @@ elif active == "المقارنة القبلية والبعدية (Pre/Post)":
         style="List Bullet",
     )
   doc_cmp.add_paragraph(
-      "\nصادر عن منظومة بازل | إشراف: غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169"
-      " | QASP-S #14574)."
+      f"\nصادر عن {st.session_state.cfg_clinic_name} | إشراف: غادة فيصل – محلل"
+      " سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)."
   )
   cmp_buf = io.BytesIO()
   doc_cmp.save(cmp_buf)
@@ -923,30 +1086,38 @@ elif active == "خطة التدخل الفردية ITP":
         for k in intermediate_keys
         if st.session_state.scores[k] < 8.0
     ]
-  if total_milestones >= 75 and len(candidates) < 5:
+  if (
+      total_milestones >= st.session_state.cfg_academic_gate
+      and len(candidates) < 5
+  ):
     candidates += [(k, st.session_state.scores[k]) for k in academic_keys]
 
   priority_domains = sorted(candidates, key=lambda x: x[1])[:5]
 
   itp_rows = []
+  criterion_suffix = (
+      f" بمعيار إتقان {st.session_state.cfg_mastery_pct}% عبر"
+      f" {st.session_state.cfg_mastery_sessions} جلسات متتالية لضمان التعميم."
+  )
   for dom, sc in priority_domains:
-    obj_text = DOMAIN_OBJECTIVES.get(dom, "")
+    base_obj = st.session_state.cfg_objectives.get(dom, "")
     itp_rows.append({
         "المجال المستهدف": dom,
         "الرصيد الحالي": sc,
-        "الهدف السلوكي القابل للقياس (SMART)": obj_text,
+        "الهدف السلوكي القابل للقياس (SMART)": base_obj + criterion_suffix,
     })
 
   st.table(pd.DataFrame(itp_rows))
 
-  if total_milestones < 75:
+  if total_milestones < st.session_state.cfg_academic_gate:
     st.caption(
         "ملاحظة سريرية: تم تأجيل أهداف القراءة والكتابة والرياضيات تلقائياً"
-        " لعدم استيفاء الطفل متطلبات الجاهزية التواصلية واللغوية."
+        " لعدم استيفاء الطفل متطلبات الجاهزية التواصلية واللغوية"
+        f" ({st.session_state.cfg_academic_gate} نقطة)."
     )
 
   doc_itp = init_official_doc(
-      f"منظومة بازل | خطة التدخل الفردية (ITP) - ملف {case_id} ({today_str})"
+      f"{st.session_state.cfg_clinic_name} | خطة التدخل الفردية (ITP) - ملف {case_id} ({today_str})"
   )
   for r in itp_rows:
     doc_itp.add_heading(
@@ -954,8 +1125,8 @@ elif active == "خطة التدخل الفردية ITP":
     )
     doc_itp.add_paragraph(r["الهدف السلوكي القابل للقياس (SMART)"])
   doc_itp.add_paragraph(
-      "\nصادر عن منظومة بازل | إشراف: غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169"
-      " | QASP-S #14574)."
+      f"\nصادر عن {st.session_state.cfg_clinic_name} | إشراف: غادة فيصل – محلل"
+      " سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)."
   )
   buf_itp = io.BytesIO()
   doc_itp.save(buf_itp)
@@ -1068,6 +1239,9 @@ elif active == "تحليل العوائق الـ 24":
 # الوحدة 6: ورقة جمع البيانات الرقمية أثناء الجلسة (DTT)
 # =========================================================
 elif active == "ورقة جمع البيانات DTT":
+  therapist_name = st.selectbox(
+      "الأخصائي المنفذ للجلسة:", st.session_state.cfg_therapists
+  )
   target_skill = st.text_input(
       "الهدف التدريبي في الجلسة", value="الطلب الوظيفي (Mand) لـ 5 معززات"
   )
@@ -1091,10 +1265,11 @@ elif active == "ورقة جمع البيانات DTT":
   if total_t > 0:
     ind_count = st.session_state.trials.count("+")
     mastery_pct = round((ind_count / total_t) * 100, 1)
+    target_gate = st.session_state.cfg_mastery_pct
 
     m1, m2 = st.columns(2)
     m1.metric("إجمالي المحاولات", total_t)
-    m2.metric("نسبة الاستقلالية", f"{mastery_pct}% (المعيار ≥80%)")
+    m2.metric("نسبة الاستقلالية", f"{mastery_pct}% (المعيار ≥{target_gate}%)")
     st.write("سجل المحاولات:", " | ".join(st.session_state.trials))
 
     dtt_buf = io.BytesIO()
@@ -1102,6 +1277,7 @@ elif active == "ورقة جمع البيانات DTT":
         "رقم المحاولة": list(range(1, total_t + 1)),
         "الاستجابة": st.session_state.trials,
         "الهدف": [target_skill] * total_t,
+        "الأخصائي": [therapist_name] * total_t,
         "التاريخ": [today_str] * total_t,
         "رقم الملف": [case_id] * total_t,
     })
