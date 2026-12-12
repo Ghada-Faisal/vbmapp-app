@@ -493,7 +493,7 @@ border_side = "border-right" if is_ar else "border-left"
 def tr(ar_text, en_text):
   return ar_text if is_ar else en_text
 
-# 2. CSS الديناميكي ثنائي الاتجاه + إبقاء الأزرار أفقية وإزالة خلفية الشعار
+# 2. CSS متجاوب بالكامل (Mobile-First Responsive + Tablet + Desktop)
 p_col = st.session_state.cfg_primary_color
 a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
@@ -509,12 +509,22 @@ st.markdown(
     to {{ opacity: 1; transform: translateY(0); }}
 }}
 
+/* ضبط عام لمنع أي تجاوز أفقي أو قصّ للشاشة على الهواتف */
 html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{
     direction: {dir_css} !important;
     text-align: {align_css} !important;
     font-family: 'Cairo', 'Inter', sans-serif !important;
     background-color: #FFFFFF !important;
     color: {p_col} !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+}}
+
+.block-container {{
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    padding-top: 1.2rem !important;
+    max-width: 760px !important;
 }}
 
 #MainMenu, footer, header {{visibility: hidden;}}
@@ -524,6 +534,7 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {{
     text-align: {align_css} !important;
     font-family: 'Cairo', 'Inter', sans-serif !important;
     color: {p_col} !important;
+    word-wrap: break-word !important;
 }}
 
 [data-baseweb="select"], [data-baseweb="select"] > div, [data-baseweb="popover"],
@@ -538,63 +549,77 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     border: 1px solid #E2E6F0 !important;
 }}
 
-/* إجبار صفوف الأزرار المزدوجة على البقاء أفقية جنباً إلى جنب على الهاتف */
-[data-testid="stHorizontalBlock"] {{
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    gap: 8px !important;
-    align-items: stretch !important;
-}}
-[data-testid="stHorizontalBlock"] > [data-testid="column"] {{
-    min-width: 0 !important;
-    flex: 1 1 0% !important;
+/* التجاوب الذكي للأعمدة على الشاشات الصغيرة والمتوسطة */
+@media (max-width: 640px) {{
+    [data-testid="stHorizontalBlock"] {{
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }}
+    [data-testid="stHorizontalBlock"] > [data-testid="column"] {{
+        min-width: 47% !important;
+        flex: 1 1 47% !important;
+    }}
+    /* الحقول النصية والبطاقات الكبيرة تأخذ العرض الكامل على الهاتف لمنع القصّ */
+    [data-testid="stHorizontalBlock"]:has(input),
+    [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) {{
+        flex-direction: column !important;
+    }}
+    [data-testid="stHorizontalBlock"]:has(input) > [data-testid="column"],
+    [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) > [data-testid="column"] {{
+        width: 100% !important;
+        min-width: 100% !important;
+        flex: 1 1 100% !important;
+    }}
 }}
 
 /* الشريط العلوي المؤسسي */
 .top-navbar {{
     background-color: {p_col};
     color: #FFFFFF;
-    padding: 13px 18px;
+    padding: 12px 16px;
     border-radius: 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 10px;
     box-shadow: 0 4px 14px rgba(27, 42, 74, 0.14);
+    width: 100%;
+    box-sizing: border-box;
 }}
 .top-navbar-brand {{
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 800;
     color: #FFFFFF !important;
 }}
 .top-navbar-sub {{
-    font-size: 11px;
+    font-size: 10.5px;
     color: #CBD5E1 !important;
     font-weight: 600;
 }}
 
-/* بطاقة الشعار الدائرية الدافئة مع إزالة الخلفية الرمادية للشعار */
+/* بطاقة الشعار الدائرية الدافئة */
 .editorial-hero-card {{
     background: radial-gradient(circle at center, #FFFFFF 0%, {bg_col} 100%);
     border: 1px solid #EAE6DF;
     border-radius: 18px;
-    padding: 22px 16px 18px 16px;
+    padding: 20px 14px 16px 14px;
     text-align: center !important;
     margin-bottom: 14px;
     animation: editorialFade 0.35s ease-out;
+    width: 100%;
+    box-sizing: border-box;
 }}
 .circular-logo-ring {{
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 142px;
-    height: 142px;
+    width: 128px;
+    height: 128px;
     border-radius: 50%;
     background-color: #FFFFFF;
     border: 2px solid {p_col};
-    box-shadow: 0 0 0 6px rgba(232, 122, 93, 0.14), 0 10px 24px rgba(27, 42, 74, 0.08);
-    padding: 14px;
+    box-shadow: 0 0 0 5px rgba(232, 122, 93, 0.14), 0 8px 20px rgba(27, 42, 74, 0.08);
+    padding: 12px;
     margin-bottom: 12px;
     overflow: hidden;
 }}
@@ -610,15 +635,15 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     display: inline-block;
     background-color: #EEF1F8;
     color: #3B4D80 !important;
-    padding: 4px 14px;
+    padding: 4px 12px;
     border-radius: 50px;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
     margin-bottom: 8px;
 }}
 
 .editorial-main-title {{
-    font-size: 24px;
+    font-size: clamp(19px, 5vw, 25px);
     font-weight: 800;
     color: {p_col} !important;
     line-height: 1.35;
@@ -627,11 +652,12 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
 }}
 
 .breadcrumb-bar {{
-    font-size: 12.5px;
+    font-size: 12px;
     color: #64748B;
     padding: 6px 4px;
     margin-bottom: 10px;
     border-bottom: 1px solid #F1F5F9;
+    word-wrap: break-word;
 }}
 .breadcrumb-bar span {{
     color: {p_col};
@@ -641,21 +667,23 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
 .author-meta-row {{
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     background-color: {bg_col};
     border: 1px solid #EAE6DF;
     border-radius: 14px;
-    padding: 10px 14px;
+    padding: 10px 12px;
     margin-bottom: 14px;
+    width: 100%;
+    box-sizing: border-box;
 }}
 .author-avatar {{
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     background-color: #FFFFFF;
     color: {p_col};
     font-weight: 800;
-    font-size: 12px;
+    font-size: 11px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -686,11 +714,11 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     background-color: {bg_col};
     border: 1px solid #E6E2DA;
     {border_side}: 4px solid {a_col};
-    padding: 13px 16px;
+    padding: 12px 14px;
     border-radius: 12px;
     margin-bottom: 14px;
-    font-size: 13.5px;
-    line-height: 1.7;
+    font-size: 13px;
+    line-height: 1.65;
     color: {p_col};
 }}
 
@@ -698,9 +726,9 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     background-color: #EEF1F8;
     color: {p_col};
     {border_side}: 4px solid {a_col};
-    padding: 8px 16px;
+    padding: 8px 14px;
     border-radius: 10px;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 800;
     margin: 16px 0 10px 0;
 }}
@@ -719,24 +747,26 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
 }}
 
 div.stButton > button {{
-    width: 100%;
+    width: 100% !important;
     border-radius: 12px !important;
     border: 1px solid #DCE2EE !important;
     background-color: #FFFFFF !important;
     color: {p_col} !important;
-    padding: 9px 6px !important;
+    padding: 10px 10px !important;
     font-size: 12.5px !important;
     font-weight: 700 !important;
     transition: all 0.18s ease !important;
     box-shadow: 0 2px 6px rgba(27, 42, 74, 0.03) !important;
-    min-height: 44px !important;
-    line-height: 1.35 !important;
+    min-height: 46px !important;
+    height: auto !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    line-height: 1.45 !important;
 }}
 div.stButton > button:hover {{
     border-color: {p_col} !important;
     background-color: {hov_col} !important;
     color: {p_col} !important;
-    transform: translateY(-1px);
 }}
 div.stButton > button:active,
 div.stButton > button:focus,
@@ -748,6 +778,7 @@ div.stButton > button:focus:not(:active) {{
 }}
 div.stButton > button p, div.stButton > button span, div.stButton > button div {{
     color: {p_col} !important;
+    white-space: normal !important;
 }}
 
 div.stDownloadButton > button {{
@@ -756,8 +787,10 @@ div.stDownloadButton > button {{
     border: none !important;
     border-radius: 12px !important;
     font-weight: 700 !important;
-    font-size: 14px !important;
-    padding: 13px 18px !important;
+    font-size: 13.5px !important;
+    padding: 12px 16px !important;
+    white-space: normal !important;
+    height: auto !important;
 }}
 div.stDownloadButton > button p, div.stDownloadButton > button span {{
     color: #FFFFFF !important;
@@ -767,7 +800,7 @@ div.stDownloadButton > button p, div.stDownloadButton > button span {{
     background-color: {bg_col} !important;
     border: 1px solid #EAE6DF !important;
     border-top: 3px solid {a_col} !important;
-    padding: 10px 8px !important;
+    padding: 10px 10px !important;
     border-radius: 12px !important;
 }}
 [data-testid="stMetricLabel"] p {{
@@ -776,18 +809,18 @@ div.stDownloadButton > button p, div.stDownloadButton > button span {{
 [data-testid="stMetricValue"] {{
     color: {p_col} !important;
     font-weight: 800 !important;
-    font-size: 19px !important;
+    font-size: 18px !important;
 }}
 
 .clinical-card {{
     background: #FFFFFF;
     border: 1px solid #E2E6F0;
     {border_side}: 4px solid {a_col};
-    padding: 14px 16px;
+    padding: 12px 14px;
     border-radius: 12px;
     margin-bottom: 10px;
     color: {p_col};
-    font-size: 13.5px;
+    font-size: 13px;
     line-height: 1.65;
 }}
 
@@ -795,19 +828,19 @@ div.stDownloadButton > button p, div.stDownloadButton > button span {{
 .lvl-header-2 {{ background-color: #EEF1F8; color: #1B2A4A; border: 1px solid #CFD8EB; padding: 7px; border-radius: 8px; font-weight: 800; text-align: center; margin: 8px 0; }}
 .lvl-header-3 {{ background-color: #E6F0EC; color: #1D4A3A; border: 1px solid #C2DDD3; padding: 7px; border-radius: 8px; font-weight: 800; text-align: center; margin: 8px 0; }}
 
-[data-baseweb="tab-list"] {{ direction: {dir_css} !important; gap: 6px; border-bottom: 1px solid #E2E6F0 !important; }}
-button[data-baseweb="tab"] {{ font-family: 'Cairo', 'Inter', sans-serif !important; font-weight: 700 !important; font-size: 12.5px !important; color: #64748B !important; }}
+[data-baseweb="tab-list"] {{ direction: {dir_css} !important; gap: 6px; border-bottom: 1px solid #E2E6F0 !important; flex-wrap: wrap !important; }}
+button[data-baseweb="tab"] {{ font-family: 'Cairo', 'Inter', sans-serif !important; font-weight: 700 !important; font-size: 12px !important; color: #64748B !important; }}
 button[data-baseweb="tab"][aria-selected="true"] {{ color: {p_col} !important; }}
 [data-baseweb="tab-highlight"] {{ background-color: {a_col} !important; height: 3px !important; }}
 
-[data-testid="stTable"] {{ direction: {dir_css} !important; background-color: #FFFFFF !important; border-radius: 12px; border: 1px solid #E2E6F0 !important; }}
-th, td {{ text-align: {align_css} !important; font-family: 'Cairo', 'Inter', sans-serif !important; font-size: 13px !important; }}
+[data-testid="stTable"] {{ direction: {dir_css} !important; background-color: #FFFFFF !important; border-radius: 12px; border: 1px solid #E2E6F0 !important; overflow-x: auto !important; }}
+th, td {{ text-align: {align_css} !important; font-family: 'Cairo', 'Inter', sans-serif !important; font-size: 12.5px !important; }}
 </style>
 """,
     unsafe_allow_html=True,
 )
 
-# 3. الشريط العلوي المؤسسي + صف أفقي لزر القائمة الرئيسية وزر اللغة
+# 3. الشريط العلوي المؤسسي + صف أفقي متجاوب للقائمة الرئيسية واللغة
 st.markdown(
     """
     <div class='top-navbar'>
@@ -815,16 +848,15 @@ st.markdown(
             <div class='top-navbar-brand'>بازل | Puzzle</div>
             <div class='top-navbar-sub'>Clinical Behavioral Intelligence</div>
         </div>
-        <div style='font-size:11.5px; color:#F5B7A6; font-weight:700;'>● ABA / VB-MAPP</div>
+        <div style='font-size:11px; color:#F5B7A6; font-weight:700;'>● ABA / VB-MAPP</div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-# صف أفقي موحد لزر القائمة الرئيسية وزر تبديل اللغة
-bar_c1, bar_c2 = st.columns([1, 1])
+bar_c1, bar_c2 = st.columns(2)
 with bar_c1:
-  menu_label = tr("✕ إغلاق القائمة", "✕ Close Menu") if st.session_state.menu_drawer_open else tr("☰ القائمة الرئيسية", "☰ Main Menu")
+  menu_label = tr("✕ إغلاق", "✕ Close") if st.session_state.menu_drawer_open else tr("☰ القائمة الرئيسية", "☰ Main Menu")
   if st.button(menu_label, key="toggle_main_drawer"):
     st.session_state.menu_drawer_open = not st.session_state.menu_drawer_open
     st.rerun()
@@ -839,40 +871,32 @@ if st.session_state.menu_drawer_open:
   st.markdown("<div class='drawer-panel'>", unsafe_allow_html=True)
   drawer_heading = tr("☰ القائمة الرئيسية السريعة لمنظومة بازل", "☰ Puzzle Quick Navigation Menu")
   st.markdown(
-      f"<div style='font-weight:800; font-size:15px; color:{p_col}; margin-bottom:10px;'>{drawer_heading}</div>",
+      f"<div style='font-weight:800; font-size:14.5px; color:{p_col}; margin-bottom:10px;'>{drawer_heading}</div>",
       unsafe_allow_html=True,
   )
-  d_col1, d_col2 = st.columns(2)
-  with d_col1:
-    if st.button(tr("⌂ الصفحة الرئيسية والشعار", "⌂ Home & Overview"), key="drw_home"):
-      st.session_state.selected_tool = "home"
+  if st.button(tr("⌂ الصفحة الرئيسية والشعار", "⌂ Home & Overview"), key="drw_home"):
+    st.session_state.selected_tool = "home"
+    st.session_state.menu_drawer_open = False
+    st.rerun()
+  for m in [mod for mod in ALL_MODULES_META if st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
+    m_title = m["title_ar"] if is_ar else m["title_en"]
+    icon_ch = "◈" if m["stage"] == "eval" else "❖"
+    if st.button(f"{icon_ch} {m_title}", key=f"drw_{m['id']}"):
+      st.session_state.selected_tool = m["id"]
       st.session_state.menu_drawer_open = False
       st.rerun()
-    for m in [mod for mod in ALL_MODULES_META if mod["stage"] == "eval" and st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
-      m_title = m["title_ar"] if is_ar else m["title_en"]
-      if st.button(f"◈ {m_title}", key=f"drw_{m['id']}"):
-        st.session_state.selected_tool = m["id"]
-        st.session_state.menu_drawer_open = False
-        st.rerun()
-  with d_col2:
-    for m in [mod for mod in ALL_MODULES_META if mod["stage"] == "train" and st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
-      m_title = m["title_ar"] if is_ar else m["title_en"]
-      if st.button(f"❖ {m_title}", key=f"drw_{m['id']}"):
-        st.session_state.selected_tool = m["id"]
-        st.session_state.menu_drawer_open = False
-        st.rerun()
-    if st.button(tr("⚙ لوحة التحكم وسجل الأسماء السري", "⚙ Supervisory Control Panel"), key="drw_admin"):
-      st.session_state.selected_tool = "admin"
-      st.session_state.menu_drawer_open = False
-      st.rerun()
+  if st.button(tr("⚙ لوحة التحكم وسجل الأسماء السري", "⚙ Supervisory Control Panel"), key="drw_admin"):
+    st.session_state.selected_tool = "admin"
+    st.session_state.menu_drawer_open = False
+    st.rerun()
   st.markdown("</div>", unsafe_allow_html=True)
 
 active = st.session_state.selected_tool
 today_str = datetime.date.today().strftime("%Y-%m-%d")
 
-# بطاقة الشعار الدائرية في الرئيسية (بدون خلفية رمادية)
+# بطاقة الشعار الدائرية في الرئيسية
 if active == "home":
-  logo_img_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle Logo">' if logo_b64 else '<span style="font-size:32px; font-weight:800;">بازل</span>'
+  logo_img_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle Logo">' if logo_b64 else '<span style="font-size:30px; font-weight:800;">بازل</span>'
   cat_text = tr("تحليل السلوك التطبيقي • التقييم والتدخل الإكلينيكي", "Applied Behavior Analysis • Clinical Assessment & Intervention")
   clinic_title = tr(st.session_state.cfg_clinic_name_ar, st.session_state.cfg_clinic_name_en)
   st.markdown(
@@ -903,7 +927,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# بطاقة المشرف بشعار بازل الدائري المصغر (بدون خلفية رمادية)
+# بطاقة المشرف بشعار بازل الدائري المصغر
 mini_logo_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle">' if logo_b64 else 'بازل'
 supervisor_line = tr(
     "إشراف إكلينيكي: غادة فيصل • محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)",
@@ -915,7 +939,7 @@ st.markdown(
     f"""
     <div class='author-meta-row'>
         <div class='author-avatar'>{mini_logo_tag}</div>
-        <div style='font-size:12px; line-height:1.5;'>
+        <div style='font-size:11.5px; line-height:1.5;'>
             <div style='font-weight:800; color:{p_col};'>{supervisor_line}</div>
             <div style='color:#64748B;'>{date_lbl} {today_str} • {round_lbl} {st.session_state.eval_round}</div>
         </div>
@@ -924,9 +948,9 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# 5. شريط تعريف الحالة الذكي (يربط الكود بالسجل السري مع حماية الاسم)
+# 5. شريط تعريف الحالة المتجاوب
 registered_codes = list(st.session_state.student_registry.keys())
-col_sel, col_id = st.columns([1.2, 1])
+col_sel, col_id = st.columns(2)
 with col_sel:
   chosen_reg = st.selectbox(tr("ملف مسجّل", "Registered Case"), [tr("-- ملف جديد / حر --", "-- New / Custom Case --")] + registered_codes, key="reg_selector")
   if chosen_reg in registered_codes and chosen_reg != st.session_state.case_id:
@@ -937,7 +961,7 @@ with col_sel:
 with col_id:
   st.session_state.case_id = st.text_input(tr("كود الطالب (المشفّر)", "Encrypted Case ID"), value=st.session_state.case_id)
 
-col_age, col_rnd = st.columns([1, 1.4])
+col_age, col_rnd = st.columns(2)
 with col_age:
   st.session_state.chrono_age = st.number_input(tr("العمر (شهور)", "Age (Months)"), 1, 240, st.session_state.chrono_age)
 with col_rnd:
@@ -961,19 +985,19 @@ if reg_info:
   st.session_state.child_code = reg_info["initials"]
   if st.session_state.admin_unlocked:
     display_identity = f"{reg_info['full_name']} ({case_id})"
-    privacy_status = tr("🔓 وضع المشرفة نشط: الاسم الحقيقي مرئي لكِ فقط", "🔓 Supervisor Mode: Real name visible to you only")
+    privacy_status = tr("🔓 وضع المشرفة نشط", "🔓 Supervisor Mode")
   else:
     display_identity = f"[{case_id}] • {reg_info['initials']}"
-    privacy_status = tr("🔒 حماية الخصوصية نشطة", "🔒 Confidentiality Shield Active")
+    privacy_status = tr("🔒 خصوصية محمية", "🔒 Shield Active")
 else:
   display_identity = f"[{case_id}] • {st.session_state.child_code}"
-  privacy_status = tr("🔒 وضع الخصوصية نشط", "🔒 Confidentiality Shield Active")
+  privacy_status = tr("🔒 خصوصية محمية", "🔒 Shield Active")
 
 child_code = display_identity if (reg_info and st.session_state.admin_unlocked and st.session_state.reveal_real_name_in_reports) else f"{st.session_state.child_code} ({case_id})"
 
 active_case_lbl = tr("الملف النشط:", "Active Case:")
 st.markdown(
-    f"<div style='background:#EEF1F8; border-radius:10px; padding:8px 14px; font-size:12.5px; margin-bottom:14px; display:flex; justify-content:space-between;'><span><strong>{active_case_lbl}</strong> {display_identity}</span><span>{privacy_status}</span></div>",
+    f"<div style='background:#EEF1F8; border-radius:10px; padding:8px 12px; font-size:12px; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between;'><span><strong>{active_case_lbl}</strong> {display_identity}</span><span>{privacy_status}</span></div>",
     unsafe_allow_html=True,
 )
 
@@ -988,7 +1012,7 @@ def render_nav_bar(key_suffix="top"):
   if active in ACTIVE_PAGES_SEQUENCE and active != "home":
     curr_idx = ACTIVE_PAGES_SEQUENCE.index(active)
     total_pages = len(ACTIVE_PAGES_SEQUENCE) - 1
-    n1, n2, n3, n4 = st.columns([1.4, 1.0, 1.3, 1.0])
+    n1, n2, n3, n4 = st.columns([1.3, 1.0, 1.2, 1.0])
     with n1:
       if st.button(tr("→ الرئيسية", "← Home"), key=f"home_{key_suffix}"):
         st.session_state.selected_tool = "home"
@@ -1089,14 +1113,16 @@ def init_official_doc(title_text):
   return doc
 
 # =========================================================
-# الصفحة الرئيسية (المؤشرات + الوحدات المنظمة)
+# الصفحة الرئيسية (المؤشرات + الوحدات المنظمة بوضوح كامل دون قصّ)
 # =========================================================
 if active == "home":
-  m_top1, m_top2, m_top3, m_top4 = st.columns(4)
-  m_top1.metric(tr("المعالم", "Milestones"), f"{total_milestones}/170")
-  m_top2.metric(tr("العوائق", "Barriers"), f"{total_barriers}/96")
-  m_top3.metric(tr("الانتقالية", "Transition"), f"{total_transition}/90")
-  m_top4.metric(tr("العمر التطوري", "Dev. Age"), f"{dev_age} {tr('ش', 'm')}")
+  m_top1, m_top2 = st.columns(2)
+  m_top1.metric(tr("المعالم النمائية", "Milestones"), f"{total_milestones} / 170")
+  m_top2.metric(tr("عوائق التعلم", "Barriers"), f"{total_barriers} / 96")
+
+  m_top3, m_top4 = st.columns(2)
+  m_top3.metric(tr("الجاهزية الانتقالية", "Transition"), f"{total_transition} / 90")
+  m_top4.metric(tr("العمر التطوري", "Est. Dev. Age"), f"{dev_age} {tr('شهراً', 'mos')}")
 
   eval_mods = [m for m in ALL_MODULES_META if m["stage"] == "eval" and st.session_state.cfg_enabled_modules.get(m["id"], True)]
   train_mods = [m for m in ALL_MODULES_META if m["stage"] == "train" and st.session_state.cfg_enabled_modules.get(m["id"], True)]
@@ -1104,32 +1130,22 @@ if active == "home":
   if eval_mods:
     sec1_lbl = tr("المرحلة الأولى: منظومة التقييمات الإكلينيكية وتحديد المعززات", "Phase 1: Clinical Assessments & Preference Evaluation (SPA)")
     st.markdown(f"<div class='section-header-pill'>{sec1_lbl}</div>", unsafe_allow_html=True)
-    for i in range(0, len(eval_mods), 2):
-      cols_e = st.columns(2)
-      for j in range(2):
-        if i + j < len(eval_mods):
-          mod = eval_mods[i + j]
-          with cols_e[j]:
-            t_lbl = mod["title_ar"] if is_ar else mod["title_en"]
-            s_lbl = mod["sub_ar"] if is_ar else mod["sub_en"]
-            if st.button(f"◈ {t_lbl}\n{s_lbl}", key=f"btn_{mod['id']}"):
-              st.session_state.selected_tool = mod["id"]
-              st.rerun()
+    for mod in eval_mods:
+      t_lbl = mod["title_ar"] if is_ar else mod["title_en"]
+      s_lbl = mod["sub_ar"] if is_ar else mod["sub_en"]
+      if st.button(f"◈ {t_lbl} — {s_lbl}", key=f"btn_{mod['id']}"):
+        st.session_state.selected_tool = mod["id"]
+        st.rerun()
 
   if train_mods:
     sec2_lbl = tr("المرحلة الثانية: برامج التدريب (DTT / DTI) والملحقات الرسمية", "Phase 2: DTT / DTI Training & Official Appendages")
     st.markdown(f"<div class='section-header-pill'>{sec2_lbl}</div>", unsafe_allow_html=True)
-    for i in range(0, len(train_mods), 2):
-      cols_t = st.columns(2)
-      for j in range(2):
-        if i + j < len(train_mods):
-          mod = train_mods[i + j]
-          with cols_t[j]:
-            t_lbl = mod["title_ar"] if is_ar else mod["title_en"]
-            s_lbl = mod["sub_ar"] if is_ar else mod["sub_en"]
-            if st.button(f"❖ {t_lbl}\n{s_lbl}", key=f"btn_{mod['id']}"):
-              st.session_state.selected_tool = mod["id"]
-              st.rerun()
+    for mod in train_mods:
+      t_lbl = mod["title_ar"] if is_ar else mod["title_en"]
+      s_lbl = mod["sub_ar"] if is_ar else mod["sub_en"]
+      if st.button(f"❖ {t_lbl} — {s_lbl}", key=f"btn_{mod['id']}"):
+        st.session_state.selected_tool = mod["id"]
+        st.rerun()
 
 else:
   render_nav_bar("top")
@@ -1824,7 +1840,7 @@ elif active == "mod_prepost":
   st.pyplot(fig_cmp)
 
 # =========================================================
-# 9. تقرير الأسرة وأرشفة الملف بصيغة Excel (.xlsx) فقط (بدون JSON)
+# 9. تقرير الأسرة وأرشفة الملف بصيغة Excel (.xlsx) فقط
 # =========================================================
 elif active == "mod_family_archive":
   strongest = sorted(st.session_state.scores.items(), key=lambda x: x[1], reverse=True)[:3]
