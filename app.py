@@ -494,7 +494,7 @@ border_side = "border-right" if is_ar else "border-left"
 def tr(ar_text, en_text):
   return ar_text if is_ar else en_text
 
-# 2. CSS الديناميكي ثنائي الاتجاه (RTL للعربية / LTR للإنجليزية)
+# 2. CSS الديناميكي ثنائي الاتجاه
 p_col = st.session_state.cfg_primary_color
 a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
@@ -814,10 +814,9 @@ with nav_menu:
 # القائمة الرئيسية المنبثقة
 if st.session_state.menu_drawer_open:
   st.markdown("<div class='drawer-panel'>", unsafe_allow_html=True)
+  drawer_heading = tr("☰ القائمة الرئيسية السريعة لمنظومة بازل", "☰ Puzzle Quick Navigation Menu")
   st.markdown(
-      f"<div style='font-weight:800; font-size:15px; color:{p_col}; margin-bottom:10px;'>"
-      + tr("☰ القائمة الرئيسية السريعة لمنظومة بازل", "☰ Puzzle Quick Navigation Menu")
-      + "</div>",
+      f"<div style='font-weight:800; font-size:15px; color:{p_col}; margin-bottom:10px;'>{drawer_heading}</div>",
       unsafe_allow_html=True,
   )
   d_col1, d_col2 = st.columns(2)
@@ -827,13 +826,15 @@ if st.session_state.menu_drawer_open:
       st.session_state.menu_drawer_open = False
       st.rerun()
     for m in [mod for mod in ALL_MODULES_META if mod["stage"] == "eval" and st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
-      if st.button(f"◈ {m['title_ar'] if is_ar else m['title_en']}", key=f"drw_{m['id']}"):
+      m_title = m["title_ar"] if is_ar else m["title_en"]
+      if st.button(f"◈ {m_title}", key=f"drw_{m['id']}"):
         st.session_state.selected_tool = m["id"]
         st.session_state.menu_drawer_open = False
         st.rerun()
   with d_col2:
     for m in [mod for mod in ALL_MODULES_META if mod["stage"] == "train" and st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
-      if st.button(f"❖ {m['title_ar'] if is_ar else m['title_en']}", key=f"drw_{m['id']}"):
+      m_title = m["title_ar"] if is_ar else m["title_en"]
+      if st.button(f"❖ {m_title}", key=f"drw_{m['id']}"):
         st.session_state.selected_tool = m["id"]
         st.session_state.menu_drawer_open = False
         st.rerun()
@@ -849,12 +850,14 @@ today_str = datetime.date.today().strftime("%Y-%m-%d")
 # بطاقة الشعار الدائرية في الرئيسية
 if active == "home":
   logo_img_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle Logo">' if logo_b64 else '<span style="font-size:32px; font-weight:800;">بازل</span>'
+  cat_text = tr("تحليل السلوك التطبيقي • التقييم والتدخل الإكلينيكي", "Applied Behavior Analysis • Clinical Assessment & Intervention")
+  clinic_title = tr(st.session_state.cfg_clinic_name_ar, st.session_state.cfg_clinic_name_en)
   st.markdown(
       f"""
       <div class='editorial-hero-card'>
           <div class='circular-logo-ring'>{logo_img_tag}</div>
-          <div><span class='category-pill'>{tr('تحليل السلوك التطبيقي • التقييم والتدخل الإكلينيكي', 'Applied Behavior Analysis • Clinical Assessment & Intervention')}</span></div>
-          <div class='editorial-main-title'>{tr(st.session_state.cfg_clinic_name_ar, st.session_state.cfg_clinic_name_en)}</div>
+          <div><span class='category-pill'>{cat_text}</span></div>
+          <div class='editorial-main-title'>{clinic_title}</div>
       </div>
       """,
       unsafe_allow_html=True,
@@ -871,8 +874,9 @@ if active == "admin":
   curr_stage_name = tr("الإدارة الإشرافية", "Supervisory Control")
   curr_page_title = tr("لوحة التحكم وسجل الأسماء السري", "Control Panel & Confidential Registry")
 
+home_word = tr("الرئيسية", "Home")
 st.markdown(
-    f"<div class='breadcrumb-bar'>{tr('الرئيسية', 'Home')} &nbsp;›&nbsp; {curr_stage_name} &nbsp;›&nbsp; <span>{curr_page_title}</span></div>",
+    f"<div class='breadcrumb-bar'>{home_word} &nbsp;›&nbsp; {curr_stage_name} &nbsp;›&nbsp; <span>{curr_page_title}</span></div>",
     unsafe_allow_html=True,
 )
 
@@ -882,13 +886,15 @@ supervisor_line = tr(
     "إشراف إكلينيكي: غادة فيصل • محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)",
     "Clinical Supervision: Ghada Faisal • Certified Behavior Analyst (IBA #108739169 | QASP-S #14574)",
 )
+date_lbl = tr("التاريخ:", "Date:")
+round_lbl = tr("الدورة:", "Round:")
 st.markdown(
     f"""
     <div class='author-meta-row'>
         <div class='author-avatar'>{mini_logo_tag}</div>
         <div style='font-size:12px; line-height:1.5;'>
             <div style='font-weight:800; color:{p_col};'>{supervisor_line}</div>
-            <div style='color:#64748B;'>{tr('التاريخ:', 'Date:')} {today_str} • {tr('الدورة:', 'Round:')} {st.session_state.eval_round}</div>
+            <div style='color:#64748B;'>{date_lbl} {today_str} • {round_lbl} {st.session_state.eval_round}</div>
         </div>
     </div>
     """,
@@ -942,8 +948,9 @@ else:
 
 child_code = display_identity if (reg_info and st.session_state.admin_unlocked and st.session_state.reveal_real_name_in_reports) else f"{st.session_state.child_code} ({case_id})"
 
+active_case_lbl = tr("الملف النشط:", "Active Case:")
 st.markdown(
-    f"<div style='background:#EEF1F8; border-radius:10px; padding:8px 14px; font-size:12.5px; margin-bottom:14px; display:flex; justify-content:space-between;'><span><strong>{tr('الملف النشط:', 'Active Case:')}</strong> {display_identity}</span><span>{privacy_status}</span></div>",
+    f"<div style='background:#EEF1F8; border-radius:10px; padding:8px 14px; font-size:12.5px; margin-bottom:14px; display:flex; justify-content:space-between;'><span><strong>{active_case_lbl}</strong> {display_identity}</span><span>{privacy_status}</span></div>",
     unsafe_allow_html=True,
 )
 
@@ -969,8 +976,9 @@ def render_nav_bar(key_suffix="top"):
           st.session_state.selected_tool = ACTIVE_PAGES_SEQUENCE[curr_idx - 1]
           st.rerun()
     with n3:
+      page_text = tr(f"صفحة {curr_idx} من {total_pages}", f"Page {curr_idx} of {total_pages}")
       st.markdown(
-          f"<div style='background:#EEF1F8; border-radius:10px; padding:9px; text-align:center; font-size:12.5px; font-weight:700;'>{tr(f'صفحة {curr_idx} من {total_pages}', f'Page {curr_idx} of {total_pages}')}</div>",
+          f"<div style='background:#EEF1F8; border-radius:10px; padding:9px; text-align:center; font-size:12.5px; font-weight:700;'>{page_text}</div>",
           unsafe_allow_html=True,
       )
     with n4:
@@ -1020,33 +1028,28 @@ def get_placement_recommendation(t_score):
 def get_clinical_findings():
   findings = []
   if clinical_gap >= 18:
-    findings.append(tr(
-        f"فجوة نمائية مرتفعة ({clinical_gap} شهراً): الفرق بين العمر الزمني ({chrono_age} شهراً) والعمر التطوري ({dev_age} شهراً) يستوجب برنامج تدخل سلوكي مكثف (25–30 ساعة أسبوعياً).",
-        f"High Developmental Gap ({clinical_gap} mos): Difference between chronological age ({chrono_age} mos) and developmental age ({dev_age} mos) indicates intensive ABA intervention (25–30 hrs/week).",
-    ))
+    f_ar = f"فجوة نمائية مرتفعة ({clinical_gap} شهراً): الفرق بين العمر الزمني ({chrono_age} شهراً) والعمر التطوري ({dev_age} شهراً) يستوجب برنامج تدخل سلوكي مكثف (25–30 ساعة أسبوعياً)."
+    f_en = f"High Developmental Gap ({clinical_gap} mos): Difference between chronological age ({chrono_age} mos) and developmental age ({dev_age} mos) indicates intensive ABA intervention (25–30 hrs/week)."
+    findings.append(tr(f_ar, f_en))
   elif clinical_gap > 0:
-    findings.append(tr(
-        f"فجوة نمائية متوسطة ({clinical_gap} شهراً): يُوصى بتكثيف التدريب على المهارات المحورية لسد الفجوة النمائية.",
-        f"Moderate Developmental Gap ({clinical_gap} mos): Focused training on pivotal verbal operants is recommended to close the developmental gap.",
-    ))
+    f_ar = f"فجوة نمائية متوسطة ({clinical_gap} شهراً): يُوصى بتكثيف التدريب على المهارات المحورية لسد الفجوة النمائية."
+    f_en = f"Moderate Developmental Gap ({clinical_gap} mos): Focused training on pivotal verbal operants is recommended to close the developmental gap."
+    findings.append(tr(f_ar, f_en))
   else:
-    findings.append(tr(
-        "توافق نمائي جيد: مستوى الأداء الوظيفي متقارب مع العمر الزمني.",
-        "Age-Appropriate Alignment: Functional repertoire aligns closely with chronological age.",
-    ))
+    findings.append(tr("توافق نمائي جيد: مستوى الأداء الوظيفي متقارب مع العمر الزمني.", "Age-Appropriate Alignment: Functional repertoire aligns closely with chronological age."))
 
-  if (st.session_state.scores["VP-MTS"] - st.session_state.scores["Mand"]) >= 5.0:
-    findings.append(tr(
-        f"تباين إجرائي ومهارات معزولة (Splinter Skills): تفوق ملحوظ في الإدراك البصري والمطابقة ({st.session_state.scores['VP-MTS']}/15) مقابل ضعف حاد في الطلب الوظيفي ({st.session_state.scores['Mand']}/15)؛ يجب استثمار القوة البصرية كمدخل لتأسيس الطلب.",
-        f"Operant Discrepancy (Splinter Skills): Strong VP-MTS ({st.session_state.scores['VP-MTS']}/15) versus weak Mand repertoire ({st.session_state.scores['Mand']}/15); leverage visual strengths to establish functional manding.",
-    ))
+  vp_sc = st.session_state.scores["VP-MTS"]
+  mand_sc = st.session_state.scores["Mand"]
+  if (vp_sc - mand_sc) >= 5.0:
+    s_ar = f"تباين إجرائي ومهارات معزولة (Splinter Skills): تفوق ملحوظ في الإدراك البصري والمطابقة ({vp_sc}/15) مقابل ضعف حاد في الطلب الوظيفي ({mand_sc}/15)؛ يجب استثمار القوة البصرية كمدخل لتأسيس الطلب."
+    s_en = f"Operant Discrepancy (Splinter Skills): Strong VP-MTS ({vp_sc}/15) versus weak Mand repertoire ({mand_sc}/15); leverage visual strengths to establish functional manding."
+    findings.append(tr(s_ar, s_en))
 
   critical_b = [k for k, v in st.session_state.barriers.items() if v >= 3]
   if critical_b:
-    findings.append(tr(
-        f"عوائق حرجة (درجة 3–4) في {len(critical_b)} محاور: تتطلب خطة تدخل سلوكي مخصصة (BIP) قبل أو بالتوازي مع تدريس المعالم النمائية.",
-        f"Critical Barriers (Score 3–4) across {len(critical_b)} items: Requires an individualized Behavior Intervention Plan (BIP) prior to or alongside milestone instruction.",
-    ))
+    b_ar = f"عوائق حرجة (درجة 3–4) في {len(critical_b)} محاور: تتطلب خطة تدخل سلوكي مخصصة (BIP) قبل أو بالتوازي مع تدريس المعالم النمائية."
+    b_en = f"Critical Barriers (Score 3–4) across {len(critical_b)} items: Requires an individualized Behavior Intervention Plan (BIP) prior to or alongside milestone instruction."
+    findings.append(tr(b_ar, b_en))
 
   findings.append(get_placement_recommendation(total_transition))
   return findings
@@ -1076,10 +1079,8 @@ if active == "home":
   train_mods = [m for m in ALL_MODULES_META if m["stage"] == "train" and st.session_state.cfg_enabled_modules.get(m["id"], True)]
 
   if eval_mods:
-    st.markdown(
-        f"<div class='section-header-pill'>{tr('المرحلة الأولى: منظومة التقييمات الإكلينيكية وتحديد المعززات', 'Phase 1: Clinical Assessments & Preference Evaluation (SPA)')}</div>",
-        unsafe_allow_html=True,
-    )
+    sec1_lbl = tr("المرحلة الأولى: منظومة التقييمات الإكلينيكية وتحديد المعززات", "Phase 1: Clinical Assessments & Preference Evaluation (SPA)")
+    st.markdown(f"<div class='section-header-pill'>{sec1_lbl}</div>", unsafe_allow_html=True)
     cols_e = st.columns(2)
     for idx, mod in enumerate(eval_mods):
       with cols_e[idx % 2]:
@@ -1090,10 +1091,8 @@ if active == "home":
           st.rerun()
 
   if train_mods:
-    st.markdown(
-        f"<div class='section-header-pill'>{tr('المرحلة الثانية: برامج التدريب (DTT / DTI) والملحقات الرسمية', 'Phase 2: DTT / DTI Training & Official Appendages')}</div>",
-        unsafe_allow_html=True,
-    )
+    sec2_lbl = tr("المرحلة الثانية: برامج التدريب (DTT / DTI) والملحقات الرسمية", "Phase 2: DTT / DTI Training & Official Appendages")
+    st.markdown(f"<div class='section-header-pill'>{sec2_lbl}</div>", unsafe_allow_html=True)
     cols_t = st.columns(2)
     for idx, mod in enumerate(train_mods):
       with cols_t[idx % 2]:
@@ -1246,10 +1245,11 @@ if active == "admin":
 # 1. تقييم المعالم النمائية (170 معلماً)
 # =========================================================
 elif active == "mod_milestones":
-  st.markdown(
-      f"<div class='guide-box'>{tr('<strong>التعريف وآلية التطبيق:</strong> يقيس هذا الركن المهارات اللفظية والتعلمية والاجتماعية عبر <strong>170 معلماً</strong> موزعة على 3 مستويات نمائية (من 0 إلى 48 شهراً). تُمنح <strong>(1)</strong> نقطة للإتقان التام، <strong>(0.5)</strong> للإتقان الجزئي، و<strong>(0)</strong> عند الغياب.', '<strong>Overview & Scoring:</strong> Evaluates verbal, learning, and social skills across <strong>170 milestones</strong> spanning 3 developmental levels (0–48 months). Score <strong>(1)</strong> for full mastery, <strong>(0.5)</strong> for partial mastery, and <strong>(0)</strong> if absent.')}</div>",
-      unsafe_allow_html=True,
+  guide_m = tr(
+      "<strong>التعريف وآلية التطبيق:</strong> يقيس هذا الركن المهارات اللفظية والتعلمية والاجتماعية عبر <strong>170 معلماً</strong> موزعة على 3 مستويات نمائية (من 0 إلى 48 شهراً). تُمنح <strong>(1)</strong> نقطة للإتقان التام، <strong>(0.5)</strong> للإتقان الجزئي، و<strong>(0)</strong> عند الغياب.",
+      "<strong>Overview & Scoring:</strong> Evaluates verbal, learning, and social skills across <strong>170 milestones</strong> spanning 3 developmental levels (0–48 months). Score <strong>(1)</strong> for full mastery, <strong>(0.5)</strong> for partial mastery, and <strong>(0)</strong> if absent.",
   )
+  st.markdown(f"<div class='guide-box'>{guide_m}</div>", unsafe_allow_html=True)
 
   tab1, tab2, tab3, tab_grid = st.tabs([
       tr("المجالات الأساسية (1-6)", "Core Domains (1-6)"),
@@ -1292,28 +1292,32 @@ elif active == "mod_milestones":
       st.session_state.grid_cells[grid_domain] = {i: 0.0 for i in range(1, 16)}
 
     if grid_domain in level_1_domains:
-      st.markdown(f"<div class='lvl-header-1'>{tr('المستوى الأول (0–18 شهراً | معالم 1 – 5)', 'Level 1 (0–18 mos | Milestones 1–5)')}</div>", unsafe_allow_html=True)
+      lvl1_txt = tr("المستوى الأول (0–18 شهراً | معالم 1 – 5)", "Level 1 (0–18 mos | Milestones 1–5)")
+      st.markdown(f"<div class='lvl-header-1'>{lvl1_txt}</div>", unsafe_allow_html=True)
       cols_l1 = st.columns(5)
       for idx, m_num in enumerate(range(1, 6)):
         with cols_l1[idx]:
           st.session_state.grid_cells[grid_domain][m_num] = st.selectbox(f"M{m_num}", [0.0, 0.5, 1.0], index=[0.0, 0.5, 1.0].index(st.session_state.grid_cells[grid_domain].get(m_num, 0.0)), key=f"g_{grid_domain}_{m_num}")
 
     if grid_domain in level_2_domains:
-      st.markdown(f"<div class='lvl-header-2'>{tr('المستوى الثاني (18–30 شهراً | معالم 6 – 10)', 'Level 2 (18–30 mos | Milestones 6–10)')}</div>", unsafe_allow_html=True)
+      lvl2_txt = tr("المستوى الثاني (18–30 شهراً | معالم 6 – 10)", "Level 2 (18–30 mos | Milestones 6–10)")
+      st.markdown(f"<div class='lvl-header-2'>{lvl2_txt}</div>", unsafe_allow_html=True)
       cols_l2 = st.columns(5)
       for idx, m_num in enumerate(range(6, 11)):
         with cols_l2[idx]:
           st.session_state.grid_cells[grid_domain][m_num] = st.selectbox(f"M{m_num}", [0.0, 0.5, 1.0], index=[0.0, 0.5, 1.0].index(st.session_state.grid_cells[grid_domain].get(m_num, 0.0)), key=f"g_{grid_domain}_{m_num}")
 
     if grid_domain in level_3_domains:
-      st.markdown(f"<div class='lvl-header-3'>{tr('المستوى الثالث (30–48 شهراً | معالم 11 – 15)', 'Level 3 (30–48 mos | Milestones 11–15)')}</div>", unsafe_allow_html=True)
+      lvl3_txt = tr("المستوى الثالث (30–48 شهراً | معالم 11 – 15)", "Level 3 (30–48 mos | Milestones 11–15)")
+      st.markdown(f"<div class='lvl-header-3'>{lvl3_txt}</div>", unsafe_allow_html=True)
       cols_l3 = st.columns(5)
       for idx, m_num in enumerate(range(11, 16)):
         with cols_l3[idx]:
           st.session_state.grid_cells[grid_domain][m_num] = st.selectbox(f"M{m_num}", [0.0, 0.5, 1.0], index=[0.0, 0.5, 1.0].index(st.session_state.grid_cells[grid_domain].get(m_num, 0.0)), key=f"g_{grid_domain}_{m_num}")
 
     grid_sum = sum(st.session_state.grid_cells[grid_domain].values())
-    if st.button(tr(f"◈ اعتماد مجموع الشبكة ({grid_sum} نقطة)", f"◈ Apply Grid Total ({grid_sum} pts)")):
+    btn_apply_txt = tr(f"◈ اعتماد مجموع الشبكة ({grid_sum} نقطة)", f"◈ Apply Grid Total ({grid_sum} pts)")
+    if st.button(btn_apply_txt):
       st.session_state.scores[grid_domain] = grid_sum
       st.success(tr("تم التحديث بنجاح!", "Score updated!"))
       st.rerun()
@@ -1341,11 +1345,13 @@ elif active == "mod_milestones":
   st.pyplot(fig)
 
   findings = get_clinical_findings()
-  st.markdown(f"<h4 style='color:{p_col}; font-weight:800;'>{tr('الاستنتاج الإكلينيكي وتحديد الأولويات:', 'Clinical Reasoning & Priorities:')}</h4>", unsafe_allow_html=True)
+  findings_hdr = tr("الاستنتاج الإكلينيكي وتحديد الأولويات:", "Clinical Reasoning & Priorities:")
+  st.markdown(f"<h4 style='color:{p_col}; font-weight:800;'>{findings_hdr}</h4>", unsafe_allow_html=True)
   for f in findings:
     st.markdown(f"<div class='clinical-card'>{f}</div>", unsafe_allow_html=True)
 
-  doc = init_official_doc(tr(f"منظومة بازل | التقرير السريري الشامل - ملف {case_id}", f"Puzzle Clinical System | Comprehensive Report - Case {case_id}"))
+  doc_title = tr(f"منظومة بازل | التقرير السريري الشامل - ملف {case_id}", f"Puzzle Clinical System | Comprehensive Report - Case {case_id}")
+  doc = init_official_doc(doc_title)
   doc.add_paragraph(f"Date: {today_str} | Round: {st.session_state.eval_round} | Case: {child_code} | Chronological Age: {chrono_age} mos")
   doc.add_paragraph(f"Milestones: {sum(st.session_state.scores.values())}/170 (Dev Age: {dev_age} mos) | Barriers: {total_barriers}/96 | Transition: {total_transition}/90")
   for f in findings:
@@ -1360,10 +1366,11 @@ elif active == "mod_milestones":
 # 2. تقييم عوائق التعلم (24 عائقاً)
 # =========================================================
 elif active == "mod_barriers":
-  st.markdown(
-      f"<div class='guide-box'>{tr('<strong>التعريف وآلية التطبيق:</strong> يفحص هذا القسم <strong>24 عائقاً</strong> سلوكياً ونمائياً على مقياس من (0 إلى 4): (0–1) غائب/أدنى، (2) متوسط يتطلب تعديل التدريس، (3–4) حرج وشديد يتطلب خطة تدخل سلوكي مخصصة (BIP).', '<strong>Overview & Scoring:</strong> Assesses <strong>24 behavioral & learning barriers</strong> on a 0–4 scale: (0–1) Minimal, (2) Moderate requiring instructional modification, (3–4) Severe requiring an individualized Behavior Intervention Plan (BIP).')}</div>",
-      unsafe_allow_html=True,
+  guide_b = tr(
+      "<strong>التعريف وآلية التطبيق:</strong> يفحص هذا القسم <strong>24 عائقاً</strong> سلوكياً ونمائياً على مقياس من (0 إلى 4): (0–1) غائب/أدنى، (2) متوسط يتطلب تعديل التدريس، (3–4) حرج وشديد يتطلب خطة تدخل سلوكي مخصصة (BIP).",
+      "<strong>Overview & Scoring:</strong> Assesses <strong>24 behavioral & learning barriers</strong> on a 0–4 scale: (0–1) Minimal, (2) Moderate requiring instructional modification, (3–4) Severe requiring an individualized Behavior Intervention Plan (BIP).",
   )
+  st.markdown(f"<div class='guide-box'>{guide_b}</div>", unsafe_allow_html=True)
   cols = st.columns(2)
   for idx, (b_name, b_val) in enumerate(st.session_state.barriers.items()):
     with cols[idx % 2]:
@@ -1382,10 +1389,11 @@ elif active == "mod_barriers":
 # 3. تقييم الجاهزية الانتقالية (18 محوراً)
 # =========================================================
 elif active == "mod_transition":
-  st.markdown(
-      f"<div class='guide-box'>{tr('<strong>التعريف وآلية التطبيق:</strong> معيار إكلينيكي لتحديد التنسيب التعليمي الأنسب ونقل الطفل نحو البيئة الأقل تقييداً (LRE) عبر <strong>18 محوراً</strong> (من 1 إلى 5 نقاط = 90 نقطة).', '<strong>Overview & LRE Placement:</strong> Clinical benchmark across <strong>18 axes</strong> (1–5 scale, max 90) to guide placement toward the Least Restrictive Environment (LRE).')}</div>",
-      unsafe_allow_html=True,
+  guide_t = tr(
+      "<strong>التعريف وآلية التطبيق:</strong> معيار إكلينيكي لتحديد التنسيب التعليمي الأنسب ونقل الطفل نحو البيئة الأقل تقييداً (LRE) عبر <strong>18 محوراً</strong> (من 1 إلى 5 نقاط = 90 نقطة).",
+      "<strong>Overview & LRE Placement:</strong> Clinical benchmark across <strong>18 axes</strong> (1–5 scale, max 90) to guide placement toward the Least Restrictive Environment (LRE).",
   )
+  st.markdown(f"<div class='guide-box'>{guide_t}</div>", unsafe_allow_html=True)
   cols_tr = st.columns(2)
   for idx, (ax_ar, ax_en) in enumerate(TRANSITION_AXES):
     with cols_tr[idx % 2]:
@@ -1402,10 +1410,11 @@ elif active == "mod_transition":
 # 4. تقييم المثيرات المفضلة كمعززات (SPA)
 # =========================================================
 elif active == "mod_spa":
-  st.markdown(
-      f"<div class='guide-box'>{tr('<strong>دليل تقييم المثيرات المفضلة كمعززات (SPA):</strong> بناء قائمة هرمية للمعززات المحتملة من الأعلى تفضيلاً (HP) إلى المتوسطة (MP) فالمنخفضة (LP). تجنب الجمع بين الطعام والألعاب في تقييم واحد.', '<strong>Stimulus Preference Assessment (SPA):</strong> Systematic procedures to establish a hierarchy of potential reinforcers (HP, MP, LP). Avoid mixing edible and tangible items in the same assessment.')}</div>",
-      unsafe_allow_html=True,
+  guide_s = tr(
+      "<strong>دليل تقييم المثيرات المفضلة كمعززات (SPA):</strong> بناء قائمة هرمية للمعززات المحتملة من الأعلى تفضيلاً (HP) إلى المتوسطة (MP) فالمنخفضة (LP). تجنب الجمع بين الطعام والألعاب في تقييم واحد.",
+      "<strong>Stimulus Preference Assessment (SPA):</strong> Systematic procedures to establish a hierarchy of potential reinforcers (HP, MP, LP). Avoid mixing edible and tangible items in the same assessment.",
   )
+  st.markdown(f"<div class='guide-box'>{guide_s}</div>", unsafe_allow_html=True)
 
   spa_t1, spa_t2, spa_t3, spa_t4 = st.tabs([
       tr("1. العرض المزدوج (6 عناصر)", "1. Paired Stimulus (6 items)"),
@@ -1427,10 +1436,13 @@ elif active == "mod_spa":
     cols_tr_p = st.columns(3)
     for idx, (t_num, opt1, opt2) in enumerate(PAIRED_TRIALS_TEMPLATE):
       with cols_tr_p[idx % 3]:
+        curr_val = st.session_state.spa_paired_choices.get(t_num, opt1)
+        if curr_val not in [opt1, opt2, "None"]:
+          curr_val = opt1
         choice = st.selectbox(
             f"Trial {t_num}: {opt1} vs {opt2}",
             [opt1, opt2, "None"],
-            index=[opt1, opt2, "None"].index(st.session_state.spa_paired_choices.get(t_num, opt1)) if st.session_state.spa_paired_choices.get(t_num, opt1) in [opt1, opt2, "None"] else 0,
+            index=[opt1, opt2, "None"].index(curr_val),
             format_func=lambda x, o1=opt1, o2=opt2: (f"{o1}: {st.session_state.spa_items_6[o1]}" if x == o1 else (f"{o2}: {st.session_state.spa_items_6[o2]}" if x == o2 else tr("لم يختر", "No Selection"))),
             key=f"spap_{t_num}",
         )
@@ -1484,10 +1496,11 @@ elif active == "mod_spa":
 # =========================================================
 elif active == "mod_itp":
   max_p = st.session_state.cfg_max_programs
-  st.markdown(
-      f"<div class='guide-box'>{tr(f'<strong>القاعدة الإكلينيكية:</strong> تدريب الطالب على ما لا يزيد عن <strong>{max_p} برامج نشطة</strong> في المرة الواحدة، مع توظيف المعززات العليا: ({', '.join(st.session_state.spa_top_reinforcers)}).', f'<strong>Clinical Rule:</strong> Target a maximum of <strong>{max_p} active programs</strong> concurrently, utilizing top HP reinforcers: ({', '.join(st.session_state.spa_top_reinforcers)}).')}</div>",
-      unsafe_allow_html=True,
-  )
+  top_reinf_str = ", ".join(st.session_state.spa_top_reinforcers)
+  itp_guide_ar = f"<strong>القاعدة الإكلينيكية:</strong> تدريب الطالب على ما لا يزيد عن <strong>{max_p} برامج نشطة</strong> في المرة الواحدة، مع توظيف المعززات العليا: ({top_reinf_str})."
+  itp_guide_en = f"<strong>Clinical Rule:</strong> Target a maximum of <strong>{max_p} active programs</strong> concurrently, utilizing top HP reinforcers: ({top_reinf_str})."
+  st.markdown(f"<div class='guide-box'>{tr(itp_guide_ar, itp_guide_en)}</div>", unsafe_allow_html=True)
+
   foundational_keys = ["Mand", "Listener", "Imitation", "Echoic", "Play", "Social", "Tact", "VP-MTS", "Vocal"]
   intermediate_keys = ["LRFFC", "Intraverbal", "Group", "Linguistic"]
   academic_keys = ["Reading", "Writing", "Math"]
@@ -1500,9 +1513,11 @@ elif active == "mod_itp":
 
   priority_domains = sorted(candidates, key=lambda x: x[1])[:max_p]
   itp_rows = []
+  m_pct = st.session_state.cfg_mastery_pct
+  m_sess = st.session_state.cfg_mastery_sessions
   criterion_suffix = tr(
-      f" بمعيار إتقان {st.session_state.cfg_mastery_pct}% عبر {st.session_state.cfg_mastery_sessions} جلسات متتالية والتعميم.",
-      f" with {st.session_state.cfg_mastery_pct}% mastery criterion across {st.session_state.cfg_mastery_sessions} consecutive sessions and generalization.",
+      f" بمعيار إتقان {m_pct}% عبر {m_sess} جلسات متتالية والتعميم.",
+      f" with {m_pct}% mastery criterion across {m_sess} consecutive sessions and generalization.",
   )
   for idx, (dom, sc) in enumerate(priority_domains, 1):
     base_obj = st.session_state.cfg_objectives.get(dom, INITIAL_OBJECTIVES[dom])["ar" if is_ar else "en"]
@@ -1517,10 +1532,11 @@ elif active == "mod_itp":
 # 6. التدريب المتسلسل والتزامني (DTT / DTI) وتصحيح الأخطاء
 # =========================================================
 elif active == "mod_dtt":
-  st.markdown(
-      f"<div class='guide-box'>{tr('<strong>التعريف الإكلينيكي:</strong> <strong>DTT</strong> التعليم بالمحاولات المنفصلة التتابعية <code>(A: S^D → Prompt → B: Response → C: Consequence → ITI)</code>، و<strong>DTI</strong> التعليم التزامني المتنوع السريع لرفع المرونة ومنع التحزير وتسريع التعميم.', '<strong>Clinical Overview:</strong> <strong>DTT</strong> (Discrete Trial Teaching) follows sequential <code>A-B-C</code> trials, while <strong>DTI</strong> (Discrete Trial Instruction) mixes mastered and acquisition targets rapidly with fluency to prevent rote guessing and accelerate generalization.')}</div>",
-      unsafe_allow_html=True,
+  guide_dtt = tr(
+      "<strong>التعريف الإكلينيكي:</strong> <strong>DTT</strong> التعليم بالمحاولات المنفصلة التتابعية <code>(A: S^D → Prompt → B: Response → C: Consequence → ITI)</code>، و<strong>DTI</strong> التعليم التزامني المتنوع السريع لرفع المرونة ومنع التحزير وتسريع التعميم.",
+      "<strong>Clinical Overview:</strong> <strong>DTT</strong> (Discrete Trial Teaching) follows sequential <code>A-B-C</code> trials, while <strong>DTI</strong> (Discrete Trial Instruction) mixes mastered and acquisition targets rapidly with fluency to prevent rote guessing and accelerate generalization.",
   )
+  st.markdown(f"<div class='guide-box'>{guide_dtt}</div>", unsafe_allow_html=True)
 
   dtt_t1, dtt_t2, dtt_t3, dtt_t4 = st.tabs([
       tr("1. ورقة تسجيل DTT (10 محاولات)", "1. DTT Data Sheet (10 Trials)"),
@@ -1766,42 +1782,56 @@ elif active == "mod_prepost":
 elif active == "mod_family_archive":
   strongest = sorted(st.session_state.scores.items(), key=lambda x: x[1], reverse=True)[:3]
   weakest = sorted([(k, v) for k, v in st.session_state.scores.items() if k in ["Mand", "Listener", "Social", "Play", "Tact", "Imitation"]], key=lambda x: x[1])[:3]
+  reinf_line = ", ".join(st.session_state.spa_top_reinforcers)
+  placement_line = get_placement_recommendation(total_transition)
 
   if is_ar:
+    s1_ar = DOMAIN_NAMES[strongest[0][0]]["ar"]
+    s2_ar = DOMAIN_NAMES[strongest[1][0]]["ar"]
+    s3_ar = DOMAIN_NAMES[strongest[2][0]]["ar"]
+    w1_ar = DOMAIN_NAMES[weakest[0][0]]["ar"]
+    w2_ar = DOMAIN_NAMES[weakest[1][0]]["ar"]
+    w3_ar = DOMAIN_NAMES[weakest[2][0]]["ar"]
     report_text = f"""عزيزي ولي أمر الحالة ({child_code})، تحية طيبة وبعد،
 
 بناءً على التقييم السلوكي الشامل الذي أُجري عبر منظومة (بازل) بتاريخ {today_str} ({st.session_state.eval_round})، نشارككم ملخص النتائج وأولويات المرحلة القادمة:
 
 1. أبرز نقاط القوة لدى طفلكم حالياً:
-يُظهر الطفل تميزاً في مهارات ({DOMAIN_NAMES[strongest[0][0]]['ar']})، ({DOMAIN_NAMES[strongest[1][0]]['ar']})، و({DOMAIN_NAMES[strongest[2][0]]['ar']}).
+يُظهر الطفل تميزاً في مهارات ({s1_ar})، ({s2_ar})، و({s3_ar}).
 
 2. البرامج التأسيسية ذات الأولوية في المرحلة القادمة:
-سنركز على تنمية مهارات ({DOMAIN_NAMES[weakest[0][0]]['ar']})، ({DOMAIN_NAMES[weakest[1][0]]['ar']})، و({DOMAIN_NAMES[weakest[2][0]]['ar']}) وتعميمها في المنزل والمركز.
+سنركز على تنمية مهارات ({w1_ar})، ({w2_ar})، و({w3_ar}) وتعميمها في المنزل والمركز.
 
 3. المعززات المفضلة التي تحفز الطفل أثناء التدريب:
-({', '.join(st.session_state.spa_top_reinforcers)}).
+({reinf_line}).
 
 4. توصية البيئة التعليمية والتنسيب:
-{get_placement_recommendation(total_transition)}
+{placement_line}
 
 مع خالص التقدير،
 غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)"""
   else:
+    s1_en = DOMAIN_NAMES[strongest[0][0]]["en"]
+    s2_en = DOMAIN_NAMES[strongest[1][0]]["en"]
+    s3_en = DOMAIN_NAMES[strongest[2][0]]["en"]
+    w1_en = DOMAIN_NAMES[weakest[0][0]]["en"]
+    w2_en = DOMAIN_NAMES[weakest[1][0]]["en"]
+    w3_en = DOMAIN_NAMES[weakest[2][0]]["en"]
     report_text = f"""Dear Parent/Guardian of Case ({child_code}),
 
 Based on the comprehensive behavioral assessment conducted via the Puzzle Clinical System on {today_str} ({st.session_state.eval_round}), below is a summary of current strengths and intervention priorities:
 
 1. Current Strengths:
-The learner demonstrates strong performance in {DOMAIN_NAMES[strongest[0][0]]['en']}, {DOMAIN_NAMES[strongest[1][0]]['en']}, and {DOMAIN_NAMES[strongest[2][0]]['en']}.
+The learner demonstrates strong performance in {s1_en}, {s2_en}, and {s3_en}.
 
 2. Foundational Priorities:
-Intervention will prioritize developing and generalizing {DOMAIN_NAMES[weakest[0][0]]['en']}, {DOMAIN_NAMES[weakest[1][0]]['en']}, and {DOMAIN_NAMES[weakest[2][0]]['en']}.
+Intervention will prioritize developing and generalizing {w1_en}, {w2_en}, and {w3_en}.
 
 3. Identified High-Preference Reinforcers (HP):
-{', '.join(st.session_state.spa_top_reinforcers)}.
+{reinf_line}.
 
 4. Educational Placement Recommendation (LRE):
-{get_placement_recommendation(total_transition)}
+{placement_line}
 
 Sincerely,
 Ghada Faisal – Certified Behavior Analyst (IBA #108739169 | QASP-S #14574)"""
@@ -1811,7 +1841,6 @@ Ghada Faisal – Certified Behavior Analyst (IBA #108739169 | QASP-S #14574)"""
   st.divider()
   st.subheader(tr("حفظ واسترجاع ملف الحالة الشامل بصيغة Excel (.xlsx):", "Save & Restore Full Case File via Excel (.xlsx):"))
 
-  # بناء ملف Excel متعدد الأوراق لحفظ كافة بيانات الحالة واسترجاعها بدون JSON
   excel_buf = io.BytesIO()
   df_meta = pd.DataFrame([{
       "Case_ID": case_id,
@@ -1841,8 +1870,9 @@ Ghada Faisal – Certified Behavior Analyst (IBA #108739169 | QASP-S #14574)"""
     df_trans_xl.to_excel(writer, index=False, sheet_name="Transition_Scores")
     df_mastered_xl.to_excel(writer, index=False, sheet_name="Mastered_Items")
 
+  dl_btn_lbl = tr(f"◫ حفظ وتنزيل ملف الحالة الشامل رقم ({case_id}) بصيغة Excel", f"◫ Save & Download Full Case File ({case_id}) as Excel (.xlsx)")
   st.download_button(
-      label=tr(f"◫ حفظ وتنزيل ملف الحالة الشامل رقم ({case_id}) بصيغة Excel", f"◫ Save & Download Full Case File ({case_id}) as Excel (.xlsx)"),
+      label=dl_btn_lbl,
       data=excel_buf.getvalue(),
       file_name=f"Puzzle_Case_{case_id}_{today_str}.xlsx",
       mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -1896,8 +1926,9 @@ if active != "home":
 st.divider()
 f_col1, f_col2 = st.columns([4, 1])
 with f_col1:
+  footer_txt = tr("منظومة بازل الإكلينيكية • جميع الحقوق محفوظة © 2025 أ. غادة فيصل", "Puzzle Clinical System • All Rights Reserved © 2025 Ghada Faisal")
   st.markdown(
-      f"<div style='font-size:12px; color:#64748B; padding-top:8px;'>{tr('منظومة بازل الإكلينيكية • جميع الحقوق محفوظة © 2025 أ. غادة فيصل', 'Puzzle Clinical System • All Rights Reserved © 2025 Ghada Faisal')}</div>",
+      f"<div style='font-size:12px; color:#64748B; padding-top:8px;'>{footer_txt}</div>",
       unsafe_allow_html=True,
   )
 with f_col2:
