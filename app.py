@@ -7,10 +7,13 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 from docx import Document
+from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.shared import Inches
+from docx.oxml import OxmlElement, parse_xml
+from docx.oxml.ns import nsdecls, qn
+from docx.shared import Inches, Pt, RGBColor
 
-# 1. إعداد الصفحة (إغلاق الشريط الجانبي افتراضياً لمنع انضغاطه على الموبايل)
+# 1. إعداد الصفحة باسم المشروع (بازل | Puzzle)
 st.set_page_config(
     page_title="بازل | Puzzle Clinical Behavioral System",
     page_icon="◈",
@@ -39,42 +42,48 @@ def get_logo_base64():
 
 logo_b64, logo_filename = get_logo_base64()
 
-# القاموس الإكلينيكي ثنائي اللغة للمجالات الـ 16
+# القاموس الإكلينيكي ثنائي اللغة للمجالات الـ 16 مع الدرجة القصوى لكل مجال
 DOMAIN_NAMES = {
-    "Mand": {"ar": "الطلب (Mand)", "en": "Mand (Requesting)"},
-    "Tact": {"ar": "التسمية (Tact)", "en": "Tact (Labeling)"},
-    "Listener": {"ar": "المستمع (Listener)", "en": "Listener Responding"},
+    "Mand": {"ar": "الطلب (Mand)", "en": "Mand (Requesting)", "max": 15},
+    "Tact": {"ar": "التسمية (Tact)", "en": "Tact (Labeling)", "max": 15},
+    "Listener": {"ar": "المستمع (Listener)", "en": "Listener Responding", "max": 15},
     "VP-MTS": {
         "ar": "الإدراك البصري والمطابقة (VP-MTS)",
         "en": "Visual Perceptual & Matching-to-Sample (VP-MTS)",
+        "max": 15,
     },
-    "Play": {"ar": "اللعب (Play)", "en": "Independent Play"},
+    "Play": {"ar": "اللعب (Play)", "en": "Independent Play", "max": 15},
     "Social": {
         "ar": "الاجتماعي (Social)",
         "en": "Social Behavior & Social Play",
+        "max": 15,
     },
-    "Imitation": {"ar": "التقليد الحركي (Imitation)", "en": "Motor Imitation"},
-    "Echoic": {"ar": "التقليد الصوتي (Echoic)", "en": "Echoic (Vocal Imitation)"},
+    "Imitation": {"ar": "التقليد الحركي (Imitation)", "en": "Motor Imitation", "max": 10},
+    "Echoic": {"ar": "التقليد الصوتي (Echoic)", "en": "Echoic (Vocal Imitation)", "max": 10},
     "Vocal": {
         "ar": "السلوك الصوتي التلقائي (Vocal)",
         "en": "Spontaneous Vocal Behavior",
+        "max": 5,
     },
     "LRFFC": {
         "ar": "استجابة المستمع حسب الفئة والسمة والوظيفة (LRFFC)",
         "en": "Listener Responding by Function, Feature, and Class (LRFFC)",
+        "max": 10,
     },
-    "Intraverbal": {"ar": "الحوار (Intraverbal)", "en": "Intraverbal"},
+    "Intraverbal": {"ar": "الحوار (Intraverbal)", "en": "Intraverbal", "max": 10},
     "Group": {
         "ar": "المجموعة والروتين الصفي (Group)",
         "en": "Classroom Routines & Group Skills",
+        "max": 10,
     },
     "Linguistic": {
         "ar": "البنية اللغوية (Linguistic)",
         "en": "Linguistic Structure",
+        "max": 10,
     },
-    "Reading": {"ar": "القراءة (Reading)", "en": "Reading"},
-    "Writing": {"ar": "الكتابة (Writing)", "en": "Writing"},
-    "Math": {"ar": "الرياضيات (Math)", "en": "Mathematics"},
+    "Reading": {"ar": "القراءة (Reading)", "en": "Reading", "max": 5},
+    "Writing": {"ar": "الكتابة (Writing)", "en": "Writing", "max": 5},
+    "Math": {"ar": "الرياضيات (Math)", "en": "Mathematics", "max": 5},
 }
 
 ALL_MODULES_META = [
@@ -517,6 +526,9 @@ border_side = "border-right" if is_ar else "border-left"
 def tr(ar_text, en_text):
   return ar_text if is_ar else en_text
 
+def fmt_num(val):
+  return f"{int(val)}" if float(val).is_integer() else f"{val:.1f}"
+
 def archive_report(report_title, report_type, file_name, file_bytes, mime_type, stage_id=None):
   if stage_id:
     st.session_state.completed_stages.add(stage_id)
@@ -533,7 +545,7 @@ def archive_report(report_title, report_type, file_name, file_bytes, mime_type, 
         "mime": mime_type,
     })
 
-# 2. CSS متجاوب بالكامل (مع تثبيت عرض الشريط الجانبي حتى لا ينضغط على الهاتف)
+# 2. CSS متجاوب بالكامل (بدون تطبيق RTL على الحاوية الجذرية لتجنب تشوّه التخطيط)
 p_col = st.session_state.cfg_primary_color
 a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
@@ -549,9 +561,9 @@ st.markdown(
     to {{ opacity: 1; transform: translateY(0); }}
 }}
 
+/* إبقاء الحاوية الجذرية في وضع LTR القياسي حتى لا يختل موضع عناصر Streamlit الداخلية */
 html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{
-    direction: {dir_css} !important;
-    text-align: {align_css} !important;
+    direction: LTR !important;
     font-family: 'Cairo', 'Inter', sans-serif !important;
     background-color: #FFFFFF !important;
     color: {p_col} !important;
@@ -559,25 +571,27 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{
     overflow-x: hidden !important;
 }}
 
-/* ضبط عرض الشريط الجانبي لمنع التكدس العمودي للحروف */
-section[data-testid="stSidebar"] {{
-    min-width: 270px !important;
-    max-width: 300px !important;
-    background-color: {bg_col} !important;
+/* إخراج حاوية الشريط الجانبي خارج الشاشة تماماً */
+section[data-testid="stSidebar"],
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="collapsedControl"],
+#MainMenu, footer, header {{
+    display: none !important;
+    position: fixed !important;
+    left: -9999px !important;
+    width: 0px !important;
+    height: 0px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}}
+
+/* تطبيق RTL/LTR على حاوية المحتوى فقط */
+.block-container {{
     direction: {dir_css} !important;
     text-align: {align_css} !important;
-}}
-section[data-testid="stSidebar"][aria-expanded="false"] {{
-    min-width: 0px !important;
-    max-width: 0px !important;
-}}
-
-#MainMenu, footer {{visibility: hidden;}}
-
-.block-container {{
     padding-left: 0.9rem !important;
     padding-right: 0.9rem !important;
-    padding-top: 1.2rem !important;
+    padding-top: 1rem !important;
     max-width: 780px !important;
     box-sizing: border-box !important;
 }}
@@ -603,6 +617,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
 }}
 
 [data-testid="stHorizontalBlock"] {{
+    direction: {dir_css} !important;
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
@@ -643,6 +658,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
 }}
 
 .top-navbar {{
+    direction: {dir_css} !important;
     background-color: {p_col};
     color: #FFFFFF;
     padding: 12px 16px;
@@ -667,6 +683,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
 }}
 
 .editorial-hero-card {{
+    direction: {dir_css} !important;
     background: radial-gradient(circle at center, #FFFFFF 0%, {bg_col} 100%);
     border: 1px solid #EAE6DF;
     border-radius: 18px;
@@ -730,6 +747,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
 }}
 
 .breadcrumb-bar {{
+    direction: {dir_css} !important;
     font-size: 12px;
     color: #64748B;
     padding: 6px 4px;
@@ -743,6 +761,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
 }}
 
 .author-meta-row {{
+    direction: {dir_css} !important;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -779,6 +798,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
 }}
 
 .drawer-panel {{
+    direction: {dir_css} !important;
     background-color: {bg_col};
     border: 1px solid #E2DDD5;
     border-top: 3px solid {a_col};
@@ -789,6 +809,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
 }}
 
 .guide-box {{
+    direction: {dir_css} !important;
     background-color: {bg_col};
     border: 1px solid #E6E2DA;
     {border_side}: 4px solid {a_col};
@@ -801,6 +822,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
 }}
 
 .section-header-pill {{
+    direction: {dir_css} !important;
     background-color: #EEF1F8;
     color: {p_col};
     {border_side}: 4px solid {a_col};
@@ -825,6 +847,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
 }}
 
 div.stButton > button {{
+    direction: {dir_css} !important;
     width: 100% !important;
     max-width: 100% !important;
     border-radius: 12px !important;
@@ -861,6 +884,7 @@ div.stButton > button p, div.stButton > button span, div.stButton > button div {
 }}
 
 div.stDownloadButton > button {{
+    direction: {dir_css} !important;
     background-color: {a_col} !important;
     color: #FFFFFF !important;
     border: none !important;
@@ -876,6 +900,7 @@ div.stDownloadButton > button p, div.stDownloadButton > button span {{
 }}
 
 [data-testid="stMetric"] {{
+    direction: {dir_css} !important;
     background-color: {bg_col} !important;
     border: 1px solid #EAE6DF !important;
     border-top: 3px solid {a_col} !important;
@@ -892,6 +917,7 @@ div.stDownloadButton > button p, div.stDownloadButton > button span {{
 }}
 
 .clinical-card {{
+    direction: {dir_css} !important;
     background: #FFFFFF;
     border: 1px solid #E2E6F0;
     {border_side}: 4px solid {a_col};
@@ -972,8 +998,8 @@ def get_clinical_findings():
   vp_sc = st.session_state.scores["VP-MTS"]
   mand_sc = st.session_state.scores["Mand"]
   if (vp_sc - mand_sc) >= 5.0:
-    s_ar = f"تباين إجرائي ومهارات معزولة (Splinter Skills): تفوق ملحوظ في الإدراك البصري والمطابقة ({vp_sc}/15) مقابل ضعف حاد في الطلب الوظيفي ({mand_sc}/15)؛ يجب استثمار القوة البصرية كمدخل لتأسيس الطلب."
-    s_en = f"Operant Discrepancy (Splinter Skills): Strong VP-MTS ({vp_sc}/15) versus weak Mand repertoire ({mand_sc}/15); leverage visual strengths to establish functional manding."
+    s_ar = f"تباين إجرائي ومهارات معزولة (Splinter Skills): تفوق ملحوظ في الإدراك البصري والمطابقة ({fmt_num(vp_sc)}/15) مقابل ضعف حاد في الطلب الوظيفي ({fmt_num(mand_sc)}/15)؛ يجب استثمار القوة البصرية كمدخل لتأسيس الطلب."
+    s_en = f"Operant Discrepancy (Splinter Skills): Strong VP-MTS ({fmt_num(vp_sc)}/15) versus weak Mand repertoire ({fmt_num(mand_sc)}/15); leverage visual strengths to establish functional manding."
     findings.append(tr(s_ar, s_en))
 
   critical_b = [k for k, v in st.session_state.barriers.items() if v >= 3]
@@ -985,121 +1011,195 @@ def get_clinical_findings():
   findings.append(get_placement_recommendation(total_transition))
   return findings
 
+# =========================================================
+# دالة بناء وثيقة Word رسمية مع علامة مائية (Watermark) وترويسة واتجاه RTL/LTR
+# =========================================================
+def set_paragraph_rtl(paragraph, rtl=True):
+  pPr = paragraph._p.get_or_add_pPr()
+  bidi = OxmlElement("w:bidi")
+  bidi.set(qn("w:val"), "1" if rtl else "0")
+  pPr.append(bidi)
+  paragraph.alignment = WD_ALIGN_PARAGRAPH.RIGHT if rtl else WD_ALIGN_PARAGRAPH.LEFT
+
+def add_word_watermark(doc, watermark_text):
+  for section in doc.sections:
+    header = section.header
+    p_wm = header.paragraphs[0] if header.paragraphs else header.add_paragraph()
+    p_wm.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run_wm = p_wm.add_run()
+    vml_xml = f"""
+    <w:pict {nsdecls('w', 'v', 'o')}>
+      <v:shapetype id="_x0000_t136" coordsize="21600,21600" o:spt="136" adj="10800" path="m@7,l@8,m@5,21600l@6,21600e">
+        <v:formulas>
+          <v:f eqn="sum #0 0 10800"/>
+          <v:f eqn="prod #0 2 1"/>
+          <v:f eqn="sum 21600 0 @1"/>
+          <v:f eqn="sum 0 0 @2"/>
+          <v:f eqn="sum 21600 0 @3"/>
+          <v:f eqn="if @0 @3 0"/>
+          <v:f eqn="if @0 21600 @1"/>
+          <v:f eqn="if @0 0 @2"/>
+          <v:f eqn="if @0 @4 21600"/>
+          <v:f eqn="mid @5 @6"/>
+          <v:f eqn="mid @8 @5"/>
+          <v:f eqn="mid @7 @8"/>
+          <v:f eqn="mid @6 @7"/>
+          <v:f eqn="sum @6 0 @5"/>
+        </v:formulas>
+        <v:path textpathok="t" o:connecttype="custom" o:connectlocs="@9,0;@10,10800;@11,21600;@12,10800" o:connectangles="270,180,90,0"/>
+        <v:textpath on="t" fitshape="t"/>
+        <v:handles>
+          <v:h position="#0,bottomRight" xrange="6629,14971"/>
+        </v:handles>
+        <o:lock v:ext="edit" text="t" shapetype="t"/>
+      </v:shapetype>
+      <v:shape id="PowerPlusWaterMarkObject" o:spid="_x0000_s2049" type="#_x0000_t136"
+        style="position:absolute;margin-left:0;margin-top:0;width:460pt;height:95pt;rotation:315;z-index:-251654144;mso-position-horizontal:center;mso-position-horizontal-relative:margin;mso-position-vertical:center;mso-position-vertical-relative:margin"
+        o:allowincell="f" fillcolor="#CBD5E1" stroked="f">
+        <v:fill opacity=".32"/>
+        <v:textpath style="font-family:'Cairo','Calibri';font-size:1pt" string="{watermark_text}"/>
+      </v:shape>
+    </w:pict>
+    """
+    run_wm._r.append(parse_xml(vml_xml))
+
 def init_official_doc(title_text):
   doc = Document()
+  for sec in doc.sections:
+    sectPr = sec._sectPr
+    bidi_sec = OxmlElement("w:bidi")
+    bidi_sec.set(qn("w:val"), "1" if is_ar else "0")
+    sectPr.append(bidi_sec)
+
+  wm_str = tr(
+      "منظومة بازل الإكلينيكية | إشراف أ. غادة فيصل - محمي",
+      "Puzzle Clinical System | Supervised by Ghada Faisal - Protected",
+  )
+  add_word_watermark(doc, wm_str)
+
+  hdr_tbl = doc.add_table(rows=1, cols=2)
+  hdr_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+  if is_ar:
+    tblPr = hdr_tbl._tbl.tblPr
+    bidi_tbl = OxmlElement("w:bidiVisual")
+    tblPr.append(bidi_tbl)
+
+  cell_info = hdr_tbl.cell(0, 0)
+  p_info = cell_info.paragraphs[0]
+  set_paragraph_rtl(p_info, is_ar)
+  r_brand = p_info.add_run(tr("منظومة بازل للاستدلال السلوكي والتدخل الإكلينيكي\n", "Puzzle Behavioral Reasoning & Clinical System\n"))
+  r_brand.bold = True
+  r_brand.font.size = Pt(12)
+  r_brand.font.color.rgb = RGBColor(27, 42, 74)
+  r_sub = p_info.add_run(
+      tr(
+          f"إشراف: غادة فيصل (IBA #108739169 | QASP-S #14574)\nرقم الملف: {case_id} | التاريخ: {today_str}",
+          f"Supervisor: Ghada Faisal (IBA #108739169 | QASP-S #14574)\nCase ID: {case_id} | Date: {today_str}",
+      )
+  )
+  r_sub.font.size = Pt(9.5)
+  r_sub.font.color.rgb = RGBColor(100, 116, 139)
+
+  cell_logo = hdr_tbl.cell(0, 1)
+  p_lg = cell_logo.paragraphs[0]
+  p_lg.alignment = WD_ALIGN_PARAGRAPH.LEFT if is_ar else WD_ALIGN_PARAGRAPH.RIGHT
   if logo_filename and os.path.exists(logo_filename):
-    p_logo = doc.add_paragraph()
-    p_logo.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run_logo = p_logo.add_run()
-    run_logo.add_picture(logo_filename, width=Inches(1.5))
+    p_lg.add_run().add_picture(logo_filename, width=Inches(1.1))
+
   h = doc.add_heading(title_text, 1)
-  h.alignment = WD_ALIGN_PARAGRAPH.RIGHT if is_ar else WD_ALIGN_PARAGRAPH.LEFT
+  set_paragraph_rtl(h, is_ar)
   return doc
+
+def add_doc_p(doc, text, style=None):
+  p = doc.add_paragraph(text, style=style)
+  set_paragraph_rtl(p, is_ar)
+  return p
+
+def add_doc_h2(doc, text):
+  h = doc.add_heading(text, 2)
+  set_paragraph_rtl(h, is_ar)
+  return h
 
 def build_assessments_summary_report(c_identity):
   title = tr(
-      f"منظومة بازل | تقرير التقييمات الإكلينيكية الشامل - ملف {case_id}",
-      f"Puzzle Clinical System | Comprehensive Assessments Report - Case {case_id}",
+      f"تقرير التقييمات الإكلينيكية الشامل - ملف {case_id}",
+      f"Comprehensive Assessments Report - Case {case_id}",
   )
   doc = init_official_doc(title)
-  doc.add_paragraph(f"Date: {today_str} | Round: {st.session_state.eval_round} | Case: {c_identity} | Age: {chrono_age} mos")
-  doc.add_heading(tr("1. المعالم النمائية (170 معلماً):", "1. Milestones Assessment (170):"), 2)
-  doc.add_paragraph(f"Score: {total_milestones}/170 | Dev Age: {dev_age} mos | Gap: {clinical_gap} mos")
+  add_doc_p(doc, f"Round: {st.session_state.eval_round} | Case: {c_identity} | Age: {chrono_age} mos")
+  add_doc_h2(doc, tr("1. المعالم النمائية (170 معلماً):", "1. Milestones Assessment (170):"))
+  add_doc_p(doc, f"Score: {fmt_num(total_milestones)}/170 | Dev Age: {dev_age} mos | Gap: {clinical_gap} mos")
   for f in get_clinical_findings():
-    doc.add_paragraph(f, style="List Bullet")
-  doc.add_heading(tr("2. عوائق التعلم (24 عائقاً):", "2. Barriers Assessment (24):"), 2)
-  doc.add_paragraph(f"Total Barriers: {total_barriers}/96")
-  doc.add_heading(tr("3. الجاهزية الانتقالية (18 محوراً):", "3. Transition Assessment (18):"), 2)
-  doc.add_paragraph(f"Score: {total_transition}/90 | {get_placement_recommendation(total_transition)}")
-  doc.add_heading(tr("4. المعززات العليا المعتمدة (SPA):", "4. Top Reinforcers (SPA):"), 2)
-  doc.add_paragraph(f"HP Reinforcers: {', '.join(st.session_state.spa_top_reinforcers)}")
+    add_doc_p(doc, f, style="List Bullet")
+  add_doc_h2(doc, tr("2. عوائق التعلم (24 عائقاً):", "2. Barriers Assessment (24):"))
+  add_doc_p(doc, f"Total Barriers: {total_barriers}/96")
+  add_doc_h2(doc, tr("3. الجاهزية الانتقالية (18 محوراً):", "3. Transition Assessment (18):"))
+  add_doc_p(doc, f"Score: {total_transition}/90 | {get_placement_recommendation(total_transition)}")
+  add_doc_h2(doc, tr("4. المعززات العليا المعتمدة (SPA):", "4. Top Reinforcers (SPA):"))
+  add_doc_p(doc, f"HP Reinforcers: {', '.join(st.session_state.spa_top_reinforcers)}")
   a_buf = io.BytesIO()
   doc.save(a_buf)
   return title, a_buf.getvalue()
 
 def build_master_comprehensive_report(c_identity):
   title = tr(
-      f"منظومة بازل | التقرير الإكلينيكي النهائي الشامل لكافة المراحل - ملف {case_id}",
-      f"Puzzle Clinical System | Master Comprehensive Final Report - Case {case_id}",
+      f"التقرير الإكلينيكي النهائي الشامل لكافة المراحل - ملف {case_id}",
+      f"Master Comprehensive Final Report - Case {case_id}",
   )
   doc = init_official_doc(title)
-  doc.add_paragraph(
-      f"Date: {today_str} | Assessment Round: {st.session_state.eval_round} |"
-      f" Case: {c_identity} | Chronological Age: {chrono_age} mos"
+  add_doc_p(
+      doc,
+      f"Assessment Round: {st.session_state.eval_round} | Case: {c_identity} | Chronological Age: {chrono_age} mos",
   )
 
-  doc.add_heading(tr("أولاً: نتائج تقييم المعالم النمائية (170 معلماً)", "1. Milestones Assessment Results (170)"), 2)
-  doc.add_paragraph(f"Total Score: {total_milestones} / 170 | Estimated Developmental Age: {dev_age} mos | Developmental Gap: {clinical_gap} mos")
+  add_doc_h2(doc, tr("أولاً: نتائج تقييم المعالم النمائية (170 معلماً)", "1. Milestones Assessment Results (170)"))
+  add_doc_p(doc, f"Total Score: {fmt_num(total_milestones)} / 170 | Estimated Developmental Age: {dev_age} mos | Developmental Gap: {clinical_gap} mos")
   for f in get_clinical_findings():
-    doc.add_paragraph(f, style="List Bullet")
+    add_doc_p(doc, f, style="List Bullet")
   for k, v in st.session_state.scores.items():
-    doc.add_paragraph(f"{DOMAIN_NAMES[k]['ar' if is_ar else 'en']}: {v}", style="List Bullet")
+    add_doc_p(doc, f"{DOMAIN_NAMES[k]['ar' if is_ar else 'en']}: {fmt_num(v)} / {DOMAIN_NAMES[k]['max']}", style="List Bullet")
 
-  doc.add_heading(tr("ثانياً: تحليل عوائق التعلم (24 عائقاً)", "2. Learning Barriers Assessment (24)"), 2)
-  doc.add_paragraph(f"Total Barriers Burden: {total_barriers} / 96")
+  add_doc_h2(doc, tr("ثانياً: تحليل عوائق التعلم (24 عائقاً)", "2. Learning Barriers Assessment (24)"))
+  add_doc_p(doc, f"Total Barriers Burden: {total_barriers} / 96")
   for b_k, b_v in st.session_state.barriers.items():
     if b_v >= 2:
-      doc.add_paragraph(f"{b_k}: {b_v} / 4", style="List Bullet")
+      add_doc_p(doc, f"{b_k}: {b_v} / 4", style="List Bullet")
 
-  doc.add_heading(tr("ثالثاً: تقييم الجاهزية الانتقالية (18 محوراً) والتنسيب التعليمي", "3. Transition Assessment (18 Axes) & LRE Placement"), 2)
-  doc.add_paragraph(f"Transition Total Score: {total_transition} / 90")
-  doc.add_paragraph(get_placement_recommendation(total_transition))
+  add_doc_h2(doc, tr("ثالثاً: تقييم الجاهزية الانتقالية (18 محوراً) والتنسيب التعليمي", "3. Transition Assessment (18 Axes) & LRE Placement"))
+  add_doc_p(doc, f"Transition Total Score: {total_transition} / 90")
+  add_doc_p(doc, get_placement_recommendation(total_transition))
 
-  doc.add_heading(tr("رابعاً: المعززات المفضلة المعتمدة (SPA Hierarchy)", "4. Identified High-Preference Reinforcers (SPA)"), 2)
-  doc.add_paragraph(f"Top HP Reinforcers: {', '.join(st.session_state.spa_top_reinforcers)}")
+  add_doc_h2(doc, tr("رابعاً: المعززات المفضلة المعتمدة (SPA Hierarchy)", "4. Identified High-Preference Reinforcers (SPA)"))
+  add_doc_p(doc, f"Top HP Reinforcers: {', '.join(st.session_state.spa_top_reinforcers)}")
 
-  doc.add_heading(tr("خامساً: خطة البرامج التدريبية الفردية (ITP)", "5. Individualized Treatment Plan (ITP)"), 2)
+  add_doc_h2(doc, tr("خامساً: خطة البرامج التدريبية الفردية (ITP)", "5. Individualized Treatment Plan (ITP)"))
   max_p = st.session_state.cfg_max_programs
   foundational_keys = ["Mand", "Listener", "Imitation", "Echoic", "Play", "Social", "Tact", "VP-MTS", "Vocal"]
   candidates = [(k, st.session_state.scores[k]) for k in foundational_keys if st.session_state.scores[k] < 10.0]
   priority_domains = sorted(candidates, key=lambda x: x[1])[:max_p]
   for idx, (dom, sc) in enumerate(priority_domains, 1):
     obj_txt = st.session_state.cfg_objectives.get(dom, INITIAL_OBJECTIVES[dom])["ar" if is_ar else "en"]
-    doc.add_paragraph(f"Program #{idx} - {DOMAIN_NAMES[dom]['ar' if is_ar else 'en']} (Current: {sc}): {obj_txt}", style="List Bullet")
+    add_doc_p(doc, f"Program #{idx} - {DOMAIN_NAMES[dom]['ar' if is_ar else 'en']} (Baseline: {fmt_num(sc)}/{DOMAIN_NAMES[dom]['max']}): {obj_txt}", style="List Bullet")
 
-  doc.add_heading(tr("سادساً: المقارنة القبلية والبعدية (Pre vs. Post)", "6. Pre vs. Post Outcome Comparison"), 2)
+  add_doc_h2(doc, tr("سادساً: المقارنة القبلية والبعدية (Pre vs. Post)", "6. Pre vs. Post Outcome Comparison"))
   delta_pts = round(total_milestones - pre_total_milestones, 1)
-  doc.add_paragraph(f"Baseline (Pre): {pre_total_milestones}/170 (Dev Age: {pre_dev_age}m) -> Current (Post): {total_milestones}/170 (Dev Age: {dev_age}m) | Net Gain: {delta_pts:+.1f} pts")
+  add_doc_p(doc, f"Baseline (Pre): {fmt_num(pre_total_milestones)}/170 (Dev Age: {pre_dev_age}m) -> Current (Post): {fmt_num(total_milestones)}/170 (Dev Age: {dev_age}m) | Net Gain: {delta_pts:+.1f} pts")
 
-  doc.add_heading(tr("سابعاً: ملخص العناصر والمهارات المتقنة (Mastered Items)", "7. Summary of Mastered Items"), 2)
+  add_doc_h2(doc, tr("سابعاً: ملخص العناصر والمهارات المتقنة (Mastered Items)", "7. Summary of Mastered Items"))
   for idx, m_item in enumerate(st.session_state.mastered_items, 1):
-    doc.add_paragraph(f"{idx}. {m_item}")
+    add_doc_p(doc, f"{idx}. {m_item}")
 
-  doc.add_paragraph("\n---")
-  doc.add_paragraph(
+  add_doc_p(doc, "\n---")
+  add_doc_p(
+      doc,
       tr(
           "صادر عن منظومة بازل الإكلينيكية • إشراف: غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574) © 2025",
           "Issued by Puzzle Clinical System • Supervised by Ghada Faisal – Certified Behavior Analyst (IBA #108739169 | QASP-S #14574) © 2025",
-      )
+      ),
   )
   m_buf = io.BytesIO()
   doc.save(m_buf)
   return title, m_buf.getvalue()
-
-# الشريط الجانبي للتنقل السريع (عند فتحه يدوياً)
-with st.sidebar:
-  st.markdown(f"### ◈ {tr('بازل | المسارات الإكلينيكية', 'Puzzle | Clinical Tracks')}")
-  if st.button(tr("⌂ الرئيسية", "⌂ Home"), key="sb_home", use_container_width=True):
-    st.session_state.selected_tool = "home"
-    st.rerun()
-  st.divider()
-  st.markdown(f"**{tr('📋 المسار 1: التقييمات الإكلينيكية', '📋 Track 1: Assessments')}**")
-  for m in [mod for mod in ALL_MODULES_META if mod["stage"] == "eval" and st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
-    done_mark = " ✓" if m["id"] in st.session_state.completed_stages else ""
-    if st.button((m["title_ar"] if is_ar else m["title_en"]) + done_mark, key=f"sb_{m['id']}", use_container_width=True):
-      st.session_state.selected_track = "eval"
-      st.session_state.selected_tool = m["id"]
-      st.rerun()
-  st.divider()
-  st.markdown(f"**{tr('🎯 المسار 2: التدريب والمتابعة', '🎯 Track 2: Training')}**")
-  for m in [mod for mod in ALL_MODULES_META if mod["stage"] == "train" and st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
-    done_mark = " ✓" if m["id"] in st.session_state.completed_stages else ""
-    if st.button((m["title_ar"] if is_ar else m["title_en"]) + done_mark, key=f"sb_{m['id']}", use_container_width=True):
-      st.session_state.selected_track = "train"
-      st.session_state.selected_tool = m["id"]
-      st.rerun()
-  st.divider()
-  st.info(f"{tr('المراحل المنجزة:', 'Completed Stages:')} {len(st.session_state.completed_stages)} / 9\n\n{tr('التقارير المؤرشفة:', 'Archived Reports:')} {len(st.session_state.reports_archive)}")
 
 # 3. الشريط العلوي المؤسسي + صف أفقي للقائمة الرئيسية واللغة
 st.markdown(
@@ -1310,7 +1410,7 @@ def render_nav_bar(key_suffix="top"):
 # =========================================================
 if active == "home":
   m_top1, m_top2 = st.columns(2)
-  m_top1.metric(tr("المعالم النمائية", "Milestones"), f"{total_milestones} / 170")
+  m_top1.metric(tr("المعالم النمائية", "Milestones"), f"{fmt_num(total_milestones)} / 170")
   m_top2.metric(tr("عوائق التعلم", "Barriers"), f"{total_barriers} / 96")
 
   m_top3, m_top4 = st.columns(2)
@@ -1597,14 +1697,14 @@ elif active == "mod_milestones":
           st.session_state.grid_cells[grid_domain][m_num] = st.selectbox(f"M{m_num}", [0.0, 0.5, 1.0], index=[0.0, 0.5, 1.0].index(st.session_state.grid_cells[grid_domain].get(m_num, 0.0)), key=f"g_{grid_domain}_{m_num}")
 
     grid_sum = sum(st.session_state.grid_cells[grid_domain].values())
-    btn_apply_txt = tr(f"◈ اعتماد مجموع الشبكة ({grid_sum} نقطة)", f"◈ Apply Grid Total ({grid_sum} pts)")
+    btn_apply_txt = tr(f"◈ اعتماد مجموع الشبكة ({fmt_num(grid_sum)} نقطة)", f"◈ Apply Grid Total ({fmt_num(grid_sum)} pts)")
     if st.button(btn_apply_txt):
       st.session_state.scores[grid_domain] = grid_sum
       st.success(tr("تم التحديث بنجاح!", "Score updated!"))
       st.rerun()
 
   m1, m2 = st.columns(2)
-  m1.metric(tr("رصيد المعالم النمائية", "Total Milestones"), f"{sum(st.session_state.scores.values())} / 170")
+  m1.metric(tr("رصيد المعالم النمائية", "Total Milestones"), f"{fmt_num(sum(st.session_state.scores.values()))} / 170")
   m2.metric(tr("العمر التطوري التقديري", "Est. Developmental Age"), f"{dev_age} {tr('شهراً', 'mos')} ({tr('فجوة', 'Gap')} {clinical_gap})")
 
   plt.close("all")
@@ -1633,12 +1733,12 @@ elif active == "mod_milestones":
 
   doc_title = tr(f"تقرير التقييم (1): المعالم النمائية (170) - ملف {case_id}", f"Assessment Report (1): Milestones (170) - Case {case_id}")
   doc = init_official_doc(doc_title)
-  doc.add_paragraph(f"Date: {today_str} | Round: {st.session_state.eval_round} | Case: {child_code} | Chronological Age: {chrono_age} mos")
-  doc.add_paragraph(f"Milestones: {sum(st.session_state.scores.values())}/170 (Dev Age: {dev_age} mos) | Gap: {clinical_gap} mos")
+  add_doc_p(doc, f"Round: {st.session_state.eval_round} | Case: {child_code} | Chronological Age: {chrono_age} mos")
+  add_doc_p(doc, f"Milestones: {fmt_num(sum(st.session_state.scores.values()))}/170 (Dev Age: {dev_age} mos) | Gap: {clinical_gap} mos")
   for f in findings:
-    doc.add_paragraph(f, style="List Bullet")
+    add_doc_p(doc, f, style="List Bullet")
   for k, v in st.session_state.scores.items():
-    doc.add_paragraph(f"{DOMAIN_NAMES[k]['ar' if is_ar else 'en']}: {v}", style="List Bullet")
+    add_doc_p(doc, f"{DOMAIN_NAMES[k]['ar' if is_ar else 'en']}: {fmt_num(v)} / {DOMAIN_NAMES[k]['max']}", style="List Bullet")
   buf = io.BytesIO()
   doc.save(buf)
   rep_bytes = buf.getvalue()
@@ -1675,9 +1775,9 @@ elif active == "mod_barriers":
 
   doc_b_title = tr(f"تقرير التقييم (2): تحليل عوائق التعلم الـ 24 - ملف {case_id}", f"Assessment Report (2): Learning Barriers (24) - Case {case_id}")
   doc_b = init_official_doc(doc_b_title)
-  doc_b.add_paragraph(f"Date: {today_str} | Case: {child_code} | Total Barriers Burden: {sum(st.session_state.barriers.values())} / 96")
+  add_doc_p(doc_b, f"Case: {child_code} | Total Barriers Burden: {sum(st.session_state.barriers.values())} / 96")
   for b_k, b_v in st.session_state.barriers.items():
-    doc_b.add_paragraph(f"{b_k}: {b_v} / 4", style="List Bullet")
+    add_doc_p(doc_b, f"{b_k}: {b_v} / 4", style="List Bullet")
   buf_b = io.BytesIO()
   doc_b.save(buf_b)
   b_bytes = buf_b.getvalue()
@@ -1711,10 +1811,10 @@ elif active == "mod_transition":
 
   doc_t_title = tr(f"تقرير التقييم (3): الجاهزية الانتقالية والتنسيب (LRE) - ملف {case_id}", f"Assessment Report (3): Transition & LRE Placement - Case {case_id}")
   doc_t = init_official_doc(doc_t_title)
-  doc_t.add_paragraph(f"Date: {today_str} | Case: {child_code} | Transition Score: {t_total} / 90")
-  doc_t.add_paragraph(placement_msg)
+  add_doc_p(doc_t, f"Case: {child_code} | Transition Score: {t_total} / 90")
+  add_doc_p(doc_t, placement_msg)
   for ax_k, ax_v in st.session_state.transition_scores.items():
-    doc_t.add_paragraph(f"{ax_k}: {ax_v} / 5", style="List Bullet")
+    add_doc_p(doc_t, f"{ax_k}: {ax_v} / 5", style="List Bullet")
   buf_t = io.BytesIO()
   doc_t.save(buf_t)
   t_bytes = buf_t.getvalue()
@@ -1777,7 +1877,7 @@ elif active == "mod_spa":
     for code, cnt in ranked_paired:
       pct = round((cnt / 5) * 100, 1)
       tier = tr("عالي التفضيل (HP)", "High Preferred (HP)") if pct >= 60 else (tr("متوسط التفضيل (MP)", "Moderately Preferred (MP)") if pct >= 40 else tr("منخفض التفضيل (LP)", "Low Preferred (LP)"))
-      res_rows.append({tr("الرمز", "Code"): code, tr("المثير", "Stimulus"): st.session_state.spa_items_6[code], tr("مرات الاختيار (/5)", "Selected (/5)"): cnt, tr("النسبة", "Percentage"): f"{pct}%", tr("التصنيف", "Tier"): tier})
+      res_rows.append({tr("الرمز", "Code"): code, tr("المثير", "Stimulus"): st.session_state.spa_items_6[code], tr("مرات الاختيار (/5)", "Selected (/5)"): cnt, tr("النسبة", "Percentage"): f"{fmt_num(pct)}%", tr("التصنيف", "Tier"): tier})
       chart_labels.append(f"Item {code}")
       chart_pcts.append(pct)
       chart_colors.append(a_col if pct >= 60 else (p_col if pct >= 40 else "#94A3B8"))
@@ -1785,7 +1885,6 @@ elif active == "mod_spa":
     st.table(pd.DataFrame(res_rows))
     st.session_state.spa_top_reinforcers = [st.session_state.spa_items_6[c] for c, cnt in ranked_paired[:3] if cnt > 0]
 
-    # الرسم البياني بالأعمدة لتقييم المعززات (Paired Stimulus Bar Chart)
     plt.close("all")
     fig_spa, ax_spa = plt.subplots(figsize=(8.5, 4.2))
     fig_spa.patch.set_facecolor("#FFFFFF")
@@ -1798,7 +1897,7 @@ elif active == "mod_spa":
     ax_spa.spines["top"].set_visible(False)
     ax_spa.spines["right"].set_visible(False)
     for bar, pct_v in zip(bars, chart_pcts):
-      ax_spa.text(bar.get_x() + bar.get_width() / 2, pct_v + 3, f"{pct_v}%", ha="center", fontweight="bold", color=p_col, fontsize=9.5)
+      ax_spa.text(bar.get_x() + bar.get_width() / 2, pct_v + 3, f"{fmt_num(pct_v)}%", ha="center", fontweight="bold", color=p_col, fontsize=9.5)
     ax_spa.legend(loc="upper right")
     st.pyplot(fig_spa)
 
@@ -1818,7 +1917,6 @@ elif active == "mod_spa":
       ss_durations.append(dur_sec)
     st.table(pd.DataFrame(ss_rows))
 
-    # رسم بياني بالأعمدة لمدة الانخراط (Single Stimulus Duration Bar Chart)
     plt.close("all")
     fig_ss, ax_ss = plt.subplots(figsize=(8.5, 3.8))
     fig_ss.patch.set_facecolor("#FFFFFF")
@@ -1845,7 +1943,7 @@ elif active == "mod_spa":
       chosen_trials = [t for t, c in ms_selections.items() if c == code]
       sum_trials = sum(chosen_trials) if chosen_trials else 6
       pct_v = round((len(chosen_trials) / 5) * 100, 1)
-      ms_summary.append({"Code": code, "Stimulus": name, "Trials": str(chosen_trials), "Sum of Trials": sum_trials, "%": f"{pct_v}%"})
+      ms_summary.append({"Code": code, "Stimulus": name, "Trials": str(chosen_trials), "Sum of Trials": sum_trials, "%": f"{fmt_num(pct_v)}%"})
       ms_labels.append(f"Item {code}")
       ms_pcts.append(pct_v)
     st.table(pd.DataFrame(sorted(ms_summary, key=lambda x: x["Sum of Trials"])))
@@ -1867,13 +1965,13 @@ elif active == "mod_spa":
     fo_item = fo_c1.text_input(tr("النشاط المختار بحرية:", "Freely Selected Activity:"), value="المكعبات / Blocks")
     fo_min = fo_c2.number_input(tr("مدة التفاعل (دقائق من 15):", "Engagement (mins / 15):"), 0.0, 15.0, 6.5, 0.5)
     fo_freq = fo_c3.number_input(tr("عدد مرات التفاعل:", "Frequency:"), 0, 50, 4)
-    st.metric(tr("نسبة الانخراط الحر", "Free Operant Engagement %"), f"{round((fo_min / 15) * 100, 1)}%")
+    st.metric(tr("نسبة الانخراط الحر", "Free Operant Engagement %"), f"{fmt_num(round((fo_min / 15) * 100, 1))}%")
 
   doc_s_title = tr(f"تقرير التقييم (4): تقييم المعززات (SPA) - ملف {case_id}", f"Assessment Report (4): Stimulus Preference (SPA) - Case {case_id}")
   doc_s = init_official_doc(doc_s_title)
-  doc_s.add_paragraph(f"Date: {today_str} | Case: {child_code}")
+  add_doc_p(doc_s, f"Case: {child_code}")
   for r in res_rows:
-    doc_s.add_paragraph(f"Item {r[tr('الرمز', 'Code')]} ({r[tr('المثير', 'Stimulus')]}): {r[tr('النسبة', 'Percentage')]} - {r[tr('التصنيف', 'Tier')]}", style="List Bullet")
+    add_doc_p(doc_s, f"Item {r[tr('الرمز', 'Code')]} ({r[tr('المثير', 'Stimulus')]}): {r[tr('النسبة', 'Percentage')]} - {r[tr('التصنيف', 'Tier')]}", style="List Bullet")
   buf_s = io.BytesIO()
   doc_s.save(buf_s)
   s_bytes = buf_s.getvalue()
@@ -1887,8 +1985,8 @@ elif active == "mod_spa":
 elif active == "mod_itp":
   max_p = st.session_state.cfg_max_programs
   top_reinf_str = ", ".join(st.session_state.spa_top_reinforcers)
-  itp_guide_ar = f"<strong>القاعدة الإكلينيكية:</strong> تدريب الطالب على ما لا يزيد عن <strong>{max_p} برامج نشطة</strong> في المرة الواحدة، مع توظيف المعززات العليا: ({top_reinf_str})."
-  itp_guide_en = f"<strong>Clinical Rule:</strong> Target a maximum of <strong>{max_p} active programs</strong> concurrently, utilizing top HP reinforcers: ({top_reinf_str})."
+  itp_guide_ar = f"<strong>القاعدة الإكلينيكية:</strong> تدريب الطالب على ما لا يزيد عن <strong>{max_p} برامج نشطة</strong> في المرة الواحدة، مع توظيف المعززات العليا: ({top_reinf_str}). يوضح عمود <em>«الدرجة الحالية (Baseline)»</em> رصيد الطفل المسجل في التقييم لتبرير ترتيب الأولوية."
+  itp_guide_en = f"<strong>Clinical Rule:</strong> Target a maximum of <strong>{max_p} active programs</strong> concurrently, utilizing top HP reinforcers: ({top_reinf_str}). The <em>Baseline Score</em> column indicates the learner's current score from the assessment."
   st.markdown(f"<div class='guide-box'>{tr(itp_guide_ar, itp_guide_en)}</div>", unsafe_allow_html=True)
 
   foundational_keys = ["Mand", "Listener", "Imitation", "Echoic", "Play", "Social", "Tact", "VP-MTS", "Vocal"]
@@ -1911,19 +2009,20 @@ elif active == "mod_itp":
   )
   for idx, (dom, sc) in enumerate(priority_domains, 1):
     base_obj = st.session_state.cfg_objectives.get(dom, INITIAL_OBJECTIVES[dom])["ar" if is_ar else "en"]
+    max_sc = DOMAIN_NAMES[dom]["max"]
     itp_rows.append({
         tr("البرنامج", "Program"): f"#{idx} {DOMAIN_NAMES[dom]['ar' if is_ar else 'en']}",
-        tr("الرصيد", "Score"): sc,
+        tr("الدرجة الحالية (Baseline)", "Baseline Score"): f"{fmt_num(sc)} / {max_sc}",
         tr("الهدف السلوكي (SMART)", "SMART Behavioral Objective"): base_obj + criterion_suffix,
     })
   st.table(pd.DataFrame(itp_rows))
 
   doc_itp_title = tr(f"تقرير التدريب (1): خطة التدخل الفردية (ITP) - ملف {case_id}", f"Training Report (1): Individualized Treatment Plan (ITP) - Case {case_id}")
   doc_itp = init_official_doc(doc_itp_title)
-  doc_itp.add_paragraph(f"Date: {today_str} | Case: {child_code} | HP Reinforcers: {top_reinf_str}")
+  add_doc_p(doc_itp, f"Case: {child_code} | HP Reinforcers: {top_reinf_str}")
   for r in itp_rows:
-    doc_itp.add_heading(f"{r[tr('البرنامج', 'Program')]} (Score: {r[tr('الرصيد', 'Score')]})", 2)
-    doc_itp.add_paragraph(r[tr("الهدف السلوكي (SMART)", "SMART Behavioral Objective")])
+    add_doc_h2(doc_itp, f"{r[tr('البرنامج', 'Program')]} ({tr('الدرجة الحالية:', 'Baseline:')} {r[tr('الدرجة الحالية (Baseline)', 'Baseline Score')]})")
+    add_doc_p(doc_itp, r[tr("الهدف السلوكي (SMART)", "SMART Behavioral Objective")])
   buf_itp = io.BytesIO()
   doc_itp.save(buf_itp)
   itp_bytes = buf_itp.getvalue()
@@ -1971,7 +2070,7 @@ elif active == "mod_dtt":
     pct_correct = round((c_count / 10) * 100, 1)
 
     m_d1, m_d2, m_d3 = st.columns(3)
-    m_d1.metric("% Correct", f"{pct_correct}%")
+    m_d1.metric("% Correct", f"{fmt_num(pct_correct)}%")
     m_d2.metric(tr("الصحيح المستقل", "Independent (C)"), f"{c_count} / 10")
     st.session_state.dtt_dc_status = m_d3.checkbox("D/C (Discontinue)", value=st.session_state.dtt_dc_status)
 
@@ -1979,15 +2078,13 @@ elif active == "mod_dtt":
     st.session_state.dtt_next_step = n_col1.text_input("Next:", value=st.session_state.dtt_next_step)
     st.session_state.dtt_session_notes = n_col2.text_input("Session Notes:", value=st.session_state.dtt_session_notes)
 
-    doc_dtt = Document()
     dtt_doc_title = tr(f"تقرير التدريب (2): ورقة تسجيل بيانات DTT / DTI - ملف {case_id}", f"Training Report (2): DTT / DTI Data Sheet - Case {case_id}")
-    h_dtt = doc_dtt.add_heading(dtt_doc_title, 1)
-    h_dtt.alignment = WD_ALIGN_PARAGRAPH.RIGHT if is_ar else WD_ALIGN_PARAGRAPH.LEFT
-    doc_dtt.add_paragraph(f"Case: {child_code} | Date: {today_str} | Domain: {dtt_domain} | Trainer: {dtt_trainer}")
-    doc_dtt.add_paragraph(f"Phase: {dtt_phase} | SD: {dtt_target_op} | Reinforcers: {dtt_reinforcers}")
-    doc_dtt.add_paragraph(f"% Correct: {pct_correct}% ({c_count}/10) | Next: {st.session_state.dtt_next_step} | D/C: {'Yes' if st.session_state.dtt_dc_status else 'No'}")
+    doc_dtt = init_official_doc(dtt_doc_title)
+    add_doc_p(doc_dtt, f"Case: {child_code} | Domain: {dtt_domain} | Trainer: {dtt_trainer}")
+    add_doc_p(doc_dtt, f"Phase: {dtt_phase} | SD: {dtt_target_op} | Reinforcers: {dtt_reinforcers}")
+    add_doc_p(doc_dtt, f"% Correct: {fmt_num(pct_correct)}% ({c_count}/10) | Next: {st.session_state.dtt_next_step} | D/C: {'Yes' if st.session_state.dtt_dc_status else 'No'}")
     for r in st.session_state.dtt_block_trials:
-      doc_dtt.add_paragraph(f"Trial {r['المحاولة']}: [{r['الاستجابة']}] | Prompt: {r['نوع المساعدة']} | Notes: {r['ملاحظات']}")
+      add_doc_p(doc_dtt, f"Trial {r['المحاولة']}: [{r['الاستجابة']}] | Prompt: {r['نوع المساعدة']} | Notes: {r['ملاحظات']}")
     buf_dtt = io.BytesIO()
     doc_dtt.save(buf_dtt)
     dtt_bytes = buf_dtt.getvalue()
@@ -2052,10 +2149,10 @@ elif active == "mod_appendages":
     df_m1 = pd.DataFrame([
         {
             tr("المجال", "Domain"): DOMAIN_NAMES[k]["ar" if is_ar else "en"],
-            "L1 (1-5)": min(5.0, st.session_state.scores[k]),
-            "L2 (6-10)": max(0.0, min(5.0, st.session_state.scores[k] - 5.0)) if k not in ["Vocal", "Reading", "Writing", "Math"] else "-",
-            "L3 (11-15)": max(0.0, st.session_state.scores[k] - 10.0) if k in ["Mand", "Tact", "Listener", "VP-MTS", "Play", "Social"] else (st.session_state.scores[k] if k in ["Reading", "Writing", "Math"] else "-"),
-            "Total": st.session_state.scores[k],
+            "L1 (1-5)": fmt_num(min(5.0, st.session_state.scores[k])),
+            "L2 (6-10)": fmt_num(max(0.0, min(5.0, st.session_state.scores[k] - 5.0))) if k not in ["Vocal", "Reading", "Writing", "Math"] else "-",
+            "L3 (11-15)": fmt_num(max(0.0, st.session_state.scores[k] - 10.0)) if k in ["Mand", "Tact", "Listener", "VP-MTS", "Play", "Social"] else (fmt_num(st.session_state.scores[k]) if k in ["Reading", "Writing", "Math"] else "-"),
+            "Total": f"{fmt_num(st.session_state.scores[k])} / {DOMAIN_NAMES[k]['max']}",
         }
         for k in st.session_state.scores.keys()
     ])
@@ -2153,13 +2250,13 @@ elif active == "mod_appendages":
   st.divider()
   doc_app_title = tr(f"تقرير التدريب (3): ملحقات التدريب الرسمية (1-5) - ملف {case_id}", f"Training Report (3): Official Training Appendages (1-5) - Case {case_id}")
   doc_app = init_official_doc(doc_app_title)
-  doc_app.add_paragraph(f"Date: {today_str} | Case: {child_code} | Total Mastered Items: {len(st.session_state.mastered_items)}")
-  doc_app.add_heading("Skill Tracking & Probe Summary:", 2)
+  add_doc_p(doc_app, f"Case: {child_code} | Total Mastered Items: {len(st.session_state.mastered_items)}")
+  add_doc_h2(doc_app, "Skill Tracking & Probe Summary:")
   for item in st.session_state.tracking_items:
-    doc_app.add_paragraph(f"[{item['المجال']}] {item['الهدف / المثير (SD)']} -> {item['تاريخ الإتقان']} (Probes: {'-'.join(item['نتائج الفحص الأسبوعي'])})", style="List Bullet")
-  doc_app.add_heading("Summary of Mastered Items (1-100):", 2)
+    add_doc_p(doc_app, f"[{item['المجال']}] {item['الهدف / المثير (SD)']} -> {item['تاريخ الإتقان']} (Probes: {'-'.join(item['نتائج الفحص الأسبوعي'])})", style="List Bullet")
+  add_doc_h2(doc_app, "Summary of Mastered Items (1-100):")
   for idx, m in enumerate(st.session_state.mastered_items, 1):
-    doc_app.add_paragraph(f"{idx}. {m}")
+    add_doc_p(doc_app, f"{idx}. {m}")
   buf_app = io.BytesIO()
   doc_app.save(buf_app)
   app_bytes = buf_app.getvalue()
@@ -2178,14 +2275,14 @@ elif active == "mod_prepost":
       for j in range(2):
         if i + j < len(pre_keys):
           k = pre_keys[i + j]
-          max_v = 15.0 if k in ["Mand", "Tact", "Listener", "VP-MTS", "Play", "Social"] else (10.0 if k in ["Imitation", "Echoic", "LRFFC", "Intraverbal", "Group", "Linguistic"] else 5.0)
+          max_v = float(DOMAIN_NAMES[k]["max"])
           with cols_pre[j]:
             st.session_state.pre_scores[k] = st.number_input(f"Pre: {DOMAIN_NAMES[k]['ar' if is_ar else 'en']}", 0.0, max_v, st.session_state.pre_scores[k], 0.5, key=f"pre_{k}")
 
   delta_pts = round(total_milestones - pre_total_milestones, 1)
   delta_age = dev_age - pre_dev_age
   m1, m2 = st.columns(2)
-  m1.metric(tr("تطور رصيد المعالم", "Milestones Progress"), f"{total_milestones} / 170", delta=f"{delta_pts:+.1f}")
+  m1.metric(tr("تطور رصيد المعالم", "Milestones Progress"), f"{fmt_num(total_milestones)} / 170", delta=f"{delta_pts:+.1f}")
   m2.metric(tr("نمو العمر التطوري", "Dev. Age Growth"), f"{dev_age} {tr('ش', 'm')}", delta=f"{delta_age:+d}")
 
   plt.close("all")
@@ -2206,10 +2303,10 @@ elif active == "mod_prepost":
 
   doc_cmp_title = tr(f"تقرير التدريب (4): المقارنة القبلية والبعدية (Pre/Post) - ملف {case_id}", f"Training Report (4): Pre/Post Comparison - Case {case_id}")
   doc_cmp = init_official_doc(doc_cmp_title)
-  doc_cmp.add_paragraph(f"Date: {today_str} | Case: {child_code} | Baseline: {pre_total_milestones}/170 -> Post: {total_milestones}/170 | Net Gain: {delta_pts:+.1f} pts")
+  add_doc_p(doc_cmp, f"Case: {child_code} | Baseline: {fmt_num(pre_total_milestones)}/170 -> Post: {fmt_num(total_milestones)}/170 | Net Gain: {delta_pts:+.1f} pts")
   for k in st.session_state.scores.keys():
     diff = st.session_state.scores[k] - st.session_state.pre_scores[k]
-    doc_cmp.add_paragraph(f"{DOMAIN_NAMES[k]['ar' if is_ar else 'en']}: Pre {st.session_state.pre_scores[k]} -> Post {st.session_state.scores[k]} ({diff:+.1f})", style="List Bullet")
+    add_doc_p(doc_cmp, f"{DOMAIN_NAMES[k]['ar' if is_ar else 'en']}: Pre {fmt_num(st.session_state.pre_scores[k])} -> Post {fmt_num(st.session_state.scores[k])} ({diff:+.1f})", style="List Bullet")
   buf_cmp = io.BytesIO()
   doc_cmp.save(buf_cmp)
   cmp_bytes = buf_cmp.getvalue()
@@ -2230,7 +2327,7 @@ elif active == "mod_family_archive":
 
   with tab_master_rep:
     st.markdown(
-        f"<div class='guide-box'>{tr('<strong>التقرير الإكلينيكي النهائي الشامل:</strong> يجمع هذا التقرير كافة مخرجات مسار التقييمات ومسار التدريب (المعالم الـ 170، العوائق الـ 24، الجاهزية الانتقالية الـ 18، المعززات العليا SPA، خطة التدخل ITP، المقارنة القبلية والبعدية، وملخص العناصر المتقنة) في وثيقة رسمية واحدة.', '<strong>Master Comprehensive Clinical Report:</strong> Consolidates all stages from both Assessment and Training tracks into one formal document.')}</div>",
+        f"<div class='guide-box'>{tr('<strong>التقرير الإكلينيكي النهائي الشامل:</strong> يجمع هذا التقرير كافة مخرجات مسار التقييمات ومسار التدريب في وثيقة رسمية محمية بعلامة مائية وترويسة معتمدة.', '<strong>Master Comprehensive Clinical Report:</strong> Consolidates all stages from both Assessment and Training tracks into one watermarked official document.')}</div>",
         unsafe_allow_html=True,
     )
     st.metric(tr("حالة اكتمال المراحل المسجلة", "Recorded Stages Progress"), f"{len(st.session_state.completed_stages)} / 9")
@@ -2307,7 +2404,7 @@ Ghada Faisal – Certified Behavior Analyst (IBA #108739169 | QASP-S #14574)"""
     doc_fam = init_official_doc(fam_doc_title)
     for line in report_text.strip().split("\n"):
       if line.strip():
-        doc_fam.add_paragraph(line.strip())
+        add_doc_p(doc_fam, line.strip())
     buf_fam = io.BytesIO()
     doc_fam.save(buf_fam)
     fam_bytes = buf_fam.getvalue()
@@ -2426,7 +2523,7 @@ if active != "home":
   render_nav_bar("bottom")
 
 # =========================================================
-# تذييل الصفحة النظيف (بدون أي زر أو رمز للوحة التحكم)
+# تذييل الصفحة النظيف
 # =========================================================
 st.divider()
 footer_txt = tr("منظومة بازل الإكلينيكية • جميع الحقوق محفوظة © 2025 أ. غادة فيصل", "Puzzle Clinical System • All Rights Reserved © 2025 Ghada Faisal")
