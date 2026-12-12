@@ -10,7 +10,7 @@ from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement, parse_xml
-from docx.oxml.ns import nsdecls, qn
+from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
 # 1. إعداد الصفحة باسم المشروع (بازل | Puzzle)
@@ -1028,7 +1028,9 @@ def add_word_watermark(doc, watermark_text):
     p_wm.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run_wm = p_wm.add_run()
     vml_xml = f"""
-    <w:pict {nsdecls('w', 'v', 'o')}>
+    <w:pict xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+            xmlns:v="urn:schemas-microsoft-com:vml"
+            xmlns:o="urn:schemas-microsoft-com:office:office">
       <v:shapetype id="_x0000_t136" coordsize="21600,21600" o:spt="136" adj="10800" path="m@7,l@8,m@5,21600l@6,21600e">
         <v:formulas>
           <v:f eqn="sum #0 0 10800"/>
