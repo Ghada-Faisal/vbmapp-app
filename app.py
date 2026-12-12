@@ -13,7 +13,7 @@ from docx.shared import Inches
 
 # 1. إعداد الصفحة باسم المشروع (بازل)
 st.set_page_config(
-    page_title="بازل | منظومة التقييم والتخطيط السلوكي المتكاملة",
+    page_title="بازل | منظومة التقييم والتدخل السلوكي المتكاملة",
     page_icon="◈",
     layout="centered",
     initial_sidebar_state="collapsed",
@@ -84,13 +84,13 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {
 /* الترويسة الرئيسية */
 .hero-section {
     text-align: center !important;
-    padding: 24px 18px 20px 18px;
+    padding: 22px 18px 18px 18px;
     background: linear-gradient(155deg, #2C3E35 0%, #3A5045 100%);
     border: 1px solid #486155;
     border-bottom: 4px solid #B85D3B;
     border-radius: 18px;
     box-shadow: 0 10px 26px rgba(44, 62, 53, 0.12);
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     animation: clinicalFadeIn 0.35s ease-out;
 }
 .hero-logo-box {
@@ -99,10 +99,10 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {
     padding: 8px 18px;
     border-radius: 14px;
     border: 1.5px solid #B85D3B;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 .hero-logo-box img {
-    max-height: 78px;
+    max-height: 74px;
     width: auto;
     display: block;
     margin: 0 auto;
@@ -116,24 +116,37 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {
     border-radius: 50px;
     font-size: 11px;
     font-weight: 600;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 .hero-brand {
-    font-size: 36px;
+    font-size: 34px;
     font-weight: 800;
     color: #FAF8F5 !important;
     margin: 0;
 }
 .hero-title {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 700;
     color: #E5ECE8 !important;
-    margin: 4px 0 6px 0;
+    margin: 4px 0 4px 0;
 }
 .hero-desc {
     color: #B9C7C0 !important;
-    font-size: 12.5px;
+    font-size: 12px;
     margin: 0;
+}
+
+/* شريط التنقل و Pagination */
+.nav-status-pill {
+    background-color: #FFFFFF;
+    border: 1px solid #DCD5C9;
+    border-radius: 10px;
+    padding: 8px 12px;
+    text-align: center !important;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #2C3E35;
+    margin-top: 2px;
 }
 
 /* بطاقة التعريف الإرشادية لكل وحدة */
@@ -145,7 +158,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {
     border-radius: 10px;
     margin-bottom: 14px;
     font-size: 13.5px;
-    line-height: 1.65;
+    line-height: 1.7;
     color: #222624;
 }
 
@@ -182,19 +195,19 @@ div.stButton > button {
     border: 1px solid #DCD5C9 !important;
     background-color: #FFFFFF !important;
     color: #2C3E35 !important;
-    padding: 10px 4px !important;
+    padding: 9px 4px !important;
     font-size: 12.5px !important;
     font-weight: 700 !important;
     transition: all 0.2s ease !important;
     box-shadow: 0 2px 5px rgba(44, 62, 53, 0.03) !important;
-    min-height: 60px !important;
+    min-height: 46px !important;
     line-height: 1.4 !important;
 }
 div.stButton > button:hover {
     border-color: #B85D3B !important;
     background-color: #2C3E35 !important;
     color: #FAF8F5 !important;
-    transform: translateY(-2px);
+    transform: translateY(-1px);
 }
 
 /* أزرار التحميل */
@@ -235,7 +248,7 @@ div.stDownloadButton > button:hover {
     margin-bottom: 8px;
     color: #222624;
     font-size: 13.5px;
-    line-height: 1.6;
+    line-height: 1.65;
 }
 
 .lvl-header-1 { background-color: #F4DFC8; color: #5C3A18; border: 1px solid #E2C3A3; padding: 7px; border-radius: 8px; font-weight: 800; text-align: center; margin: 8px 0; }
@@ -274,7 +287,20 @@ DOMAIN_ARABIC_NAMES = {
     "Math": "الرياضيات (Math)",
 }
 
-# محاور تقييم الجاهزية الانتقالية الـ 18 (1 - 5 لكل محور = 90 نقطة)
+# قائمة الصفحات المتسلسلة للـ Pagination وزر الرجوع
+PAGES_SEQUENCE = [
+    "القائمة الرئيسية",
+    "1. تقييم المعالم النمائية (170)",
+    "2. تقييم عوائق التعلم (24)",
+    "3. تقييم الجاهزية الانتقالية (18)",
+    "4. تقييم المثيرات المفضلة كمعززات (SPA)",
+    "5. خطة البرامج التدريبية (ITP)",
+    "6. التدريب (DTT / DTI) وتصحيح الأخطاء",
+    "7. ملحقات التدريب والنماذج (1-5)",
+    "8. المقارنة القبلية والبعدية",
+    "9. تقرير الأسرة وأرشفة الملف",
+]
+
 TRANSITION_AXES = [
     "1. الدرجة الكلية للمعالم النمائية (Overall Milestones)",
     "2. الدرجة الكلية لعوائق التعلم (Overall Barriers)",
@@ -296,7 +322,6 @@ TRANSITION_AXES = [
     "18. استخدام أدوات التقييم الذاتي وضبط النفس (Self-Management)",
 ]
 
-# أزواج العرض المزدوج الـ 15 المطابقة لنموذج Paired Stimulus (6 items)
 PAIRED_TRIALS_TEMPLATE = [
     (1, "A", "B"),
     (2, "C", "A"),
@@ -401,7 +426,7 @@ INITIAL_OBJECTIVES = {
 
 # تهيئة حالة الجلسة
 if "selected_tool" not in st.session_state:
-  st.session_state.selected_tool = "1. تقييم المعالم النمائية (170)"
+  st.session_state.selected_tool = "القائمة الرئيسية"
 if "case_id" not in st.session_state:
   st.session_state.case_id = "4180"
 if "chrono_age" not in st.session_state:
@@ -420,10 +445,21 @@ if "pre_barriers_total" not in st.session_state:
   st.session_state.pre_barriers_total = 72
 if "transition_scores" not in st.session_state:
   st.session_state.transition_scores = {ax: 2 for ax in TRANSITION_AXES}
-if "trials" not in st.session_state:
-  st.session_state.trials = []
 if "grid_cells" not in st.session_state:
   st.session_state.grid_cells = {}
+
+# حالة نموذج DTT الرسمي (10 محاولات)
+if "dtt_block_trials" not in st.session_state:
+  st.session_state.dtt_block_trials = [
+      {"المحاولة": i, "الاستجابة": "C", "نوع المساعدة": "-", "ملاحظات": ""}
+      for i in range(1, 11)
+  ]
+if "dtt_session_notes" not in st.session_state:
+  st.session_state.dtt_session_notes = ""
+if "dtt_next_step" not in st.session_state:
+  st.session_state.dtt_next_step = "الانتقال إلى MT2 مع مشتت غير معروف"
+if "dtt_dc_status" not in st.session_state:
+  st.session_state.dtt_dc_status = False
 
 # حالة تقييم المعززات (SPA)
 if "spa_items_6" not in st.session_state:
@@ -440,7 +476,7 @@ if "spa_paired_choices" not in st.session_state:
 if "spa_top_reinforcers" not in st.session_state:
   st.session_state.spa_top_reinforcers = ["فقاعات الصابون", "سيارة ضوئية"]
 
-# حالة ملحقات التدريب (1 - 5)
+# حالة ملحقات التدريب (1 - 5) والحالات الأربع للرسم التراكمي
 if "tracking_items" not in st.session_state:
   st.session_state.tracking_items = [
       {
@@ -468,10 +504,11 @@ if "mastered_items" not in st.session_state:
   ]
 if "cumulative_history" not in st.session_state:
   st.session_state.cumulative_history = [
-      {"الأسبوع": "خط الأساس", "التاريخ": "2026-11-15", "المهارات المتقنة التراكمية": 12, "ملاحظة": "بداية البرنامج"},
-      {"الأسبوع": "أسبوع 1", "التاريخ": "2026-11-22", "المهارات المتقنة التراكمية": 15, "ملاحظة": "انتظام التدريب"},
-      {"الأسبوع": "أسبوع 2", "التاريخ": "2026-11-29", "المهارات المتقنة التراكمية": 19, "ملاحظة": "تعميم الطلب"},
-      {"الأسبوع": "أسبوع 3", "التاريخ": "2026-12-06", "المهارات المتقنة التراكمية": 24, "ملاحظة": "إتقان 5 أهداف"},
+      {"الأسبوع": "أسبوع 1", "التاريخ": "2026-11-01", "المهارات المتقنة التراكمية": 2, "الحالة": "اعتيادي", "ملاحظة": "إتقان هدفين"},
+      {"الأسبوع": "أسبوع 2", "التاريخ": "2026-11-08", "المهارات المتقنة التراكمية": 5, "الحالة": "اعتيادي", "ملاحظة": "إتقان 3 أهداف جديدة"},
+      {"الأسبوع": "أسبوع 3", "التاريخ": "2026-11-15", "المهارات المتقنة التراكمية": None, "الحالة": "غياب أسبوع كامل (Break)", "ملاحظة": "غياب الطالب - كسر خط البيانات"},
+      {"الأسبوع": "أسبوع 4", "التاريخ": "2026-11-22", "المهارات المتقنة التراكمية": 9, "الحالة": "اعتيادي", "ملاحظة": "العودة وإتقان 4 أهداف"},
+      {"الأسبوع": "أسبوع 5", "التاريخ": "2026-11-29", "المهارات المتقنة التراكمية": 9, "الحالة": "حضور جزئي (Plateau)", "ملاحظة": "حضر جلسة واحدة من 3"},
   ]
 
 # إعدادات لوحة التحكم الخاصة بالمشرفة فقط
@@ -511,13 +548,13 @@ st.markdown(
     <div><span class="hero-badge">إشراف إكلينيكي: غادة فيصل • محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)</span></div>
     <div class="hero-brand">بازل</div>
     <div class="hero-title">{st.session_state.cfg_clinic_name}</div>
-    <div class="hero-desc">المرحلة الأولى: التقييمات الإكلينيكية والمعززات • المرحلة الثانية: ملحقات التدريب والمتابعة</div>
+    <div class="hero-desc">التقييمات الإكلينيكية • التدريب المتسلسل والتزامني (DTT / DTI) • والملحقات الرسمية</div>
 </div>
 """,
     unsafe_allow_html=True,
 )
 
-# 4. شريط تعريف الحالة
+# 4. شريط تعريف الحالة السريع
 col_id, col_age, col_name, col_rnd = st.columns([1.2, 1.2, 1.3, 1.5])
 with col_id:
   st.session_state.case_id = st.text_input("رقم الملف", value=st.session_state.case_id)
@@ -535,53 +572,37 @@ with col_rnd:
 case_id = st.session_state.case_id
 chrono_age = st.session_state.chrono_age
 child_code = st.session_state.child_code
-
-# 5. التنظيم الهيكلي: أولاً التقييمات الإكلينيكية (4 بطاقات)
-st.markdown("<div class='section-header-pill'>المرحلة الأولى: منظومة التقييمات الإكلينيكية وتحديد المعززات</div>", unsafe_allow_html=True)
-e1, e2, e3, e4 = st.columns(4)
-with e1:
-  if st.button("◈ 1. المعالم\n(170 معلماً)"):
-    st.session_state.selected_tool = "1. تقييم المعالم النمائية (170)"
-with e2:
-  if st.button("▣ 2. العوائق\n(24 عائقاً)"):
-    st.session_state.selected_tool = "2. تقييم عوائق التعلم (24)"
-with e3:
-  if st.button("🧭 3. الانتقالية\n(18 محوراً)"):
-    st.session_state.selected_tool = "3. تقييم الجاهزية الانتقالية (18)"
-with e4:
-  if st.button("★ 4. المعززات\n(نماذج SPA)"):
-    st.session_state.selected_tool = "4. تقييم المثيرات المفضلة كمعززات (SPA)"
-
-# ثانياً: ملحقات التدريب وبرامج التدخل (6 بطاقات)
-st.markdown("<div class='section-header-pill'>المرحلة الثانية: برامج التدخل وملحقات التدريب (1–5)</div>", unsafe_allow_html=True)
-t1, t2, t3 = st.columns(3)
-with t1:
-  if st.button("◎ خطة البرامج (ITP)\n(حد أقصى 5 برامج)"):
-    st.session_state.selected_tool = "خطة البرامج التدريبية (ITP)"
-with t2:
-  if st.button("📑 الملحقات التدريبية\n(نماذج 1 إلى 5)"):
-    st.session_state.selected_tool = "ملحقات التدريب والنماذج (1-5)"
-with t3:
-  if st.button("◩ جمع البيانات DTT\n(تسجيل الجلسة)"):
-    st.session_state.selected_tool = "ورقة جمع البيانات DTT"
-
-t4, t5, t6 = st.columns(3)
-with t4:
-  if st.button("❖ تدريب البطاقات\n(قاعدة 80/20)"):
-    st.session_state.selected_tool = "دليل تدريب البطاقات وقاعدة 80/20"
-with t5:
-  if st.button("⇄ قبلي / بعدي\n(قياس الأثر)"):
-    st.session_state.selected_tool = "المقارنة القبلية والبعدية"
-with t6:
-  if st.button("▤ تقرير الأسرة\nوالأرشفة الرقمية"):
-    st.session_state.selected_tool = "تقرير الأسرة وأرشفة الملف"
-
-st.divider()
 active = st.session_state.selected_tool
-st.markdown(
-    f"<h3 style='color:#2C3E35; font-weight:800; text-align:right;'>الوحدة النشطة: {active} ({st.session_state.eval_round})</h3>",
-    unsafe_allow_html=True,
-)
+
+# دالة شريط التنقل وزر الرجوع و Pagination
+def render_nav_bar(key_suffix="top"):
+  if active in PAGES_SEQUENCE and active != "القائمة الرئيسية":
+    curr_idx = PAGES_SEQUENCE.index(active)
+    total_pages = len(PAGES_SEQUENCE) - 1
+    n1, n2, n3, n4 = st.columns([1.4, 1.1, 1.4, 1.1])
+    with n1:
+      if st.button("→ القائمة الرئيسية", key=f"home_{key_suffix}"):
+        st.session_state.selected_tool = "القائمة الرئيسية"
+        st.rerun()
+    with n2:
+      if curr_idx > 1:
+        if st.button("▶ السابق", key=f"prev_{key_suffix}"):
+          st.session_state.selected_tool = PAGES_SEQUENCE[curr_idx - 1]
+          st.rerun()
+    with n3:
+      st.markdown(
+          f"<div class='nav-status-pill'>صفحة {curr_idx} من {total_pages}</div>",
+          unsafe_allow_html=True,
+      )
+    with n4:
+      if curr_idx < total_pages:
+        if st.button("التالي ◀", key=f"next_{key_suffix}"):
+          st.session_state.selected_tool = PAGES_SEQUENCE[curr_idx + 1]
+          st.rerun()
+  elif active == "لوحة التحكم الإشرافية الخاصة":
+    if st.button("→ رجوع للقائمة الرئيسية", key=f"home_adm_{key_suffix}"):
+      st.session_state.selected_tool = "القائمة الرئيسية"
+      st.rerun()
 
 # الحسابات السريرية المشتركة
 def calc_dev_age(total_pts):
@@ -638,6 +659,61 @@ def init_official_doc(title_text):
   h = doc.add_heading(title_text, 1)
   h.alignment = WD_ALIGN_PARAGRAPH.RIGHT
   return doc
+
+# =========================================================
+# الصفحة الرئيسية (فهرس الوحدات المنظم)
+# =========================================================
+if active == "القائمة الرئيسية":
+  m_top1, m_top2, m_top3, m_top4 = st.columns(4)
+  m_top1.metric("المعالم", f"{total_milestones} من 170")
+  m_top2.metric("العوائق", f"{total_barriers} من 96")
+  m_top3.metric("الانتقالية", f"{total_transition} من 90")
+  m_top4.metric("العمر التطوري", f"{dev_age} ش")
+
+  st.markdown("<div class='section-header-pill'>المرحلة الأولى: منظومة التقييمات الإكلينيكية وتحديد المعززات</div>", unsafe_allow_html=True)
+  e1, e2 = st.columns(2)
+  with e1:
+    if st.button("◈ 1. تقييم المعالم النمائية (170 معلماً)\nالمستويات الثلاثة والشبكة التفصيلية"):
+      st.session_state.selected_tool = "1. تقييم المعالم النمائية (170)"
+      st.rerun()
+    if st.button("🧭 3. تقييم الجاهزية الانتقالية (18 محوراً)\nتحديد التنسيب التعليمي (LRE)"):
+      st.session_state.selected_tool = "3. تقييم الجاهزية الانتقالية (18)"
+      st.rerun()
+  with e2:
+    if st.button("▣ 2. تقييم عوائق التعلم (24 عائقاً)\nتحديد أولويات التدخل السلوكي (BIP)"):
+      st.session_state.selected_tool = "2. تقييم عوائق التعلم (24)"
+      st.rerun()
+    if st.button("★ 4. تقييم المعززات (SPA)\nالمفرد، المزدوج، المتعدد، والسلوك الحر"):
+      st.session_state.selected_tool = "4. تقييم المثيرات المفضلة كمعززات (SPA)"
+      st.rerun()
+
+  st.markdown("<div class='section-header-pill'>المرحلة الثانية: برامج التدريب (DTT / DTI) والملحقات الرسمية</div>", unsafe_allow_html=True)
+  t1, t2 = st.columns(2)
+  with t1:
+    if st.button("◎ 5. خطة البرامج التدريبية (ITP)\nترتيب الأولويات بحد أقصى 5 برامج نشطة"):
+      st.session_state.selected_tool = "5. خطة البرامج التدريبية (ITP)"
+      st.rerun()
+    if st.button("📑 7. ملحقات التدريب الرسمية (1 – 5)\nالتتبع، الرسم التراكمي، الفحص Y/N، المتقن"):
+      st.session_state.selected_tool = "7. ملحقات التدريب والنماذج (1-5)"
+      st.rerun()
+    if st.button("▤ 9. تقرير الأسرة والأرشفة الرقمية\nتصدير ملخص الأسرة وحفظ ملف الحالة"):
+      st.session_state.selected_tool = "9. تقرير الأسرة وأرشفة الملف"
+      st.rerun()
+  with t2:
+    if st.button("❖ 6. التدريب (DTT / DTI) وتصحيح الأخطاء\nالمساعدات، الاقتران، المراحل، ونموذج 10 محاولات"):
+      st.session_state.selected_tool = "6. التدريب (DTT / DTI) وتصحيح الأخطاء"
+      st.rerun()
+    if st.button("⇄ 8. المقارنة القبلية والبعدية\nقياس الأثر النمائي بين بداية ونهاية العام"):
+      st.session_state.selected_tool = "8. المقارنة القبلية والبعدية"
+      st.rerun()
+
+else:
+  # عرض شريط التنقل وزر الرجوع في أعلى كل صفحة فرعية
+  render_nav_bar("top")
+  st.markdown(
+      f"<h3 style='color:#2C3E35; font-weight:800; text-align:right; margin-top:10px;'>{active}</h3>",
+      unsafe_allow_html=True,
+  )
 
 # =========================================================
 # لوحة التحكم الإشرافية الخاصة
@@ -763,10 +839,6 @@ elif active == "1. تقييم المعالم النمائية (170)":
   m1.metric("رصيد المعالم النمائية", f"{sum(st.session_state.scores.values())} من 170")
   m2.metric("العمر التطوري التقديري", f"{dev_age} شهراً (فجوة {clinical_gap} ش)")
 
-  m3, m4 = st.columns(2)
-  m3.metric("عبء عوائق التعلم", f"{total_barriers} من 96")
-  m4.metric("الجاهزية الانتقالية", f"{total_transition} من 90")
-
   plt.close("all")
   fig, ax = plt.subplots(figsize=(9, 6))
   fig.patch.set_facecolor("#FFFFFF")
@@ -792,10 +864,8 @@ elif active == "1. تقييم المعالم النمائية (170)":
   doc = init_official_doc(f"{st.session_state.cfg_clinic_name} | التقرير السريري الشامل - ملف {case_id}")
   doc.add_paragraph(f"التاريخ: {today_str} | دورة التقييم: {st.session_state.eval_round} | رمز الحالة: {child_code} | العمر الزمني: {chrono_age} شهراً")
   doc.add_paragraph(f"المعالم النمائية: {sum(st.session_state.scores.values())} من 170 (العمر التطوري: {dev_age} شهراً) | عوائق التعلم: {total_barriers} من 96 | الجاهزية الانتقالية: {total_transition} من 90")
-  doc.add_heading("الاستنتاجات الإكلينيكية والتوصيات:", 2)
   for f in findings:
     doc.add_paragraph(f, style="List Bullet")
-  doc.add_heading("تفصيل الدرجات عبر المجالات الـ 16:", 2)
   for k, v in st.session_state.scores.items():
     doc.add_paragraph(f"{DOMAIN_ARABIC_NAMES[k]}: {v}", style="List Bullet")
   buf = io.BytesIO()
@@ -810,9 +880,7 @@ elif active == "2. تقييم عوائق التعلم (24)":
       """
       <div class='guide-box'>
       <strong>التعريف وآلية التطبيق:</strong> يفحص هذا القسم <strong>24 عائقاً</strong> سلوكياً ونمائياً على مقياس من (0 إلى 4):<br>
-      • <strong>(0–1):</strong> العائق غائب أو في حده الأدنى.<br>
-      • <strong>(2):</strong> العائق متوسط التأثير، ويحتاج لتعديل أساليب التدريس وضبط المثيرات.<br>
-      • <strong>(3–4):</strong> العائق حرج وشديد، ويتطلب خطة تدخل سلوكي مخصصة (BIP) قبل أو بالتوازي مع تدريس المعالم.
+      • <strong>(0–1):</strong> العائق غائب أو في حده الأدنى. | <strong>(2):</strong> متوسط التأثير يتطلب تعديل أساليب التدريس وضبط المثيرات. | <strong>(3–4):</strong> عائق حرج وشديد يتطلب خطة تدخل سلوكي مخصصة (BIP).
       </div>
       """,
       unsafe_allow_html=True,
@@ -828,9 +896,8 @@ elif active == "2. تقييم عوائق التعلم (24)":
   m2.metric("العوائق الحرجة (درجة 3–4)", f"{len(high_barriers)} عوائق")
 
   if high_barriers:
-    st.subheader("العوائق الحرجة ذات الأولوية الإكلينيكية المباشرة (3–4):")
     for hb, score in high_barriers.items():
-      st.warning(f"**{hb} ({score} من 4):** يتطلب خطة تدخل سلوكي مخصصة (BIP) قبل أو بالتوازي مع تدريس المعالم النمائية.")
+      st.warning(f"**{hb} ({score} من 4):** أولوية إكلينيكية مباشرة تتطلب خطة تدخل سلوكي مخصصة (BIP).")
 
 # =========================================================
 # 3. تقييم الجاهزية الانتقالية (18 محوراً)
@@ -839,8 +906,8 @@ elif active == "3. تقييم الجاهزية الانتقالية (18)":
   st.markdown(
       """
       <div class='guide-box'>
-      <strong>التعريف وآلية التطبيق:</strong> يمثل هذا التقييم معياراً إكلينيكياً دقيقاً لتحديد التنسيب التعليمي الأنسب ونقل الطفل نحو بيئة تعليمية أقل تقييداً (LRE) عبر <strong>18 محوراً</strong> (من 1 إلى 5 نقاط = 90 نقطة):<br>
-      • <strong>(18–35 نقطة):</strong> تدخل سلوكي مكثف فردي (1:1). | <strong>(36–60 نقطة):</strong> دمج جزئي أو صفوف تربية خاصة صغيرة. | <strong>(61–90 نقطة):</strong> جاهزية متقدمة للدمج الكامل.
+      <strong>التعريف وآلية التطبيق:</strong> معيار إكلينيكي لتحديد التنسيب التعليمي الأنسب ونقل الطفل نحو البيئة الأقل تقييداً (LRE) عبر <strong>18 محوراً</strong> (من 1 إلى 5 نقاط = 90 نقطة):<br>
+      • <strong>(18–35):</strong> تدخل فردي مكثف (1:1). | <strong>(36–60):</strong> دمج جزئي أو صفوف تمكين. | <strong>(61–90):</strong> جاهزية متقدمة للدمج الكامل.
       </div>
       """,
       unsafe_allow_html=True,
@@ -852,33 +919,19 @@ elif active == "3. تقييم الجاهزية الانتقالية (18)":
 
   t_total = sum(st.session_state.transition_scores.values())
   placement_msg = get_placement_recommendation(t_total)
-
   m1, m2 = st.columns(2)
-  m1.metric("درجة الجاهزية الانتقالية الكلية", f"{t_total} من 90")
-  level_label = "منخفض (1:1 مكثف)" if t_total <= 35 else ("متوسط (دمج جزئي)" if t_total <= 60 else "مرتفع (دمج كامل LRE)")
-  m2.metric("مستوى التنسيب التعليمي", level_label)
-
+  m1.metric("درجة الجاهزية الانتقالية", f"{t_total} من 90")
+  m2.metric("مستوى التنسيب", "منخفض (1:1)" if t_total <= 35 else ("متوسط (دمج جزئي)" if t_total <= 60 else "مرتفع (دمج كامل)"))
   st.markdown(f"<div dir='rtl' class='clinical-card'><strong>قرار التنسيب التعليمي الموصى به:</strong><br>{placement_msg}</div>", unsafe_allow_html=True)
 
-  doc_tr = init_official_doc(f"{st.session_state.cfg_clinic_name} | تقرير الجاهزية الانتقالية والتنسيب (LRE) - ملف {case_id}")
-  doc_tr.add_paragraph(f"التاريخ: {today_str} | رمز الحالة: {child_code} | الدرجة الكلية: {t_total} من 90")
-  doc_tr.add_paragraph(placement_msg)
-  for ax_name, val in st.session_state.transition_scores.items():
-    doc_tr.add_paragraph(f"{ax_name}: {val} من 5", style="List Bullet")
-  buf_tr = io.BytesIO()
-  doc_tr.save(buf_tr)
-  st.download_button("📥 تحميل تقرير الجاهزية الانتقالية (Word)", data=buf_tr.getvalue(), file_name=f"Puzzle_Transition_{case_id}_{today_str}.docx", use_container_width=True)
-
 # =========================================================
-# 4. تقييم المثيرات المفضلة كمعززات (SPA) – النماذج الأربعة
+# 4. تقييم المثيرات المفضلة كمعززات (SPA)
 # =========================================================
 elif active == "4. تقييم المثيرات المفضلة كمعززات (SPA)":
   st.markdown(
       """
       <div class='guide-box'>
-      <strong>دليل تقييم المثيرات المفضلة كمعززات (Stimulus Preference Assessment - SPA):</strong><br>
-      إجراءات ممنهجة مبنية على الملاحظة والتجربة لبناء قائمة بالمعززات المحتملة مرتبة هرمياً من الأعلى تفضيلاً <strong>(HP)</strong> إلى المتوسطة <strong>(MP)</strong> فالمنخفضة <strong>(LP)</strong>.<br>
-      <strong>تنبيه إكلينيكي:</strong> تجنب الجمع بين الطعام والألعاب في تقييم واحد (لأن الأطفال يختارون الطعام أولاً)، وارتدِ القفازات عند تقييم المأكولات، وتذكّر أن نتائج SPA تحدد <em>«معززات محتملة»</em> يجب اختبار أثرها الفعلي على زيادة السلوك لاحقاً.
+      <strong>دليل تقييم المثيرات المفضلة كمعززات (SPA):</strong> إجراءات ممنهجة لبناء قائمة بالمعززات المحتملة مرتبة هرمياً من الأعلى تفضيلاً <strong>(HP)</strong> إلى المتوسطة <strong>(MP)</strong> فالمنخفضة <strong>(LP)</strong>. تجنب الجمع بين الطعام والألعاب في تقييم واحد، وارتدِ القفازات عند تقييم المأكولات، واختبر أثر المعزز المحتمل تجريبياً على السلوك.
       </div>
       """,
       unsafe_allow_html=True,
@@ -891,19 +944,8 @@ elif active == "4. تقييم المثيرات المفضلة كمعززات (SP
       "4. السلوك الحر (15 دقيقة)",
   ])
 
-  # نموذج 1: التقييم عن طريق العرض الزوجي للمثيرات (Paired Stimulus - 6 items)
   with spa_t1:
-    st.markdown(
-        """
-        <div class='guide-box'>
-        <strong>التقديم المزدوج / الاختيار الإجباري (Paired Stimulus - Forced Choice):</strong><br>
-        مناسب للمتعلمين القادرين على الاختيار بين عنصرين ولكنهم غير قادرين على مسح مصفوفات كبيرة. يُعرض عنصران معاً في <strong>15 محاولة</strong>، يُسمح للطفل باختيار واحد فقط (15–30 ثانية للعبة أو قطعة صغيرة للطعام) ويُزال الآخر. تُحسب النسبة بالمعادلة: <code>(عدد مرات الاختيار ÷ 5 مرات عرض) × 100%</code>.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    st.markdown("**تسمية المثيرات الستة (Items A – F):**")
+    st.markdown("<div class='guide-box'><strong>التقديم المزدوج (Paired Stimulus - Forced Choice):</strong> يُعرض عنصران معاً في <strong>15 محاولة</strong>، يُسمح باختيار واحد فقط (15–30ث للعبة أو قطعة صغيرة للطعام) ويُزال الآخر. المعادلة: <code>(عدد مرات الاختيار ÷ 5 مرات عرض) × 100%</code>.</div>", unsafe_allow_html=True)
     c_i1, c_i2, c_i3 = st.columns(3)
     st.session_state.spa_items_6["A"] = c_i1.text_input("Item A", value=st.session_state.spa_items_6["A"])
     st.session_state.spa_items_6["B"] = c_i2.text_input("Item B", value=st.session_state.spa_items_6["B"])
@@ -913,62 +955,30 @@ elif active == "4. تقييم المثيرات المفضلة كمعززات (SP
     st.session_state.spa_items_6["E"] = c_i5.text_input("Item E", value=st.session_state.spa_items_6["E"])
     st.session_state.spa_items_6["F"] = c_i6.text_input("Item F", value=st.session_state.spa_items_6["F"])
 
-    st.markdown("**تسجيل اختيارات المحاولات الـ 15 (مطابق للنموذج الرسمي):**")
     cols_tr_p = st.columns(3)
     for idx, (t_num, opt1, opt2) in enumerate(PAIRED_TRIALS_TEMPLATE):
       with cols_tr_p[idx % 3]:
-        label_1 = f"{opt1} ({st.session_state.spa_items_6[opt1]})"
-        label_2 = f"{opt2} ({st.session_state.spa_items_6[opt2]})"
         choice = st.selectbox(
             f"محاولة {t_num}: {opt1} مقابل {opt2}",
             [opt1, opt2, "لم يختر"],
             index=[opt1, opt2, "لم يختر"].index(st.session_state.spa_paired_choices.get(t_num, opt1)),
-            format_func=lambda x, o1=opt1, o2=opt2: (
-                f"{o1}: {st.session_state.spa_items_6[o1]}" if x == o1 else (f"{o2}: {st.session_state.spa_items_6[o2]}" if x == o2 else "لم يختر")
-            ),
+            format_func=lambda x, o1=opt1, o2=opt2: (f"{o1}: {st.session_state.spa_items_6[o1]}" if x == o1 else (f"{o2}: {st.session_state.spa_items_6[o2]}" if x == o2 else "لم يختر")),
             key=f"spap_{t_num}",
         )
         st.session_state.spa_paired_choices[t_num] = choice
 
-    # حساب النتائج والنسب المئوية
     counts = {k: list(st.session_state.spa_paired_choices.values()).count(k) for k in ["A", "B", "C", "D", "E", "F"]}
     ranked_paired = sorted(counts.items(), key=lambda x: x[1], reverse=True)
-
     res_rows = []
     for code, cnt in ranked_paired:
       pct = round((cnt / 5) * 100, 1)
       tier = "عالي التفضيل (HP)" if pct >= 60 else ("متوسط التفضيل (MP)" if pct >= 40 else "منخفض التفضيل (LP)")
-      res_rows.append({
-          "الرمز": code,
-          "المثير": st.session_state.spa_items_6[code],
-          "مرات الاختيار (من 5)": cnt,
-          "النسبة المئوية": f"{pct}%",
-          "التصنيف الهرمي": tier,
-      })
+      res_rows.append({"الرمز": code, "المثير": st.session_state.spa_items_6[code], "مرات الاختيار (من 5)": cnt, "النسبة المئوية": f"{pct}%", "التصنيف الهرمي": tier})
     st.table(pd.DataFrame(res_rows))
-
-    # تحديث قائمة المعززات العليا تلقائياً لاستخدامها في الخطط والجلسات
     st.session_state.spa_top_reinforcers = [st.session_state.spa_items_6[c] for c, cnt in ranked_paired[:3] if cnt > 0]
 
-    doc_spa1 = init_official_doc(f"نموذج التقييم بالعرض الزوجي للمثيرات (Paired Stimulus) - ملف {case_id}")
-    doc_spa1.add_paragraph(f"Child: {child_code} | Date: {today_str} | الطريقة: (عدد مرات الاختيار ÷ عدد مرات العرض) × 100%")
-    for r in res_rows:
-      doc_spa1.add_paragraph(f"Item {r['الرمز']} ({r['المثير']}): {r['مرات الاختيار (من 5)']} مرات ({r['النسبة المئوية']}) - {r['التصنيف الهرمي']}")
-    buf_spa1 = io.BytesIO()
-    doc_spa1.save(buf_spa1)
-    st.download_button("📥 تحميل نموذج العرض الزوجي (Word)", data=buf_spa1.getvalue(), file_name=f"SPA_PairedStimulus_{case_id}_{today_str}.docx", use_container_width=True)
-
-  # نموذج 2: عرض المثير بشكل مفرد (Single Stimulus - up to 10 items)
   with spa_t2:
-    st.markdown(
-        """
-        <div class='guide-box'>
-        <strong>عرض المثير بشكل مفرد (Single Stimulus – طريقة الاختيار المتتالية):</strong><br>
-        مناسب للأطفال غير القادرين على الاختيار بين عنصرين أو الذين يظهرون سلوكاً صعباً عند سحب الألعاب. يُعرض مثير واحد على طاولة فارغة ويُمنح الطفل (3–5 ثوانٍ) للوصول إليه، ثم يُقاس زمن الانخراط (5–10 ثوانٍ أو أكثر) مع تسجيل سلوك الهروب/المشكلة <code>(AR/PB)</code>.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    st.markdown("<div class='guide-box'><strong>عرض المثير بشكل مفرد (Single Stimulus):</strong> يُعرض مثير واحد على طاولة فارغة ويُمنح الطفل (3–5ث) للوصول إليه، ثم يُقاس زمن الانخراط مع تسجيل الهروب/المشكلة <code>(AR/PB)</code>.</div>", unsafe_allow_html=True)
     ss_rows = []
     for i in range(1, 7):
       c1, c2, c3, c4 = st.columns([2, 1.5, 1.2, 1.3])
@@ -980,74 +990,34 @@ elif active == "4. تقييم المثيرات المفضلة كمعززات (SP
       ss_rows.append({"المثير": item_name, "الاستجابة": resp_type, "مدة الانخراط (ث)": dur_sec, "التصنيف": tier_ss})
     st.table(pd.DataFrame(ss_rows))
 
-  # نموذج 3: الاختيار من متعدد بدون استبدال ومع استبدال (MSWO / MSW)
   with spa_t3:
-    st.markdown(
-        """
-        <div class='guide-box'>
-        <strong>الاختيار من متعدد (MSWO بدون استبدال / MSW مع استبدال – 5 عناصر):</strong><br>
-        تُعرض مصفوفة من 5 عناصر في خط مستقيم ويُطلب من الطفل «اختر واحدة». في <strong>MSWO</strong> لا يُعاد العنصر المختار فتُرتب العناصر حسب مجموع رتب المحاولات (الأقل مجموعاً = الأعلى تفضيلاً HP لأنه اختير أولاً). في <strong>MSW</strong> يُستبدل العنصر المختار مع حجب الرؤية أثناء التبديل.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    ms_mode = st.radio("نوع الاختيار من متعدد:", ["بدون استبدال (MSWO - 5 محاولات)", "مع استبدال (MSW)"], horizontal=True)
+    st.markdown("<div class='guide-box'><strong>الاختيار من متعدد (MSWO بدون استبدال / MSW مع استبدال):</strong> تُعرض 5 عناصر في مصفوفة مستقيمة. في MSWO لا يُعاد العنصر المختار فتُرتب العناصر حسب مجموع رتب المحاولات (الأقل مجموعاً = الأعلى تفضيلاً HP).</div>", unsafe_allow_html=True)
     items_5 = {k: st.session_state.spa_items_6[k] for k in ["A", "B", "C", "D", "E"]}
     ms_cols = st.columns(5)
     ms_selections = {}
     for idx, t_n in enumerate(range(1, 6)):
       with ms_cols[idx]:
-        ms_selections[t_n] = st.selectbox(
-            f"محاولة {t_n} ({6 - t_n} عناصر)",
-            ["A", "B", "C", "D", "E"],
-            index=idx,
-            format_func=lambda x: f"{x}: {items_5[x]}",
-            key=f"mswo_{t_n}",
-        )
+        ms_selections[t_n] = st.selectbox(f"محاولة {t_n}", ["A", "B", "C", "D", "E"], index=idx, format_func=lambda x: f"{x}: {items_5[x]}", key=f"mswo_{t_n}")
     ms_summary = []
     for code, name in items_5.items():
       chosen_trials = [t for t, c in ms_selections.items() if c == code]
       sum_trials = sum(chosen_trials) if chosen_trials else 6
-      pct_ms = round((len(chosen_trials) / 5) * 100, 1)
-      ms_summary.append({
-          "الرمز": code,
-          "المثير": name,
-          "رتب الاختيار": str(chosen_trials) if chosen_trials else "لم يُختر",
-          "مجموع المحاولات": sum_trials,
-          "نسبة الاختيار": f"{pct_ms}%",
-      })
+      ms_summary.append({"الرمز": code, "المثير": name, "رتب الاختيار": str(chosen_trials) if chosen_trials else "لم يُختر", "مجموع المحاولات": sum_trials, "النسبة": f"{round((len(chosen_trials)/5)*100, 1)}%"})
     st.table(pd.DataFrame(sorted(ms_summary, key=lambda x: x["مجموع المحاولات"])))
 
-  # نموذج 4: ملاحظة السلوك الحر (Free Operant Observation)
   with spa_t4:
-    st.markdown(
-        """
-        <div class='guide-box'>
-        <strong>ملاحظة السلوك الحر (Free Operant Observation – 15 دقيقة):</strong><br>
-        مناسب للأطفال الذين ينخرطون في سلوك صعب عند أخذ الألعاب المفضلة بعيداً، لأنه <strong>لا يتم إزالة أي عنصر</strong> بعد المشاركة (لا يُطبق مع المأكولات). تُوضع الألعاب في الغرفة ويُراقب الطفل لمدة 15 دقيقة دون توجيه مع تسجيل مدة وعدد مرات التفاعل.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    st.markdown("<div class='guide-box'><strong>ملاحظة السلوك الحر (Free Operant – 15 دقيقة):</strong> لا يُزال أي عنصر بعد الاختيار (مناسب عند وجود سلوك صعب عند سحب الألعاب، ولا يُطبق مع الطعام).</div>", unsafe_allow_html=True)
     fo_c1, fo_c2, fo_c3 = st.columns(3)
-    fo_item = fo_c1.text_input("النشاط / اللعبة المختارة بحرية:", value="المكعبات المغناطيسية")
-    fo_min = fo_c2.number_input("إجمالي مدة التفاعل (دقائق من 15):", 0.0, 15.0, 6.5, 0.5)
-    fo_freq = fo_c3.number_input("عدد مرات العودة للعنصر:", 0, 50, 4)
-    st.metric("نسبة الانخراط الحر من الجلسة", f"{round((fo_min / 15) * 100, 1)}%")
+    fo_item = fo_c1.text_input("النشاط المختار بحرية:", value="المكعبات المغناطيسية")
+    fo_min = fo_c2.number_input("مدة التفاعل (دقائق من 15):", 0.0, 15.0, 6.5, 0.5)
+    fo_freq = fo_c3.number_input("عدد مرات التفاعل:", 0, 50, 4)
+    st.metric("نسبة الانخراط الحر", f"{round((fo_min / 15) * 100, 1)}%")
 
 # =========================================================
-# المرحلة الثانية - 1: خطة البرامج التدريبية (ITP)
+# 5. خطة البرامج التدريبية (ITP)
 # =========================================================
-elif active == "خطة البرامج التدريبية (ITP)":
-  st.markdown(
-      f"""
-      <div class='guide-box'>
-      <strong>إرشادات تصميم البرامج التدريبية:</strong> يشير «البرنامج» إلى المجال المستهدف، وتُوصي القاعدة الإكلينيكية بتدريب الطالب على <strong>ما لا يزيد عن 5 برامج نشطة</strong> في المرة الواحدة، مع توظيف المعززات العليا المكتشفة في تقييم SPA: <strong>({', '.join(st.session_state.spa_top_reinforcers)})</strong>.
-      </div>
-      """,
-      unsafe_allow_html=True,
-  )
-
+elif active == "5. خطة البرامج التدريبية (ITP)":
+  st.markdown(f"<div class='guide-box'><strong>القاعدة الإكلينيكية:</strong> تدريب الطالب على <strong>ما لا يزيد عن 5 برامج نشطة</strong> في المرة الواحدة، مع البناء على المهارات المعروفة وتوظيف المعززات العليا: <strong>({', '.join(st.session_state.spa_top_reinforcers)})</strong>.</div>", unsafe_allow_html=True)
   foundational_keys = ["Mand", "Listener", "Imitation", "Echoic", "Play", "Social", "Tact", "VP-MTS", "Vocal"]
   intermediate_keys = ["LRFFC", "Intraverbal", "Group", "Linguistic"]
   academic_keys = ["Reading", "Writing", "Math"]
@@ -1060,35 +1030,197 @@ elif active == "خطة البرامج التدريبية (ITP)":
 
   priority_domains = sorted(candidates, key=lambda x: x[1])[:5]
   itp_rows = []
-  criterion_suffix = f" بمعيار إتقان {st.session_state.cfg_mastery_pct}% عبر {st.session_state.cfg_mastery_sessions} جلسات متتالية والتعميم عبر الأشخاص والبيئات."
+  criterion_suffix = f" بمعيار إتقان {st.session_state.cfg_mastery_pct}% عبر {st.session_state.cfg_mastery_sessions} جلسات متتالية والتعميم."
   for idx, (dom, sc) in enumerate(priority_domains, 1):
     base_obj = st.session_state.cfg_objectives.get(dom, "")
-    itp_rows.append({
-        "البرنامج": f"برنامج {idx}: {DOMAIN_ARABIC_NAMES[dom]}",
-        "الرصيد": sc,
-        "الهدف السلوكي (SMART)": base_obj + criterion_suffix,
-    })
-
+    itp_rows.append({"البرنامج": f"برنامج {idx}: {DOMAIN_ARABIC_NAMES[dom]}", "الرصيد": sc, "الهدف السلوكي (SMART)": base_obj + criterion_suffix})
   st.table(pd.DataFrame(itp_rows))
 
-  doc_itp = init_official_doc(f"{st.session_state.cfg_clinic_name} | خطة البرامج التدريبية (ITP) - ملف {case_id}")
-  doc_itp.add_paragraph(f"المعززات المفضلة المعتمدة في التدريب (HP): {', '.join(st.session_state.spa_top_reinforcers)}")
-  for r in itp_rows:
-    doc_itp.add_heading(f"{r['البرنامج']} (الرصيد: {r['الرصيد']})", 2)
-    doc_itp.add_paragraph(r["الهدف السلوكي (SMART)"])
-  buf_itp = io.BytesIO()
-  doc_itp.save(buf_itp)
-  st.download_button("📥 تحميل خطة البرامج التدريبية المعتمدة (Word)", data=buf_itp.getvalue(), file_name=f"Puzzle_ITP_{case_id}_{today_str}.docx", use_container_width=True)
-
 # =========================================================
-# المرحلة الثانية - 2: ملحقات التدريب والنماذج (1 - 5)
+# 6. التدريب المتسلسل والتزامني (DTT / DTI) وتصحيح الأخطاء
 # =========================================================
-elif active == "ملحقات التدريب والنماذج (1-5)":
+elif active == "6. التدريب (DTT / DTI) وتصحيح الأخطاء":
   st.markdown(
       """
       <div class='guide-box'>
-      <strong>تسلسل العمل بعد التقييم وإنتاج الملحقات الخمسة:</strong><br>
-      1. تُنقل العناصر المتقنة في التقييم إلى <strong>ملحق (5)</strong>. | 2. تُسجل الأهداف غير المتقنة أو الجزئية (0.5) في <strong>ملحق (2) ورقة تتبع المهارات</strong>. | 3. تُفحص أسبوعياً قبل التدريب في <strong>ملحق (4) (Y/N)</strong>، وعند تحقيق 3 استجابات (Y) متتالية تُرحّل تلقائياً إلى <strong>ملحق (5)</strong> و<strong>ملحق (3) الرسم التراكمي</strong>.
+      <strong>التعريف الإكلينيكي:</strong><br>
+      • <strong>DTT (Discrete Trial Teaching):</strong> التعليم بالمحاولات المنفصلة التتابعية، كل محاولة لها بداية ونهاية وقابلة للعد <code>(A: S^D → Prompt → B: Response → C: Consequence → ITI)</code> وتُعرف بالتدريب المكثف <strong>(IT / EIBI)</strong>.<br>
+      • <strong>DTI (Discrete Trial Instruction):</strong> التعليم التزامني المتنوع السريع (خلط المجالات بطلاقة عالية)؛ يرفع الانتباه والمرونة ويمنع التحزير العشوائي ويُسرّع التعميم.
+      </div>
+      """,
+      unsafe_allow_html=True,
+  )
+
+  dtt_t1, dtt_t2, dtt_t3, dtt_t4 = st.tabs([
+      "1. ورقة تسجيل DTT (10 محاولات)",
+      "2. أنواع المساعدات والاقتران",
+      "3. مراحل DTT و DTI (1–5)",
+      "4. تصحيح الأخطاء (4-Steps)",
+  ])
+
+  # تبويب 1: ورقة تسجيل بيانات DTT الرسمية (10 محاولات × 6 بلوكات بدون شعار أو علامة مائية)
+  with dtt_t1:
+    st.markdown("<div class='guide-box'><strong>نموذج تسجيل بيانات DTT (10 محاولات):</strong> سجلي استجابة كل محاولة: <strong>(C)</strong> صحيح مستقل، <strong>(I)</strong> خطأ، <strong>(P)</strong> بمساعدة، <strong>(NR)</strong> لا استجابة. تُحسب النسبة المئوية للاستقلالية تلقائياً، وعند تحقيق 100% (أو 3 محاولات متتالية مستقلة حسب الهدف) يُنتقل للمرحلة التالية في خانة <strong>Next</strong>.</div>", unsafe_allow_html=True)
+
+    h1, h2, h3 = st.columns(3)
+    dtt_domain = h1.selectbox("المجال:", list(DOMAIN_ARABIC_NAMES.values()), key="dtt_dom")
+    dtt_trainer = h2.selectbox("المدرب (Trainer):", st.session_state.cfg_therapists, key="dtt_trn")
+    dtt_phase = h3.selectbox(
+        "المرحلة (Phase):",
+        ["Probe", "MT1: T only", "MT2: T+1D", "MT3: T+2D", "EXP: T+SDs", "RR: T1+T2+...", "Fluency", "Mixing (DTI)"],
+        key="dtt_phs",
+    )
+
+    h4, h5 = st.columns(2)
+    dtt_reinforcers = h4.text_input("المعززات المستعملة:", value=", ".join(st.session_state.spa_top_reinforcers))
+    dtt_target_op = h5.text_input("الهدف الإجرائي (SD):", value="أين التفاحة؟ (بدون زيادة أو وصف غير مطلوب)")
+
+    st.markdown("**تسجيل المحاولات العشر (1 – 10):**")
+    prompt_codes = ["-", "FP (جسدي كامل)", "PP (جسدي جزئي)", "M (نمذجة)", "G (إيمائي)", "V (لفظي)", "O (مثير: لون/حجم/مكان)"]
+
+    for idx in range(10):
+      c_t, c_r, c_p, c_n = st.columns([0.7, 1.3, 1.6, 1.8])
+      c_t.markdown(f"<div style='padding-top:28px; font-weight:800;'>محاولة {idx + 1}</div>", unsafe_allow_html=True)
+      st.session_state.dtt_block_trials[idx]["الاستجابة"] = c_r.selectbox(
+          "الاستجابة",
+          ["C", "I", "P", "NR"],
+          index=["C", "I", "P", "NR"].index(st.session_state.dtt_block_trials[idx]["الاستجابة"]),
+          key=f"dtt_r_{idx}",
+          label_visibility="collapsed" if idx > 0 else "visible",
+      )
+      st.session_state.dtt_block_trials[idx]["نوع المساعدة"] = c_p.selectbox(
+          "نوع المساعدة",
+          prompt_codes,
+          index=prompt_codes.index(st.session_state.dtt_block_trials[idx]["نوع المساعدة"]),
+          key=f"dtt_p_{idx}",
+          label_visibility="collapsed" if idx > 0 else "visible",
+      )
+      st.session_state.dtt_block_trials[idx]["ملاحظات"] = c_n.text_input(
+          "ملاحظة المحاولة",
+          value=st.session_state.dtt_block_trials[idx]["ملاحظات"],
+          key=f"dtt_n_{idx}",
+          label_visibility="collapsed" if idx > 0 else "visible",
+      )
+
+    c_count = sum(1 for r in st.session_state.dtt_block_trials if r["الاستجابة"] == "C")
+    pct_correct = round((c_count / 10) * 100, 1)
+
+    m_d1, m_d2, m_d3 = st.columns(3)
+    m_d1.metric("% Correct (الاستقلالية)", f"{pct_correct}%")
+    m_d2.metric("المحاولات الصحيحة", f"{c_count} من 10")
+    st.session_state.dtt_dc_status = m_d3.checkbox("D/C (إيقاف الهدف Discontinue)", value=st.session_state.dtt_dc_status)
+
+    n_col1, n_col2 = st.columns(2)
+    st.session_state.dtt_next_step = n_col1.text_input("ملاحظة لزميلي / الخطوة التالية (Next):", value=st.session_state.dtt_next_step)
+    st.session_state.dtt_session_notes = n_col2.text_input("ملاحظات الجلسة العامة (Session Notes):", value=st.session_state.dtt_session_notes)
+
+    # تصدير ورقة تسجيل بيانات DTT نظيفة بدون أي شعار أو علامة مائية
+    doc_dtt = Document()
+    h_dtt = doc_dtt.add_heading(f"ورقة تسجيل بيانات التدريب (DTT / DTI) - ملف {case_id}", 1)
+    h_dtt.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    doc_dtt.add_paragraph(f"الطالب: {child_code} | التاريخ: {today_str} | المجال: {dtt_domain} | المدرب: {dtt_trainer}")
+    doc_dtt.add_paragraph(f"المرحلة (Phase): {dtt_phase} | الهدف الإجرائي: {dtt_target_op} | المعززات المستعملة: {dtt_reinforcers}")
+    doc_dtt.add_paragraph(f"النتيجة: {pct_correct}% ({c_count} من 10) | الخطوة التالية (Next): {st.session_state.dtt_next_step} | حالة الإيقاف (D/C): {'نعم' if st.session_state.dtt_dc_status else 'لا'}")
+    for r in st.session_state.dtt_block_trials:
+      doc_dtt.add_paragraph(f"Trial {r['المحاولة']}: [{r['الاستجابة']}] | Prompt: {r['نوع المساعدة']} | Notes: {r['ملاحظات']}")
+    if st.session_state.dtt_session_notes:
+      doc_dtt.add_paragraph(f"ملاحظات الجلسة (Session Notes): {st.session_state.dtt_session_notes}")
+
+    buf_dtt = io.BytesIO()
+    doc_dtt.save(buf_dtt)
+    st.download_button("📥 تحميل ورقة تسجيل بيانات DTT (Word - بدون علامة مائية)", data=buf_dtt.getvalue(), file_name=f"DTT_DataSheet_{case_id}_{today_str}.docx", use_container_width=True)
+
+  # تبويب 2: أنواع المساعدات وإدارة الجلسة والاقتران
+  with dtt_t2:
+    st.markdown(
+        """
+        <div class='clinical-card'>
+        <strong>أولاً: تصنيف المساعدات (Prompts) وقوتها:</strong><br>
+        1. <strong>مساعدات الاستجابة (Response Prompts):</strong> الجسدية الكاملة <code>(FP)</code>، الجسدية الجزئية <code>(PP)</code>، النمذجة <code>(M)</code>، الإيمائية <code>(G)</code>، اللفظية <code>(V)</code>، الصور، والتنعيم (يُعد مساعدة).<br>
+        2. <strong>مساعدات المثير (Stimulus Prompts - O):</strong> تعديل اللون، الحجم، العدد، المكان، أو الأبعاد كتلميح بصري.<br>
+        3. <strong>التصنيف الزمني (Time Delay):</strong><br>
+           • <strong>المتزامن (0 ثانية):</strong> المساعدة مباشرة فور المثير التمييزي لمنع الخطأ.<br>
+           • <strong>التأجيل المتتابع (Progressive):</strong> زيادة الفارق الزمني تدريجياً (1ث ← 2ث ← 3ث...) بعد كل مجموعة محاولات ناجحة.<br>
+           • <strong>التأجيل الثابت (Constant):</strong> الانتظار لمدة ثابتة محددة (مثل 3 أو 4 ثوانٍ) في جميع المحاولات.<br>
+        4. <strong>استراتيجيات الخطأ:</strong> <em>بدون خطأ (Errorless)</em> من الأكثر للأقل مساعدة (وزن 5-4-3-2-1)، أو <em>مع السماح بالخطأ (No-No-Prompt)</em>: لا تساعد، لا تساعد، ثم ساعد.
+        </div>
+        <div class='clinical-card'>
+        <strong>ثانياً: إدارة الجلسة والاقتران (Pairing & Instructional Control):</strong><br>
+        • <strong>شقّا الاقتران:</strong> (1) أن يكون المدرب مصدر التعزيز، و(2) ضبط المثير <strong>(Instructional Control)</strong> بإعطاء التعليمة <strong>مرة واحدة فقط</strong> دون تكرار النداء ("عينك.. وين عينك") حتى يتعلم الاستجابة من أول مرة.<br>
+        • <strong>مراحل بناء العلاقة العلاجية (6 خطوات):</strong><br>
+          1. <strong>Giver not taker:</strong> تقديم المعززات مجاناً دون طلب أي مهارة (المعزز مرئي ولا يُنال إلا عبر المدرب، وتجنب المعززات التي وصل فيها لحد التعلق المرضي).<br>
+          2. <strong>Give & take back:</strong> تبديل معزز بمعزز مساوٍ في القيمة ثم إرجاع الأول ليصبح معه الاثنان.<br>
+          3. <strong>Give & take:</strong> أخذ المعزز وتأخير إرجاعه قليلاً للسيطرة على المعززات.<br>
+          4. <strong>Interruption (المقاطعة):</strong> أخذ المعزز والانتظار 3 ثوانٍ ثم إرجاعه، وزيادتها إلى 7 ثوانٍ لـ 3 مرات لتدريب الانتظار.<br>
+          5. <strong>Follow demand (1–4 مهام متقنة):</strong> طلب مهام بسيطة متقنة من ملف الطالب قبل إرجاع المعزز.<br>
+          6. <strong>Construct:</strong> توظيف البيئة الطبيعية (بجانب الباب: افتحه، بجانب الكرسي: اجلس).
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+  # تبويب 3: مراحل DTT و DTI
+  with dtt_t3:
+    st.markdown(
+        """
+        <div class='clinical-card'>
+        <strong>التسلسل المنهجي لمراحل التدريب (DTT → DTI):</strong><br>
+        • <strong>مرحلة الفحص القبلي (Probe):</strong> عرض بطاقة الهدف مع مشتتين غير معروفين (5 محاولات) بدون تعزيز أو فيدباك (فقط "أوك بنكمل"). إذا حقق 4–5/5 فهو <em>معروف (Known)</em> يُنقل للتعميم، وأقل من ذلك يُنقل للتدريب.<br>
+        • <strong>المرحلة 1 – المحاولات المكثفة (Mass Trial):</strong><br>
+          - <strong>MT1:</strong> الهدف منفرداً بدون مشتت مع تعليم بدون خطأ وتعزيز مستمر (المعيار: 3 محاولات متتابعة مستقلة مع الإنهاء السريع لمنع ارتباط B-C دون A).<br>
+          - <strong>MT2:</strong> الهدف مع مشتت واحد غير معروف (مع تنويع المثيرات والأماكن).<br>
+          - <strong>MT3:</strong> الهدف مع مشتتين غير معروفين من نفس المجال (إذا أخطأ 5 مرات نعود للمرحلة السابقة، وبعد 5 دورات نستشير الفريق).<br>
+        • <strong>المرحلة 2 – المحاولات الموسعة (Expanded Trial):</strong> إدخال مشتتات <em>متقنة</em> من مجالات أخرى (Maintenance) بالتدريج: <code>1:1</code> ← <code>2:1</code> ← <code>3:1</code> ← <code>4:1</code> ← <code>5:1</code> (المعيار 5 متتالية أو 80%، وللبطيئين نستخدم <strong>Collapsing 3×3</strong>). <em>ملاحظة: في المهارات بدون مثير بصري مثل التقليد اللفظي والحركي ننتقل من MT1 مباشرة للموسعة.</em><br>
+        • <strong>إجراء الخطوات السبع (7 Steps) عند غياب المشتت المتقن:</strong> (1) الهدف الأول منفرداً، (2) الأول مع غير معروف، (3) الثاني منفرداً، (4) الثاني مع غير معروف، (5) الأول والثاني والسؤال عن الأول، (6) الأول والثاني والسؤال عن الثاني، (7) عرضهما معاً والسؤال عشوائياً عن الاثنين.<br>
+        • <strong>المرحلة 3 – العشوائية (Random Rotation):</strong> مشتتات متقنة من <em>نفس المجال</em> بدون ترتيب، يليها التعميم بعد 24 ساعة عبر الأشخاص والبيئات والمثيرات بدون تعزيز، ثم فحص الاستدامة بعد أسبوع وأسبوعين.<br>
+        • <strong>المرحلة 4 – بناء الطلاقة (Establishing Fluency):</strong> عند إتقان 10 مهارات في المجال، التدريب بالسرعة (5 بطاقات/15ث ← 10ث ← 5ث وصولاً لـ 40–120 بطاقة/دقيقة).<br>
+        • <strong>المرحلة 5 – خلط المجالات بطلاقة (Mixing Trials / DTI):</strong> دمج كافة المجالات المتقنة بطلاقة عالية (تُطبق شهرياً لتثبيت الاحتفاظ والمرونة).
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+  # تبويب 4: مصفوفة تصحيح الأخطاء رباعية الخطوات (4-Step Error Correction)
+  with dtt_t4:
+    st.markdown(
+        """
+        <div class='guide-box'>
+        <strong>إجراء تصحيح الخطأ رباعي الخطوات (4-Step Error Correction):</strong><br>
+        1. <strong>Prompt (المساعدة):</strong> تقديم المساعدة الفورية لضمان الاستجابة الصحيحة.<br>
+        2. <strong>Fading (الإخفاء):</strong> إعادة المثير وتقليل المساعدة فوراً.<br>
+        3. <strong>Distract (التشتيت):</strong> تقديم مهمة متقنة سريعة (مشتت) لكسر الذاكرة القصيرة.<br>
+        4. <strong>Check (الفحص):</strong> إعادة تقديم المثير الأصلي بدون مساعدة للتحقق من الاستقلالية.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    err_stage = st.selectbox(
+        "أين حدث الخطأ أثناء تنفيذ التصحيح؟ (اختر لتحديد البروتوكول العلاجي الفوري):",
+        [
+            "1. الخطأ في خطوة المساعدة (Prompt)",
+            "2. الخطأ في خطوة الإخفاء (Fading)",
+            "3. الخطأ في المشتت (Distract)",
+            "4. الخطأ في خطوة الفحص النهائي (Check)",
+        ],
+    )
+    if "المساعدة" in err_stage:
+      st.warning("**الإجراء الإكلينيكي:** المهارة صعبة على الطفل أو تفتقر لمهارات مسبقة؛ نعمل على: (1) تدريب المهارات المسبقة كالتواصل البصري، (2) تحليل المهارة وتسهيلها، (3) رفع مستوى المساعدة، أو (4) تعليم الطفل الاستجابة للمساعدة (Prompt) نفسها.")
+    elif "الإخفاء" in err_stage:
+      st.warning("**الإجراء الإكلينيكي:** نسحب المحاولة تدريجياً بالعمل على **مساعدة + مشتت (P & D)** لـ 5 إلى 10 مرات متتالية (أو مساعدة ومشتتين) ثم ننتقل لخطوة الفحص (Check).")
+    elif "المشتت" in err_stage:
+      st.warning("**الإجراء الإكلينيكي:** قد يكون الطفل نسي المشتت المتقن أو وُضع بالخطأ؛ نطبق **4-Steps** على المشتت لـ 4 دورات، وإذا استمر الخطأ نُعيد المشتت إلى مرحلة التدريب.")
+    else:
+      st.warning("**الإجراء الإكلينيكي:** نطبق تسلسل **P - F - D** (مساعدة ← إخفاء ← مشتت) ثم نعيد الفحص (Check) للتأكد من ثبات الاستجابة.")
+
+# =========================================================
+# 7. ملحقات التدريب والنماذج (1 - 5) وحالات الرسم التراكمي
+# =========================================================
+elif active == "7. ملحقات التدريب والنماذج (1-5)":
+  st.markdown(
+      """
+      <div class='guide-box'>
+      <strong>آلية العمل اليومية بالملحقات (1–5):</strong> يُجرى الفحص الأسبوعي/اليومي في أول 10–15 دقيقة من الجلسة عبر <strong>ملحق (4) (Probe Sheet)</strong> بمحاولة واحدة يومياً لكل هدف؛ وعند تحقيق <strong>3 استجابات (Y) متتالية عبر 3 أيام</strong> (ومع 3 أخصائيين للتعميم) يُسجل تاريخ الإتقان في <strong>ملحق (2)</strong> ويُرحّل الهدف تلقائياً إلى <strong>ملحق (5) العناصر المتقنة</strong> و<strong>ملحق (3) الرسم التراكمي</strong>.
       </div>
       """,
       unsafe_allow_html=True,
@@ -1098,12 +1230,11 @@ elif active == "ملحقات التدريب والنماذج (1-5)":
       "ملحق (1): نموذج التقييم",
       "ملحق (2): تتبع المهارات",
       "ملحق (3): الرسم التراكمي",
-      "ملحق (4): الفحص الأسبوعي (Y/N)",
-      "ملحق (5): العناصر المتقنة (1-100)",
+      "ملحق (4): الفحص (Y/N)",
+      "ملحق (5): المتقن (1-100)",
   ])
 
   with app_t1:
-    st.markdown("<div class='guide-box'><strong>ملحق (1) – نموذج تسجيل البيانات الرئيسي:</strong> يوثق درجات الطالب عبر المستويات الثلاثة (الأول 1–5، الثاني 6–10، الثالث 11–15) لدورة التقييم الحالية.</div>", unsafe_allow_html=True)
     df_m1 = pd.DataFrame([
         {
             "المجال": DOMAIN_ARABIC_NAMES[k],
@@ -1115,18 +1246,13 @@ elif active == "ملحقات التدريب والنماذج (1-5)":
         for k in st.session_state.scores.keys()
     ])
     st.table(df_m1)
-    buf_m1 = io.BytesIO()
-    with pd.ExcelWriter(buf_m1, engine="openpyxl") as writer:
-      df_m1.to_excel(writer, index=False, sheet_name="Appendix_1_Master_Grid")
-    st.download_button("📥 تصدير ملحق (1): نموذج تسجيل البيانات (Excel)", data=buf_m1.getvalue(), file_name=f"Appendix1_MasterGrid_{case_id}_{today_str}.xlsx", use_container_width=True)
 
   with app_t2:
-    st.markdown("<div class='guide-box'><strong>ملحق (2) – ورقة تتبع المهارات (Skill Tracking Sheet):</strong> مخصصة لتوثيق المهارات التي يتم العمل عليها حالياً (الجزئية 0.5 أو الأهداف الجديدة) مع تاريخ التقديم وتاريخ الإتقان وتفاصيل التعميم.</div>", unsafe_allow_html=True)
     with st.expander("➕ إضافة هدف جديد إلى ورقة تتبع المهارات", expanded=False):
       new_dom = st.selectbox("البرنامج / المجال:", list(DOMAIN_ARABIC_NAMES.values()), key="trk_dom")
       new_sd = st.text_input("الهدف التدريبي / المثير التمييزي (SD):", placeholder="مثال: ما هذا؟ (قطة)")
-      new_intro = st.text_input("تاريخ التقديم (اكتبي 'التقييم' أو التاريخ):", value=today_str)
-      new_gen = st.text_input("ملاحظات التعميم (الأشخاص / البيئات):", value="قيد التدريب")
+      new_intro = st.text_input("تاريخ التقديم:", value=today_str)
+      new_gen = st.text_input("ملاحظات التعميم (3 أخصائيين / بيئات):", value="قيد التدريب")
       if st.button("◈ إضافة الهدف لورقة التتبع") and new_sd:
         st.session_state.tracking_items.append({
             "المجال": new_dom,
@@ -1151,46 +1277,77 @@ elif active == "ملحقات التدريب والنماذج (1-5)":
     ])
     st.table(df_m2)
 
-    doc_m2 = init_official_doc(f"ملحق (2): ورقة تتبع المهارات (Skill Tracking Sheet) - ملف {case_id}")
-    for idx, item in enumerate(st.session_state.tracking_items, 1):
-      doc_m2.add_paragraph(f"{idx}. [{item['المجال']}] الهدف: {item['الهدف / المثير (SD)']} | التقديم: {item['تاريخ التقديم']} | الإتقان: {item['تاريخ الإتقان']} | التعميم: {item['ملاحظات التعميم']}")
-    buf_m2 = io.BytesIO()
-    doc_m2.save(buf_m2)
-    st.download_button("📥 تحميل ملحق (2): ورقة تتبع المهارات (Word)", data=buf_m2.getvalue(), file_name=f"Appendix2_SkillTracking_{case_id}_{today_str}.docx", use_container_width=True)
-
   with app_t3:
-    st.markdown("<div class='guide-box'><strong>ملحق (3) – الرسم البياني التراكمي للمهارات المكتسبة:</strong> يوضح التراكم الأسبوعي للمهارات المتقنة بدءاً من خط الأساس (Y-axis) عبر الزمن (X-axis). يجب أن يبقى الخط تصاعدياً أو ثابتاً، وأي انخفاض يشير لمشكلة في الاحتفاظ تستدعي المراجعة.</div>", unsafe_allow_html=True)
-    with st.expander("➕ تسجيل نقطة بيانات أسبوعية جديدة", expanded=False):
-      wk_lbl = st.text_input("الأسبوع / الفترة الزمنية:", value=f"أسبوع {len(st.session_state.cumulative_history)}")
-      cum_val = st.number_input("إجمالي المهارات المتقنة التراكمية (Y-axis):", 0, 500, st.session_state.cumulative_history[-1]["المهارات المتقنة التراكمية"] + 3)
-      wk_note = st.selectbox("حالة الأسبوع / ملاحظات:", ["انتظام التدريب", "إتقان أهداف جديدة", "عطلة نهاية أسبوع / إجازة", "غياب الطالب (A)", "لا توجد بيانات (ND)"])
+    st.markdown(
+        """
+        <div class='guide-box'>
+        <strong>قواعد التسجيل البصري الأربعة في الرسم التراكمي:</strong><br>
+        1. <strong>الاعتيادي والثبات (Plateau):</strong> جمع المهارات المتقنة الجديدة مع المجموع السابق (خط تصاعدي أو أفقي مستوٍ، ولا ينخفض أبداً).<br>
+        2. <strong>غياب أسبوع كامل (Data Path Break):</strong> تُترك خانة الأسبوع فارغة ولا يُوصل الخط بين الأسبوع السابق واللاحق.<br>
+        3. <strong>حضور جزئي دون إتقان (Partial Attendance):</strong> تثبت النقطة عند نفس المستوى السابق مع توصيل الخط وكتابة هامش (حضر جلسة واحدة مثلاً).<br>
+        4. <strong>انقطاع طويل لأكثر من شهر (Phase Change Line):</strong> يُرسم خط رأسي متقطع، ويُجرى فحص ثبات (Maintenance Probe) عند العودة.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    with st.expander("➕ تسجيل نقطة في الرسم التراكمي", expanded=False):
+      wk_lbl = st.text_input("الأسبوع / الفترة:", value=f"أسبوع {len(st.session_state.cumulative_history) + 1}")
+      case_type = st.selectbox(
+          "حالة الأسبوع:",
+          [
+              "اعتيادي (إضافة مهارات متقنة)",
+              "ثبات (Plateau - لم يتقن جديد)",
+              "حضور جزئي (Partial Attendance)",
+              "غياب أسبوع كامل (Data Path Break)",
+              "انقطاع طويل > شهر (Phase Change Line)",
+          ],
+      )
+      last_valid = next((r["المهارات المتقنة التراكمية"] for r in reversed(st.session_state.cumulative_history) if r["المهارات المتقنة التراكمية"] is not None), 0)
+      cum_val = st.number_input("إجمالي المهارات المتقنة التراكمية:", 0, 500, int(last_valid))
+      wk_note = st.text_input("هامش / ملاحظة توضيحية:", value="حضر كافة الجلسات")
       if st.button("◈ إضافة النقطة للرسم التراكمي"):
+        final_y = None if "غياب أسبوع كامل" in case_type else cum_val
         st.session_state.cumulative_history.append({
             "الأسبوع": wk_lbl,
             "التاريخ": today_str,
-            "المهارات المتقنة التراكمية": cum_val,
+            "المهارات المتقنة التراكمية": final_y,
+            "الحالة": case_type,
             "ملاحظة": wk_note,
         })
         st.rerun()
 
     plt.close("all")
-    fig_cum, ax_cum = plt.subplots(figsize=(8.5, 4.5))
+    fig_cum, ax_cum = plt.subplots(figsize=(8.8, 4.6))
     fig_cum.patch.set_facecolor("#FFFFFF")
     ax_cum.set_facecolor("#FAF8F5")
+
+    x_indices = np.arange(len(st.session_state.cumulative_history))
     x_labels = [f"{r['الأسبوع']}\n({r['التاريخ']})" for r in st.session_state.cumulative_history]
-    y_vals = [r["المهارات المتقنة التراكمية"] for r in st.session_state.cumulative_history]
-    ax_cum.plot(x_labels, y_vals, marker="o", color="#2C3E35", linewidth=2.5, markersize=8)
-    for i, txt in enumerate(y_vals):
-      ax_cum.annotate(f"{txt}", (x_labels[i], y_vals[i]), textcoords="offset points", xytext=(0, 8), ha="center", fontweight="bold", color="#B85D3B")
-    ax_cum.set_ylim(0, max(y_vals + [30]) + 10)
+    y_vals = [r["المهارات المتقنة التراكمية"] if r["المهارات المتقنة التراكمية"] is not None else np.nan for r in st.session_state.cumulative_history]
+
+    # رسم الخط مع كسر المسار تلقائياً عند وجود None (غياب أسبوع كامل)
+    ax_cum.plot(x_indices, y_vals, marker="o", color="#2C3E35", linewidth=2.5, markersize=8)
+
+    for i, r in enumerate(st.session_state.cumulative_history):
+      val = r["المهارات المتقنة التراكمية"]
+      if val is not None:
+        ax_cum.annotate(f"{int(val)}", (x_indices[i], val), textcoords="offset points", xytext=(0, 8), ha="center", fontweight="bold", color="#B85D3B")
+      if "Phase Change" in r["الحالة"]:
+        ax_cum.axvline(x_indices[i] - 0.5, color="#B85D3B", linestyle="--", linewidth=1.8, label="Phase Change (انقطاع)")
+
+    valid_y = [v for v in y_vals if not np.isnan(v)]
+    ax_cum.set_xticks(x_indices)
+    ax_cum.set_xticklabels(x_labels, fontsize=8.5)
+    ax_cum.set_ylim(0, max(valid_y + [15]) + 6)
     ax_cum.set_ylabel("Cumulative # of Skills Acquired")
-    ax_cum.set_title(f"Cumulative Acquisition Graph | Case {case_id}", color="#2C3E35", fontweight="bold")
+    ax_cum.set_title(f"Cumulative Acquisition Record | Case {case_id}", color="#2C3E35", fontweight="bold")
     ax_cum.grid(True, linestyle=":", alpha=0.6)
     st.pyplot(fig_cum)
     st.table(pd.DataFrame(st.session_state.cumulative_history))
 
   with app_t4:
-    st.markdown("<div class='guide-box'><strong>ملحق (4) – ورقة فحص المهارات الأسبوعية (Probe Data Sheet):</strong> يُجرى الفحص قبل بدء التدريب دون أي مساعدة: <strong>(Y)</strong> استجابة صحيحة خلال 2–3 ثوانٍ، <strong>(N)</strong> خطأ أو تأخر، <strong>(A)</strong> غياب، <strong>(ND)</strong> لا توجد بيانات.</div>", unsafe_allow_html=True)
+    st.markdown("<div class='guide-box'><strong>ملحق (4) – ورقة الفحص اليومي/الأسبوعي (Probe Sheet):</strong> افحصي الهدف في بداية الجلسة بدون مساعدة (محاولة واحدة يومياً). عند تحقيق <strong>3 استجابات (Y) متتالية</strong> عبر 3 أيام يُتقن الهدف تلقائياً.</div>", unsafe_allow_html=True)
     for idx, item in enumerate(st.session_state.tracking_items):
       probes_str = " - ".join(item["نتائج الفحص الأسبوعي"]) if item["نتائج الفحص الأسبوعي"] else "لا يوجد فحص بعد"
       st.markdown(f"**{idx + 1}. {item['الهدف / المثير (SD)']}** ({item['المجال']}) | السجل: `{probes_str}` | الحالة: **{item['تاريخ الإتقان']}**")
@@ -1214,102 +1371,19 @@ elif active == "ملحقات التدريب والنماذج (1-5)":
         st.rerun()
 
   with app_t5:
-    st.markdown("<div class='guide-box'><strong>ملحق (5) – ملخص العناصر المتقنة (Summary of Mastered Items 1–100):</strong> يجمع كافة العناصر التي أتقنها الطالب في التقييم والتدريب لتجهيز صندوق البطاقات «المعروفة» (قاعدة 80/20).</div>", unsafe_allow_html=True)
-    new_m_item = st.text_input("إضافة عنصر متقن يدوياً من التقييم:", placeholder="اكتبي المهارة أو البطاقة المتقنة...")
+    st.markdown("<div class='guide-box'><strong>ملحق (5) – ملخص العناصر المتقنة (1–100 Index Cards):</strong> البطاقات المتقنة التي تُوضع على يمين المدرب (قاعدة 80/20) ولا تُفحص أو تُعزز بشكل متواصل بل متقطع فقط.</div>", unsafe_allow_html=True)
+    new_m_item = st.text_input("إضافة عنصر متقن يدوياً:", placeholder="اكتبي المهارة أو البطاقة المتقنة...")
     if st.button("◈ إضافة إلى ملخص العناصر المتقنة") and new_m_item:
       st.session_state.mastered_items.append(new_m_item)
       st.rerun()
-
-    df_m5 = pd.DataFrame([{"الرقم (1-100)": i + 1, "العنصر / المهارة المتقنة (Mastered Target)": m} for i, m in enumerate(st.session_state.mastered_items)])
+    df_m5 = pd.DataFrame([{"الرقم (1-100)": i + 1, "العنصر المتقن (Index Card)": m} for i, m in enumerate(st.session_state.mastered_items)])
     st.table(df_m5)
 
-    doc_m5 = init_official_doc(f"ملحق (5): ملخص العناصر المتقنة (Summary of Mastered Items) - ملف {case_id}")
-    doc_m5.add_paragraph(f"Student: {child_code} | Date: {today_str} | Total Mastered: {len(st.session_state.mastered_items)} / 100")
-    for i, m in enumerate(st.session_state.mastered_items, 1):
-      doc_m5.add_paragraph(f"{i}. {m}")
-    buf_m5 = io.BytesIO()
-    doc_m5.save(buf_m5)
-    st.download_button("📥 تحميل ملحق (5): ملخص العناصر المتقنة (Word)", data=buf_m5.getvalue(), file_name=f"Appendix5_MasteredItems_{case_id}_{today_str}.docx", use_container_width=True)
-
 # =========================================================
-# المرحلة الثانية - 3: ورقة جمع البيانات DTT
+# 8. المقارنة القبلية والبعدية
 # =========================================================
-elif active == "ورقة جمع البيانات DTT":
-  st.markdown(
-      f"""
-      <div class='guide-box'>
-      <strong>التعريف وآلية التطبيق:</strong> أداة تسجيل فوري للمحاولات المنفصلة أثناء الجلسة الفردية، مع تذكير بالمعززات العليا المعتمدة للطالب: <strong>({', '.join(st.session_state.spa_top_reinforcers)})</strong>.
-      </div>
-      """,
-      unsafe_allow_html=True,
-  )
-  therapist_name = st.selectbox("الأخصائي المنفذ للجلسة:", st.session_state.cfg_therapists)
-  target_skill = st.text_input("الهدف التدريبي في الجلسة", value="الطلب الوظيفي (Mand) لـ 5 معززات")
-  st.markdown("**تسجيل المحاولات الفوري:**")
-  b1, b2, b3, b4 = st.columns(4)
-  if b1.button("◈ مستقل (+)"):
-    st.session_state.trials.append("+")
-  if b2.button("◎ بتلقين (P)"):
-    st.session_state.trials.append("P")
-  if b3.button("▣ خطأ (-)"):
-    st.session_state.trials.append("-")
-  if b4.button("⇄ مسح"):
-    st.session_state.trials = []
-
-  total_t = len(st.session_state.trials)
-  if total_t > 0:
-    ind_count = st.session_state.trials.count("+")
-    mastery_pct = round((ind_count / total_t) * 100, 1)
-    m1, m2 = st.columns(2)
-    m1.metric("إجمالي المحاولات", total_t)
-    m2.metric("نسبة الاستقلالية", f"{mastery_pct}% (المعيار ≥{st.session_state.cfg_mastery_pct}%)")
-    st.write("سجل المحاولات:", " | ".join(st.session_state.trials))
-
-# =========================================================
-# المرحلة الثانية - 4: دليل تدريب البطاقات وقاعدة 80/20
-# =========================================================
-elif active == "دليل تدريب البطاقات وقاعدة 80/20":
-  st.markdown(
-      """
-      <div class='guide-box'>
-      <strong>دليل تنظيم الجلسة والبطاقات التعليمية:</strong> لضمان طلاقة الأداء ومنع الإحباط أو فقدان السيطرة التعليمية أثناء التدريب، يُرجى الالتزام بضوابط عرض البطاقات وضبط البيئة.
-      </div>
-      """,
-      unsafe_allow_html=True,
-  )
-  proto = st.selectbox(
-      "اختاري الدليل التنفيذي:",
-      [
-          "1. تدريب البطاقات وقاعدة 80/20 وتنظيم الحقائب",
-          "2. ضبط البيئة وتقديم المعززات أثناء الجلسة",
-          "3. بروتوكول الانتظار الوظيفي (Waiting Protocol)",
-          "4. بروتوكول قبول الرفض والتوقف (Accepting 'No')",
-      ],
-  )
-  if "80/20" in proto:
-    st.markdown("""
-        * **قاعدة 80/20:** امزج **80%** بطاقات «معروفة/متقنة» (من ملحق 5) مع **20%** أهداف جديدة قيد التدريب للحفاظ على الزخم السلوكي.
-        * **الفصل والتنظيم:** تُحفظ الأهداف قيد التدريب في كيس بسحّاب مستقل وعليه حرف **(T)** والحرف الأول من اسم الطالب، منفصلاً عن صندوق البطاقات المتقنة.
-        * **البدء والتتبع:** ابدأ البطاقات من الأمام للخلف وضع إشارة «ابدأ من هنا» على البطاقة الأولى، واحتفظ بصور المطابقة في أكياس منفصلة.
-        * **البيئة الطبيعية (NET):** لا تُنشئ بطاقات لمهام مثل تجميع الألغاز أو القفز على الترامبولين؛ بل تُمارس في أوقات اللعب الحر والبيئة الطبيعية.
-        """)
-  elif "ضبط البيئة" in proto:
-    st.markdown("""
-        * جهّز جميع المواد والبطاقات قبل إحضار الطالب إلى الجلسة لتجنب السلوكيات المشكلة وفقدان السيطرة التعليمية.
-        * اجعل المعززات جاهزة في متناول يدك (لا في متناول الطالب)، وتأكد من قيمتها ودافعية الطالب لها.
-        * لا تُقدّم أي تعزيز إذا كان الطالب منخرطاً في سلوك مشكل.
-        * تأكد من ملاءمة الطاولة وجلوس الطالب بوضعية تتيح له رؤية المواد بوضوح وتسمح لك بالوصول المريح لتقديم المساعدة الجسدية عند الحاجة.
-        """)
-  elif "الانتظار" in proto:
-    st.markdown("1. البدء بمدة انتظار قصيرة (2–3 ثوانٍ) بعد الطلب.\n2. استخدام بطاقة 'انتظر' مع عدّ تنازلي هادئ.\n3. التعزيز التفاضلي (DRO) عند الهدوء والتدرج إلى 30 ثانية.")
-  else:
-    st.markdown("1. تقديم بديل محبب مباشرة مع كلمة (لا).\n2. التعزيز الفوري للتقبل خلال ثانيتين.\n3. استخدام مؤقت بصري قبل انتهاء النشاط بـ 10 ثوانٍ.")
-
-# =========================================================
-# المرحلة الثانية - 5: المقارنة القبلية والبعدية
-# =========================================================
-elif active == "المقارنة القبلية والبعدية":
-  st.markdown("<div class='guide-box'><strong>التعريف:</strong> قياس التقدم التعليمي للطالب بين بداية العام الدراسي (خط الأساس Baseline) ونهايته عبر المقارنة البصرية والرقمية للمجالات الـ 16.</div>", unsafe_allow_html=True)
+elif active == "8. المقارنة القبلية والبعدية":
+  st.markdown("<div class='guide-box'><strong>التعريف:</strong> قياس التقدم التعليمي للطالب بين بداية العام الدراسي (Baseline) ونهايته عبر المقارنة البصرية والرقمية للمجالات الـ 16.</div>", unsafe_allow_html=True)
   with st.expander("تعديل درجات التقييم القبلي (Baseline)", expanded=False):
     cols_pre = st.columns(2)
     for idx, k in enumerate(st.session_state.pre_scores.keys()):
@@ -1340,10 +1414,9 @@ elif active == "المقارنة القبلية والبعدية":
   st.pyplot(fig_cmp)
 
 # =========================================================
-# المرحلة الثانية - 6: تقرير الأسرة وأرشفة الملف
+# 9. تقرير الأسرة وأرشفة الملف
 # =========================================================
-elif active == "تقرير الأسرة وأرشفة الملف":
-  st.markdown("<div class='guide-box'><strong>التعريف:</strong> توليد ملخص مبسط لمشاركته مع الأسرة، وحفظ/استرجاع الملف الرقمي الشامل للحالة بكافة تقييماتها وملحقاتها.</div>", unsafe_allow_html=True)
+elif active == "9. تقرير الأسرة وأرشفة الملف":
   strongest = sorted(st.session_state.scores.items(), key=lambda x: x[1], reverse=True)[:3]
   weakest = sorted([(k, v) for k, v in st.session_state.scores.items() if k in ["Mand", "Listener", "Social", "Play", "Tact", "Imitation"]], key=lambda x: x[1])[:3]
   report_text = f"""
@@ -1366,7 +1439,7 @@ elif active == "تقرير الأسرة وأرشفة الملف":
 مع خالص التقدير،
 غادة فيصل – محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)
 """
-  st.text_area("نص تقرير الأسرة الجاهز:", value=report_text.strip(), height=280)
+  st.text_area("نص تقرير الأسرة الجاهز:", value=report_text.strip(), height=260)
 
   st.divider()
   case_payload = {
@@ -1409,6 +1482,11 @@ elif active == "تقرير الأسرة وأرشفة الملف":
         st.rerun()
     except Exception:
       st.error("تعذر قراءة الملف.")
+
+# عرض شريط التنقل وزر الرجوع في أسفل كل صفحة فرعية أيضاً لسهولة التصفح على الهاتف
+if active != "القائمة الرئيسية":
+  st.divider()
+  render_nav_bar("bottom")
 
 # =========================================================
 # تذييل الصفحة + بوابة الإدارة الإشرافية الخاصة
