@@ -493,7 +493,7 @@ border_side = "border-right" if is_ar else "border-left"
 def tr(ar_text, en_text):
   return ar_text if is_ar else en_text
 
-# 2. CSS متجاوب بالكامل (Mobile-First Responsive + Tablet + Desktop)
+# 2. CSS متجاوب بالكامل مع إبقاء صفوف الأزرار (القائمة + اللغة) أفقية على الموبايل
 p_col = st.session_state.cfg_primary_color
 a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
@@ -509,7 +509,6 @@ st.markdown(
     to {{ opacity: 1; transform: translateY(0); }}
 }}
 
-/* ضبط عام لمنع أي تجاوز أفقي أو قصّ للشاشة على الهواتف */
 html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{
     direction: {dir_css} !important;
     text-align: {align_css} !important;
@@ -549,17 +548,20 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     border: 1px solid #E2E6F0 !important;
 }}
 
-/* التجاوب الذكي للأعمدة على الشاشات الصغيرة والمتوسطة */
+/* إبقاء صفوف الأزرار والمؤشرات أفقية جنباً إلى جنب على الموبايل، وتكديس حقول الإدخال فقط */
 @media (max-width: 640px) {{
-    [data-testid="stHorizontalBlock"] {{
-        flex-wrap: wrap !important;
+    [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) {{
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
         gap: 8px !important;
+        width: 100% !important;
     }}
-    [data-testid="stHorizontalBlock"] > [data-testid="column"] {{
-        min-width: 47% !important;
-        flex: 1 1 47% !important;
+    [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) > [data-testid="column"] {{
+        min-width: 0 !important;
+        flex: 1 1 0% !important;
+        width: auto !important;
     }}
-    /* الحقول النصية والبطاقات الكبيرة تأخذ العرض الكامل على الهاتف لمنع القصّ */
     [data-testid="stHorizontalBlock"]:has(input),
     [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) {{
         flex-direction: column !important;
@@ -752,16 +754,16 @@ div.stButton > button {{
     border: 1px solid #DCE2EE !important;
     background-color: #FFFFFF !important;
     color: {p_col} !important;
-    padding: 10px 10px !important;
+    padding: 10px 8px !important;
     font-size: 12.5px !important;
     font-weight: 700 !important;
     transition: all 0.18s ease !important;
     box-shadow: 0 2px 6px rgba(27, 42, 74, 0.03) !important;
-    min-height: 46px !important;
+    min-height: 44px !important;
     height: auto !important;
     white-space: normal !important;
     word-wrap: break-word !important;
-    line-height: 1.45 !important;
+    line-height: 1.4 !important;
 }}
 div.stButton > button:hover {{
     border-color: {p_col} !important;
@@ -840,7 +842,7 @@ th, td {{ text-align: {align_css} !important; font-family: 'Cairo', 'Inter', san
     unsafe_allow_html=True,
 )
 
-# 3. الشريط العلوي المؤسسي + صف أفقي متجاوب للقائمة الرئيسية واللغة
+# 3. الشريط العلوي المؤسسي + صف أفقي للقائمة الرئيسية واللغة
 st.markdown(
     """
     <div class='top-navbar'>
