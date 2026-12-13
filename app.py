@@ -42,7 +42,7 @@ def get_logo_base64():
 
 logo_b64, logo_filename = get_logo_base64()
 
-# القاموس الإكلينيكي ثنائي اللغة للمجالات الـ 16 مع الدرجة القصوى لكل مجال
+# القاموس الإكلينيكي ثنائي اللغة للمجالات الـ 16
 DOMAIN_NAMES = {
     "Mand": {"ar": "الطلب (Mand)", "en": "Mand (Requesting)", "max": 15},
     "Tact": {"ar": "التسمية (Tact)", "en": "Tact (Labeling)", "max": 15},
@@ -94,8 +94,8 @@ ALL_MODULES_META = [
         "stage_en": "Clinical Assessments",
         "title_ar": "1. تقييم المعالم النمائية (170 معلماً)",
         "title_en": "1. Milestones Assessment (170)",
-        "sub_ar": "المستويات الثلاثة والشبكة التفصيلية + تقرير المرحلة",
-        "sub_en": "3 Developmental Levels, Grid & Stage Report",
+        "sub_ar": "المستويات الثلاثة والشبكة التفصيلية + تقرير بالرسم البياني",
+        "sub_en": "3 Developmental Levels, Grid & Visual Report",
     },
     {
         "id": "mod_barriers",
@@ -104,8 +104,8 @@ ALL_MODULES_META = [
         "stage_en": "Clinical Assessments",
         "title_ar": "2. تقييم عوائق التعلم (24 عائقاً)",
         "title_en": "2. Barriers Assessment (24)",
-        "sub_ar": "تحديد أولويات التدخل السلوكي (BIP) + تقرير المرحلة",
-        "sub_en": "Behavioral Intervention Plan (BIP) & Stage Report",
+        "sub_ar": "تحديد أولويات التدخل السلوكي (BIP) + تقرير بالرسم البياني",
+        "sub_en": "Behavioral Intervention Plan (BIP) & Visual Report",
     },
     {
         "id": "mod_transition",
@@ -114,8 +114,8 @@ ALL_MODULES_META = [
         "stage_en": "Clinical Assessments",
         "title_ar": "3. تقييم الجاهزية الانتقالية (18 محوراً)",
         "title_en": "3. Transition Assessment (18)",
-        "sub_ar": "تحديد التنسيب التعليمي (LRE) + تقرير المرحلة",
-        "sub_en": "LRE Placement & Stage Report",
+        "sub_ar": "تحديد التنسيب التعليمي (LRE) + تقرير بالرسم البياني",
+        "sub_en": "LRE Placement & Visual Report",
     },
     {
         "id": "mod_spa",
@@ -124,8 +124,8 @@ ALL_MODULES_META = [
         "stage_en": "Clinical Assessments",
         "title_ar": "4. تقييم المعززات (SPA) + الرسم البياني",
         "title_en": "4. Stimulus Preference Assessment (SPA)",
-        "sub_ar": "المفرد، المزدوج، المتعدد، السلوك الحر + الأعمدة البيانية",
-        "sub_en": "Paired, Single, MSWO/MSW, Free Operant & Bar Chart",
+        "sub_ar": "المفرد، المزدوج، المتعدد، السلوك الحر + تقرير مصوّر",
+        "sub_en": "Paired, Single, MSWO/MSW, Free Operant & Visual Report",
     },
     {
         "id": "mod_itp",
@@ -164,8 +164,8 @@ ALL_MODULES_META = [
         "stage_en": "Training & Follow-up",
         "title_ar": "4. المقارنة القبلية والبعدية",
         "title_en": "4. Pre / Post Assessment Comparison",
-        "sub_ar": "قياس الأثر النمائي + تقرير المقارنة",
-        "sub_en": "Baseline vs. Current Outcome & Report",
+        "sub_ar": "قياس الأثر النمائي + تقرير المقارنة المصوّر",
+        "sub_en": "Baseline vs. Current Outcome & Visual Report",
     },
     {
         "id": "mod_family_archive",
@@ -174,8 +174,8 @@ ALL_MODULES_META = [
         "stage_en": "Training & Follow-up",
         "title_ar": "5. تقرير الأسرة، التقرير الشامل والأرشيف",
         "title_en": "5. Family Report, Master Report & Archive",
-        "sub_ar": "التقرير النهائي المجمّع، أرشيف التقارير، وملف Excel",
-        "sub_en": "Master Report, Reports Log & .xlsx Archive",
+        "sub_ar": "التقرير النهائي المجمّع بالرسوم، الأرشيف، وملف Excel",
+        "sub_en": "Master Visual Report, Reports Log & .xlsx Archive",
     },
 ]
 
@@ -440,14 +440,14 @@ if "cfg_hero_desc_ar" not in st.session_state:
       "منصة سريرية متكاملة مقسمة إلى مسارين مستقلين: مسار التقييمات الإكلينيكية"
       " (المعالم، العوائق، الانتقالية، المعززات) ومسار برامج التدريب والمتابعة"
       " (ITP, DTT/DTI, الملحقات، والأرشيف)، مع إمكانية سحب تقرير لكل مرحلة"
-      " وتقرير نهائي شامل."
+      " وتقرير نهائي شامل مدعّم بالرسوم البيانية."
   )
 if "cfg_hero_desc_en" not in st.session_state:
   st.session_state.cfg_hero_desc_en = (
       "An integrated clinical platform organized into two clear tracks: Clinical"
       " Assessments (Milestones, Barriers, Transition, SPA) and Training &"
       " Follow-up (ITP, DTT/DTI, Appendages, Archive), supporting stage-by-stage"
-      " and comprehensive final reports."
+      " and comprehensive final visual reports."
   )
 if "cfg_therapists" not in st.session_state:
   st.session_state.cfg_therapists = [
@@ -1007,7 +1007,149 @@ def get_clinical_findings():
   return findings
 
 # =========================================================
-# دالة بناء وثيقة Word رسمية مع علامة مائية (Watermark) وترويسة واتجاه RTL/LTR
+# دوال توليد الرسوم البيانية المدمجة في تقارير Word
+# =========================================================
+def make_milestones_chart_buf():
+  plt.close("all")
+  fig, ax = plt.subplots(figsize=(8.5, 5.5))
+  fig.patch.set_facecolor("#FFFFFF")
+  ax.set_facecolor(bg_col)
+  labels = list(st.session_state.scores.keys())[::-1]
+  vals = [st.session_state.scores[k] for k in labels]
+  bar_colors = [a_col if v <= 3.5 else p_col for v in vals]
+  ax.barh(labels, vals, color=bar_colors, height=0.62)
+  ax.axvline(5, color=a_col, linestyle="--", linewidth=1.2, label="Level 1 (5)")
+  ax.axvline(10, color="#5C749E", linestyle="--", linewidth=1.2, label="Level 2 (10)")
+  ax.axvline(15, color="#2C6E58", linestyle="-.", linewidth=1.2, label="Level 3 (15)")
+  ax.set_xlim(0, 16.5)
+  ax.spines["top"].set_visible(False)
+  ax.spines["right"].set_visible(False)
+  ax.set_title(f"Puzzle Clinical Engine | Case {case_id} VB-MAPP Profile ({today_str})", color=p_col, fontweight="bold")
+  ax.legend(loc="lower right")
+  img_buf = io.BytesIO()
+  fig.savefig(img_buf, format="png", dpi=200, bbox_inches="tight")
+  plt.close(fig)
+  img_buf.seek(0)
+  return img_buf
+
+def make_barriers_chart_buf():
+  plt.close("all")
+  fig, ax = plt.subplots(figsize=(8.8, 6.8))
+  fig.patch.set_facecolor("#FFFFFF")
+  ax.set_facecolor(bg_col)
+  b_labels = [k.split(" / ")[1] if " / " in k else k for k in st.session_state.barriers.keys()][::-1]
+  b_vals = list(st.session_state.barriers.values())[::-1]
+  b_colors = [a_col if v >= 3 else (p_col if v == 2 else "#94A3B8") for v in b_vals]
+  ax.barh(b_labels, b_vals, color=b_colors, height=0.6)
+  ax.axvline(3, color=a_col, linestyle="--", linewidth=1.2, label="Critical BIP Threshold (3)")
+  ax.set_xlim(0, 4.5)
+  ax.spines["top"].set_visible(False)
+  ax.spines["right"].set_visible(False)
+  ax.set_title(f"Learning Barriers Profile (24 Items) | Case {case_id}", color=p_col, fontweight="bold")
+  ax.legend(loc="lower right")
+  img_buf = io.BytesIO()
+  fig.savefig(img_buf, format="png", dpi=200, bbox_inches="tight")
+  plt.close(fig)
+  img_buf.seek(0)
+  return img_buf
+
+def make_transition_chart_buf():
+  plt.close("all")
+  fig, ax = plt.subplots(figsize=(8.8, 6.0))
+  fig.patch.set_facecolor("#FFFFFF")
+  ax.set_facecolor(bg_col)
+  t_labels = [ax_en for _, ax_en in TRANSITION_AXES][::-1]
+  t_vals = [st.session_state.transition_scores[ax_ar] for ax_ar, _ in TRANSITION_AXES][::-1]
+  t_colors = [a_col if v <= 2 else p_col for v in t_vals]
+  ax.barh(t_labels, t_vals, color=t_colors, height=0.6)
+  ax.set_xlim(0, 5.5)
+  ax.spines["top"].set_visible(False)
+  ax.spines["right"].set_visible(False)
+  ax.set_title(f"Transition & LRE Readiness Profile (18 Axes) | Case {case_id}", color=p_col, fontweight="bold")
+  img_buf = io.BytesIO()
+  fig.savefig(img_buf, format="png", dpi=200, bbox_inches="tight")
+  plt.close(fig)
+  img_buf.seek(0)
+  return img_buf
+
+def make_spa_chart_buf():
+  plt.close("all")
+  counts = {k: list(st.session_state.spa_paired_choices.values()).count(k) for k in ["A", "B", "C", "D", "E", "F"]}
+  ranked = sorted(counts.items(), key=lambda x: x[1], reverse=True)
+  c_labels = [f"Item {c}" for c, _ in ranked]
+  c_pcts = [round((cnt / 5) * 100, 1) for _, cnt in ranked]
+  c_cols = [a_col if p >= 60 else (p_col if p >= 40 else "#94A3B8") for p in c_pcts]
+  fig, ax = plt.subplots(figsize=(8.2, 4.0))
+  fig.patch.set_facecolor("#FFFFFF")
+  ax.set_facecolor(bg_col)
+  bars = ax.bar(c_labels, c_pcts, color=c_cols, width=0.5)
+  ax.axhline(60, color=a_col, linestyle="--", linewidth=1.2, label="HP Threshold (60%)")
+  ax.set_ylim(0, 115)
+  ax.set_ylabel("Selection Percentage (%)")
+  ax.set_title(f"SPA Reinforcer Hierarchy | Case {case_id}", color=p_col, fontweight="bold")
+  ax.spines["top"].set_visible(False)
+  ax.spines["right"].set_visible(False)
+  for b, pv in zip(bars, c_pcts):
+    ax.text(b.get_x() + b.get_width() / 2, pv + 3, f"{fmt_num(pv)}%", ha="center", fontweight="bold", color=p_col)
+  ax.legend(loc="upper right")
+  img_buf = io.BytesIO()
+  fig.savefig(img_buf, format="png", dpi=200, bbox_inches="tight")
+  plt.close(fig)
+  img_buf.seek(0)
+  return img_buf
+
+def make_cumulative_chart_buf():
+  plt.close("all")
+  fig, ax = plt.subplots(figsize=(8.5, 4.3))
+  fig.patch.set_facecolor("#FFFFFF")
+  ax.set_facecolor(bg_col)
+  x_idx = np.arange(len(st.session_state.cumulative_history))
+  x_lbls = [f"{r['الأسبوع']}\n({r['التاريخ']})" for r in st.session_state.cumulative_history]
+  y_v = [r["المهارات المتقنة التراكمية"] if r["المهارات المتقنة التراكمية"] is not None else np.nan for r in st.session_state.cumulative_history]
+  ax.plot(x_idx, y_v, marker="o", color=p_col, linewidth=2.5, markersize=8)
+  for i, r in enumerate(st.session_state.cumulative_history):
+    val = r["المهارات المتقنة التراكمية"]
+    if val is not None:
+      ax.annotate(f"{int(val)}", (x_idx[i], val), textcoords="offset points", xytext=(0, 8), ha="center", fontweight="bold", color=a_col)
+    if "Phase Change" in r["الحالة"]:
+      ax.axvline(x_idx[i] - 0.5, color=a_col, linestyle="--", linewidth=1.8)
+  valid_y = [v for v in y_v if not np.isnan(v)]
+  ax.set_xticks(x_idx)
+  ax.set_xticklabels(x_lbls, fontsize=8.5)
+  ax.set_ylim(0, max(valid_y + [15]) + 6)
+  ax.set_ylabel("Cumulative Skills Acquired")
+  ax.set_title(f"Cumulative Acquisition Record | Case {case_id}", color=p_col, fontweight="bold")
+  ax.grid(True, linestyle=":", alpha=0.6)
+  img_buf = io.BytesIO()
+  fig.savefig(img_buf, format="png", dpi=200, bbox_inches="tight")
+  plt.close(fig)
+  img_buf.seek(0)
+  return img_buf
+
+def make_prepost_chart_buf():
+  plt.close("all")
+  fig, ax = plt.subplots(figsize=(8.5, 6.2))
+  fig.patch.set_facecolor("#FFFFFF")
+  ax.set_facecolor(bg_col)
+  d_list = list(st.session_state.scores.keys())[::-1]
+  y_p = np.arange(len(d_list))
+  ax.barh(y_p - 0.18, [st.session_state.pre_scores[k] for k in d_list], height=0.36, color="#94A3B8", label="Pre (Baseline)")
+  ax.barh(y_p + 0.18, [st.session_state.scores[k] for k in d_list], height=0.36, color=p_col, label="Post (Current)")
+  ax.set_yticks(y_p)
+  ax.set_yticklabels(d_list)
+  ax.set_xlim(0, 16)
+  ax.spines["top"].set_visible(False)
+  ax.spines["right"].set_visible(False)
+  ax.set_title(f"Pre vs. Post Milestones Comparison | Case {case_id}", color=p_col, fontweight="bold")
+  ax.legend(loc="lower right")
+  img_buf = io.BytesIO()
+  fig.savefig(img_buf, format="png", dpi=200, bbox_inches="tight")
+  plt.close(fig)
+  img_buf.seek(0)
+  return img_buf
+
+# =========================================================
+# دوال Word: ضبط الاتجاه الحقيقي (RTL/LTR) + علامة مائية في المنتصف + ترويسة
 # =========================================================
 def set_paragraph_rtl(paragraph, rtl=True):
   pPr = paragraph._p.get_or_add_pPr()
@@ -1015,6 +1157,11 @@ def set_paragraph_rtl(paragraph, rtl=True):
   bidi.set(qn("w:val"), "1" if rtl else "0")
   pPr.append(bidi)
   paragraph.alignment = WD_ALIGN_PARAGRAPH.RIGHT if rtl else WD_ALIGN_PARAGRAPH.LEFT
+  for run in paragraph.runs:
+    rPr = run._r.get_or_add_rPr()
+    rtl_el = OxmlElement("w:rtl")
+    rtl_el.set(qn("w:val"), "1" if rtl else "0")
+    rPr.append(rtl_el)
 
 def add_word_watermark(doc, watermark_text):
   for section in doc.sections:
@@ -1054,9 +1201,9 @@ def add_word_watermark(doc, watermark_text):
         '</v:shapetype>'
         '<v:shape id="PowerPlusWaterMarkObject" o:spid="_x0000_s2049"'
         ' type="#_x0000_t136"'
-        ' style="position:absolute;margin-left:0;margin-top:0;width:460pt;height:95pt;rotation:315;z-index:-251654144;mso-position-horizontal:center;mso-position-horizontal-relative:margin;mso-position-vertical:center;mso-position-vertical-relative:margin"'
-        ' o:allowincell="f" fillcolor="#CBD5E1" stroked="f">'
-        '<v:fill opacity=".32"/>'
+        ' style="position:absolute;left:0;top:0;width:470pt;height:105pt;rotation:315;z-index:-251654144;mso-position-horizontal:center;mso-position-horizontal-relative:page;mso-position-vertical:center;mso-position-vertical-relative:page"'
+        ' o:allowincell="f" fillcolor="#94A3B8" stroked="f">'
+        '<v:fill opacity=".42"/>'
         '<v:textpath style="font-family:\'Cairo\',\'Calibri\';font-size:1pt"'
         f' string="{watermark_text}"/>'
         '</v:shape>'
@@ -1073,8 +1220,8 @@ def init_official_doc(title_text):
     sectPr.append(bidi_sec)
 
   wm_str = tr(
-      "منظومة بازل الإكلينيكية | إشراف أ. غادة فيصل - محمي",
-      "Puzzle Clinical System | Supervised by Ghada Faisal - Protected",
+      "منظومة بازل الإكلينيكية | أ. غادة فيصل",
+      "Puzzle Clinical System | Ghada Faisal",
   )
   add_word_watermark(doc, wm_str)
 
@@ -1087,7 +1234,6 @@ def init_official_doc(title_text):
 
   cell_info = hdr_tbl.cell(0, 0)
   p_info = cell_info.paragraphs[0]
-  set_paragraph_rtl(p_info, is_ar)
   r_brand = p_info.add_run(tr("منظومة بازل للاستدلال السلوكي والتدخل الإكلينيكي\n", "Puzzle Behavioral Reasoning & Clinical System\n"))
   r_brand.bold = True
   r_brand.font.size = Pt(12)
@@ -1100,6 +1246,7 @@ def init_official_doc(title_text):
   )
   r_sub.font.size = Pt(9.5)
   r_sub.font.color.rgb = RGBColor(100, 116, 139)
+  set_paragraph_rtl(p_info, is_ar)
 
   cell_logo = hdr_tbl.cell(0, 1)
   p_lg = cell_logo.paragraphs[0]
@@ -1111,8 +1258,9 @@ def init_official_doc(title_text):
   set_paragraph_rtl(h, is_ar)
   return doc
 
-def add_doc_p(doc, text, style=None):
-  p = doc.add_paragraph(text, style=style)
+def add_doc_p(doc, text, bullet=False):
+  prefix = "• " if bullet else ""
+  p = doc.add_paragraph(f"{prefix}{text}")
   set_paragraph_rtl(p, is_ar)
   return p
 
@@ -1121,23 +1269,35 @@ def add_doc_h2(doc, text):
   set_paragraph_rtl(h, is_ar)
   return h
 
+def add_doc_chart(doc, img_buf, width_in=5.8):
+  p_img = doc.add_paragraph()
+  p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
+  p_img.add_run().add_picture(img_buf, width=Inches(width_in))
+
 def build_assessments_summary_report(c_identity):
   title = tr(
       f"تقرير التقييمات الإكلينيكية الشامل - ملف {case_id}",
       f"Comprehensive Assessments Report - Case {case_id}",
   )
   doc = init_official_doc(title)
-  add_doc_p(doc, f"Round: {st.session_state.eval_round} | Case: {c_identity} | Age: {chrono_age} mos")
+  add_doc_p(doc, tr(f"دورة التقييم: {st.session_state.eval_round} | الحالة: {c_identity} | العمر: {chrono_age} شهراً", f"Round: {st.session_state.eval_round} | Case: {c_identity} | Age: {chrono_age} mos"))
   add_doc_h2(doc, tr("1. المعالم النمائية (170 معلماً):", "1. Milestones Assessment (170):"))
-  add_doc_p(doc, f"Score: {fmt_num(total_milestones)}/170 | Dev Age: {dev_age} mos | Gap: {clinical_gap} mos")
+  add_doc_p(doc, tr(f"الدرجة الكلية: {fmt_num(total_milestones)} من 170 | العمر التطوري: {dev_age} شهراً | الفجوة: {clinical_gap} شهراً", f"Score: {fmt_num(total_milestones)}/170 | Dev Age: {dev_age} mos | Gap: {clinical_gap} mos"))
   for f in get_clinical_findings():
-    add_doc_p(doc, f, style="List Bullet")
+    add_doc_p(doc, f, bullet=True)
+  add_doc_chart(doc, make_milestones_chart_buf())
+
   add_doc_h2(doc, tr("2. عوائق التعلم (24 عائقاً):", "2. Barriers Assessment (24):"))
-  add_doc_p(doc, f"Total Barriers: {total_barriers}/96")
+  add_doc_p(doc, tr(f"إجمالي عبء العوائق: {total_barriers} من 96", f"Total Barriers: {total_barriers}/96"))
+  add_doc_chart(doc, make_barriers_chart_buf())
+
   add_doc_h2(doc, tr("3. الجاهزية الانتقالية (18 محوراً):", "3. Transition Assessment (18):"))
-  add_doc_p(doc, f"Score: {total_transition}/90 | {get_placement_recommendation(total_transition)}")
+  add_doc_p(doc, tr(f"الدرجة الكلية: {total_transition} من 90 | {get_placement_recommendation(total_transition)}", f"Score: {total_transition}/90 | {get_placement_recommendation(total_transition)}"))
+
   add_doc_h2(doc, tr("4. المعززات العليا المعتمدة (SPA):", "4. Top Reinforcers (SPA):"))
-  add_doc_p(doc, f"HP Reinforcers: {', '.join(st.session_state.spa_top_reinforcers)}")
+  add_doc_p(doc, tr(f"المعززات العليا: {', '.join(st.session_state.spa_top_reinforcers)}", f"HP Reinforcers: {', '.join(st.session_state.spa_top_reinforcers)}"))
+  add_doc_chart(doc, make_spa_chart_buf())
+
   a_buf = io.BytesIO()
   doc.save(a_buf)
   return title, a_buf.getvalue()
@@ -1150,28 +1310,36 @@ def build_master_comprehensive_report(c_identity):
   doc = init_official_doc(title)
   add_doc_p(
       doc,
-      f"Assessment Round: {st.session_state.eval_round} | Case: {c_identity} | Chronological Age: {chrono_age} mos",
+      tr(
+          f"دورة التقييم: {st.session_state.eval_round} | تعريف الحالة: {c_identity} | العمر الزمني: {chrono_age} شهراً",
+          f"Assessment Round: {st.session_state.eval_round} | Case: {c_identity} | Chronological Age: {chrono_age} mos",
+      ),
   )
 
   add_doc_h2(doc, tr("أولاً: نتائج تقييم المعالم النمائية (170 معلماً)", "1. Milestones Assessment Results (170)"))
-  add_doc_p(doc, f"Total Score: {fmt_num(total_milestones)} / 170 | Estimated Developmental Age: {dev_age} mos | Developmental Gap: {clinical_gap} mos")
+  add_doc_p(doc, tr(f"المجموع الكلي: {fmt_num(total_milestones)} من 170 | العمر التطوري: {dev_age} شهراً | الفجوة النمائية: {clinical_gap} شهراً", f"Total Score: {fmt_num(total_milestones)} / 170 | Estimated Developmental Age: {dev_age} mos | Developmental Gap: {clinical_gap} mos"))
   for f in get_clinical_findings():
-    add_doc_p(doc, f, style="List Bullet")
+    add_doc_p(doc, f, bullet=True)
   for k, v in st.session_state.scores.items():
-    add_doc_p(doc, f"{DOMAIN_NAMES[k]['ar' if is_ar else 'en']}: {fmt_num(v)} / {DOMAIN_NAMES[k]['max']}", style="List Bullet")
+    add_doc_p(doc, f"{DOMAIN_NAMES[k]['ar' if is_ar else 'en']}: {fmt_num(v)} / {DOMAIN_NAMES[k]['max']}", bullet=True)
+  add_doc_chart(doc, make_milestones_chart_buf())
 
   add_doc_h2(doc, tr("ثانياً: تحليل عوائق التعلم (24 عائقاً)", "2. Learning Barriers Assessment (24)"))
-  add_doc_p(doc, f"Total Barriers Burden: {total_barriers} / 96")
+  add_doc_p(doc, tr(f"إجمالي عبء العوائق: {total_barriers} من 96", f"Total Barriers Burden: {total_barriers} / 96"))
   for b_k, b_v in st.session_state.barriers.items():
+    b_clean = b_k.split(" / ")[0] if is_ar else (b_k.split(" / ")[1] if " / " in b_k else b_k)
     if b_v >= 2:
-      add_doc_p(doc, f"{b_k}: {b_v} / 4", style="List Bullet")
+      add_doc_p(doc, f"{b_clean}: {b_v} / 4", bullet=True)
+  add_doc_chart(doc, make_barriers_chart_buf())
 
   add_doc_h2(doc, tr("ثالثاً: تقييم الجاهزية الانتقالية (18 محوراً) والتنسيب التعليمي", "3. Transition Assessment (18 Axes) & LRE Placement"))
-  add_doc_p(doc, f"Transition Total Score: {total_transition} / 90")
+  add_doc_p(doc, tr(f"درجة الجاهزية الانتقالية: {total_transition} من 90", f"Transition Total Score: {total_transition} / 90"))
   add_doc_p(doc, get_placement_recommendation(total_transition))
+  add_doc_chart(doc, make_transition_chart_buf())
 
   add_doc_h2(doc, tr("رابعاً: المعززات المفضلة المعتمدة (SPA Hierarchy)", "4. Identified High-Preference Reinforcers (SPA)"))
-  add_doc_p(doc, f"Top HP Reinforcers: {', '.join(st.session_state.spa_top_reinforcers)}")
+  add_doc_p(doc, tr(f"المعززات العليا: {', '.join(st.session_state.spa_top_reinforcers)}", f"Top HP Reinforcers: {', '.join(st.session_state.spa_top_reinforcers)}"))
+  add_doc_chart(doc, make_spa_chart_buf())
 
   add_doc_h2(doc, tr("خامساً: خطة البرامج التدريبية الفردية (ITP)", "5. Individualized Treatment Plan (ITP)"))
   max_p = st.session_state.cfg_max_programs
@@ -1180,17 +1348,17 @@ def build_master_comprehensive_report(c_identity):
   priority_domains = sorted(candidates, key=lambda x: x[1])[:max_p]
   for idx, (dom, sc) in enumerate(priority_domains, 1):
     obj_txt = st.session_state.cfg_objectives.get(dom, INITIAL_OBJECTIVES[dom])["ar" if is_ar else "en"]
-    add_doc_p(doc, f"Program #{idx} - {DOMAIN_NAMES[dom]['ar' if is_ar else 'en']} (Baseline: {fmt_num(sc)}/{DOMAIN_NAMES[dom]['max']}): {obj_txt}", style="List Bullet")
+    add_doc_p(doc, f"#{idx} {DOMAIN_NAMES[dom]['ar' if is_ar else 'en']} ({fmt_num(sc)}/{DOMAIN_NAMES[dom]['max']}): {obj_txt}", bullet=True)
 
   add_doc_h2(doc, tr("سادساً: المقارنة القبلية والبعدية (Pre vs. Post)", "6. Pre vs. Post Outcome Comparison"))
   delta_pts = round(total_milestones - pre_total_milestones, 1)
-  add_doc_p(doc, f"Baseline (Pre): {fmt_num(pre_total_milestones)}/170 (Dev Age: {pre_dev_age}m) -> Current (Post): {fmt_num(total_milestones)}/170 (Dev Age: {dev_age}m) | Net Gain: {delta_pts:+.1f} pts")
+  add_doc_p(doc, tr(f"القبلي: {fmt_num(pre_total_milestones)}/170 -> البعدي: {fmt_num(total_milestones)}/170 | صافي النمو: {delta_pts:+.1f} نقطة", f"Baseline (Pre): {fmt_num(pre_total_milestones)}/170 -> Current (Post): {fmt_num(total_milestones)}/170 | Net Gain: {delta_pts:+.1f} pts"))
+  add_doc_chart(doc, make_prepost_chart_buf())
 
   add_doc_h2(doc, tr("سابعاً: ملخص العناصر والمهارات المتقنة (Mastered Items)", "7. Summary of Mastered Items"))
   for idx, m_item in enumerate(st.session_state.mastered_items, 1):
     add_doc_p(doc, f"{idx}. {m_item}")
 
-  add_doc_p(doc, "\n---")
   add_doc_p(
       doc,
       tr(
@@ -1455,7 +1623,7 @@ if active == "home":
     as_title, as_bytes = build_assessments_summary_report(child_code)
     as_fname = f"Puzzle_Assessments_Summary_{case_id}_{today_str}.docx"
     if st.download_button(
-        label=tr("📥 سحب تقرير التقييمات الإكلينيكية الشامل (المراحل 1–4) (Word)", "📥 Export Comprehensive Assessments Report (Stages 1–4) (Word)"),
+        label=tr("📥 سحب تقرير التقييمات الإكلينيكية الشامل بالرسوم البيانية (Word)", "📥 Export Comprehensive Assessments Visual Report (Word)"),
         data=as_bytes,
         file_name=as_fname,
         use_container_width=True,
@@ -1480,7 +1648,7 @@ if active == "home":
     m_title, m_bytes = build_master_comprehensive_report(child_code)
     m_fname = f"Puzzle_Master_FinalReport_{case_id}_{today_str}.docx"
     if st.download_button(
-        label=tr("📑 استخراج التقرير الإكلينيكي النهائي الشامل لكافة المراحل (Word)", "📑 Download Master Comprehensive Final Report - All Stages (Word)"),
+        label=tr("📑 استخراج التقرير الإكلينيكي النهائي الشامل بالرسوم البيانية (Word)", "📑 Download Master Comprehensive Visual Report - All Stages (Word)"),
         data=m_bytes,
         file_name=m_fname,
         use_container_width=True,
@@ -1620,7 +1788,7 @@ if active == "admin" and st.session_state.admin_unlocked:
       st.rerun()
 
 # =========================================================
-# التقييمات 1: تقييم المعالم النمائية (170 معلماً) + تقرير المرحلة
+# التقييمات 1: تقييم المعالم النمائية (170 معلماً) + تقرير بالرسم البياني
 # =========================================================
 elif active == "mod_milestones":
   guide_m = tr(
@@ -1708,23 +1876,8 @@ elif active == "mod_milestones":
   m1.metric(tr("رصيد المعالم النمائية", "Total Milestones"), f"{fmt_num(sum(st.session_state.scores.values()))} / 170")
   m2.metric(tr("العمر التطوري التقديري", "Est. Developmental Age"), f"{dev_age} {tr('شهراً', 'mos')} ({tr('فجوة', 'Gap')} {clinical_gap})")
 
-  plt.close("all")
-  fig, ax = plt.subplots(figsize=(9, 6))
-  fig.patch.set_facecolor("#FFFFFF")
-  ax.set_facecolor(bg_col)
-  labels = list(st.session_state.scores.keys())[::-1]
-  vals = [st.session_state.scores[k] for k in labels]
-  bar_colors = [a_col if v <= 3.5 else p_col for v in vals]
-  ax.barh(labels, vals, color=bar_colors, height=0.62)
-  ax.axvline(5, color=a_col, linestyle="--", linewidth=1.2, label="Level 1 (5)")
-  ax.axvline(10, color="#5C749E", linestyle="--", linewidth=1.2, label="Level 2 (10)")
-  ax.axvline(15, color="#2C6E58", linestyle="-.", linewidth=1.2, label="Level 3 (15)")
-  ax.set_xlim(0, 16.5)
-  ax.spines["top"].set_visible(False)
-  ax.spines["right"].set_visible(False)
-  ax.set_title(f"Puzzle Clinical Engine | Case {case_id} VB-MAPP Profile ({today_str})", color=p_col, fontweight="bold")
-  ax.legend(loc="lower right")
-  st.pyplot(fig)
+  ms_chart_buf = make_milestones_chart_buf()
+  st.image(ms_chart_buf, use_container_width=True)
 
   findings = get_clinical_findings()
   findings_hdr = tr("الاستنتاج الإكلينيكي وتحديد الأولويات:", "Clinical Reasoning & Priorities:")
@@ -1734,21 +1887,22 @@ elif active == "mod_milestones":
 
   doc_title = tr(f"تقرير التقييم (1): المعالم النمائية (170) - ملف {case_id}", f"Assessment Report (1): Milestones (170) - Case {case_id}")
   doc = init_official_doc(doc_title)
-  add_doc_p(doc, f"Round: {st.session_state.eval_round} | Case: {child_code} | Chronological Age: {chrono_age} mos")
-  add_doc_p(doc, f"Milestones: {fmt_num(sum(st.session_state.scores.values()))}/170 (Dev Age: {dev_age} mos) | Gap: {clinical_gap} mos")
+  add_doc_p(doc, tr(f"دورة التقييم: {st.session_state.eval_round} | الحالة: {child_code} | العمر الزمني: {chrono_age} شهراً", f"Round: {st.session_state.eval_round} | Case: {child_code} | Chronological Age: {chrono_age} mos"))
+  add_doc_p(doc, tr(f"المعالم النمائية: {fmt_num(sum(st.session_state.scores.values()))} من 170 (العمر التطوري: {dev_age} شهراً) | الفجوة: {clinical_gap} شهراً", f"Milestones: {fmt_num(sum(st.session_state.scores.values()))}/170 (Dev Age: {dev_age} mos) | Gap: {clinical_gap} mos"))
   for f in findings:
-    add_doc_p(doc, f, style="List Bullet")
+    add_doc_p(doc, f, bullet=True)
   for k, v in st.session_state.scores.items():
-    add_doc_p(doc, f"{DOMAIN_NAMES[k]['ar' if is_ar else 'en']}: {fmt_num(v)} / {DOMAIN_NAMES[k]['max']}", style="List Bullet")
+    add_doc_p(doc, f"{DOMAIN_NAMES[k]['ar' if is_ar else 'en']}: {fmt_num(v)} / {DOMAIN_NAMES[k]['max']}", bullet=True)
+  add_doc_chart(doc, make_milestones_chart_buf())
   buf = io.BytesIO()
   doc.save(buf)
   rep_bytes = buf.getvalue()
   rep_fname = f"Puzzle_Assess1_Milestones_{case_id}_{today_str}.docx"
-  if st.download_button(tr("📥 سحب تقرير تقييم المعالم وحفظه (Word)", "📥 Export Milestones Report (Word)"), data=rep_bytes, file_name=rep_fname, use_container_width=True):
+  if st.download_button(tr("📥 سحب تقرير تقييم المعالم بالرسم البياني (Word)", "📥 Export Milestones Visual Report (Word)"), data=rep_bytes, file_name=rep_fname, use_container_width=True):
     archive_report(doc_title, "Assessment 1 (.docx)", rep_fname, rep_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_milestones")
 
 # =========================================================
-# التقييمات 2: تقييم عوائق التعلم (24 عائقاً) + تقرير المرحلة
+# التقييمات 2: تقييم عوائق التعلم (24 عائقاً) + تقرير بالرسم البياني
 # =========================================================
 elif active == "mod_barriers":
   guide_b = tr(
@@ -1770,24 +1924,28 @@ elif active == "mod_barriers":
   m1.metric(tr("إجمالي عبء العوائق", "Total Barriers Score"), f"{sum(st.session_state.barriers.values())} / 96")
   m2.metric(tr("العوائق الحرجة (3–4)", "Critical Barriers (3–4)"), f"{len(high_barriers)}")
 
+  st.image(make_barriers_chart_buf(), use_container_width=True)
+
   if high_barriers:
     for hb, score in high_barriers.items():
       st.warning(f"**{hb} ({score}/4):** {tr('يتطلب خطة تدخل سلوكي مخصصة (BIP).', 'Requires targeted BIP intervention.')}")
 
   doc_b_title = tr(f"تقرير التقييم (2): تحليل عوائق التعلم الـ 24 - ملف {case_id}", f"Assessment Report (2): Learning Barriers (24) - Case {case_id}")
   doc_b = init_official_doc(doc_b_title)
-  add_doc_p(doc_b, f"Case: {child_code} | Total Barriers Burden: {sum(st.session_state.barriers.values())} / 96")
+  add_doc_p(doc_b, tr(f"تعريف الحالة: {child_code} | إجمالي عبء العوائق: {sum(st.session_state.barriers.values())} من 96", f"Case: {child_code} | Total Barriers Burden: {sum(st.session_state.barriers.values())} / 96"))
   for b_k, b_v in st.session_state.barriers.items():
-    add_doc_p(doc_b, f"{b_k}: {b_v} / 4", style="List Bullet")
+    b_clean = b_k.split(" / ")[0] if is_ar else (b_k.split(" / ")[1] if " / " in b_k else b_k)
+    add_doc_p(doc_b, f"{b_clean}: {b_v} / 4", bullet=True)
+  add_doc_chart(doc_b, make_barriers_chart_buf())
   buf_b = io.BytesIO()
   doc_b.save(buf_b)
   b_bytes = buf_b.getvalue()
   b_fname = f"Puzzle_Assess2_Barriers_{case_id}_{today_str}.docx"
-  if st.download_button(tr("📥 سحب تقرير عوائق التعلم وحفظه (Word)", "📥 Export Barriers Report (Word)"), data=b_bytes, file_name=b_fname, use_container_width=True):
+  if st.download_button(tr("📥 سحب تقرير عوائق التعلم بالرسم البياني (Word)", "📥 Export Barriers Visual Report (Word)"), data=b_bytes, file_name=b_fname, use_container_width=True):
     archive_report(doc_b_title, "Assessment 2 (.docx)", b_fname, b_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_barriers")
 
 # =========================================================
-# التقييمات 3: تقييم الجاهزية الانتقالية (18 محوراً) + تقرير المرحلة
+# التقييمات 3: تقييم الجاهزية الانتقالية (18 محوراً) + تقرير بالرسم البياني
 # =========================================================
 elif active == "mod_transition":
   guide_t = tr(
@@ -1808,19 +1966,23 @@ elif active == "mod_transition":
   m1, m2 = st.columns(2)
   m1.metric(tr("درجة الجاهزية الانتقالية", "Transition Score"), f"{t_total} / 90")
   m2.metric(tr("مستوى التنسيب", "Placement Tier"), tr("منخفض (1:1)", "Low (1:1)") if t_total <= 35 else (tr("متوسط (دمج جزئي)", "Moderate (Partial)") if t_total <= 60 else tr("مرتفع (دمج كامل)", "High (Full LRE)")))
+
+  st.image(make_transition_chart_buf(), use_container_width=True)
   st.markdown(f"<div class='clinical-card'>{placement_msg}</div>", unsafe_allow_html=True)
 
   doc_t_title = tr(f"تقرير التقييم (3): الجاهزية الانتقالية والتنسيب (LRE) - ملف {case_id}", f"Assessment Report (3): Transition & LRE Placement - Case {case_id}")
   doc_t = init_official_doc(doc_t_title)
-  add_doc_p(doc_t, f"Case: {child_code} | Transition Score: {t_total} / 90")
+  add_doc_p(doc_t, tr(f"تعريف الحالة: {child_code} | درجة الجاهزية الانتقالية: {t_total} من 90", f"Case: {child_code} | Transition Score: {t_total} / 90"))
   add_doc_p(doc_t, placement_msg)
-  for ax_k, ax_v in st.session_state.transition_scores.items():
-    add_doc_p(doc_t, f"{ax_k}: {ax_v} / 5", style="List Bullet")
+  for ax_ar, ax_en in TRANSITION_AXES:
+    ax_lbl = ax_ar if is_ar else ax_en
+    add_doc_p(doc_t, f"{ax_lbl}: {st.session_state.transition_scores[ax_ar]} / 5", bullet=True)
+  add_doc_chart(doc_t, make_transition_chart_buf())
   buf_t = io.BytesIO()
   doc_t.save(buf_t)
   t_bytes = buf_t.getvalue()
   t_fname = f"Puzzle_Assess3_Transition_{case_id}_{today_str}.docx"
-  if st.download_button(tr("📥 سحب تقرير الجاهزية الانتقالية وحفظه (Word)", "📥 Export Transition Report (Word)"), data=t_bytes, file_name=t_fname, use_container_width=True):
+  if st.download_button(tr("📥 سحب تقرير الجاهزية الانتقالية بالرسم البياني (Word)", "📥 Export Transition Visual Report (Word)"), data=t_bytes, file_name=t_fname, use_container_width=True):
     archive_report(doc_t_title, "Assessment 3 (.docx)", t_fname, t_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_transition")
 
 # =========================================================
@@ -1871,36 +2033,14 @@ elif active == "mod_spa":
     counts = {k: list(st.session_state.spa_paired_choices.values()).count(k) for k in ["A", "B", "C", "D", "E", "F"]}
     ranked_paired = sorted(counts.items(), key=lambda x: x[1], reverse=True)
     res_rows = []
-    chart_labels = []
-    chart_pcts = []
-    chart_colors = []
-
     for code, cnt in ranked_paired:
       pct = round((cnt / 5) * 100, 1)
       tier = tr("عالي التفضيل (HP)", "High Preferred (HP)") if pct >= 60 else (tr("متوسط التفضيل (MP)", "Moderately Preferred (MP)") if pct >= 40 else tr("منخفض التفضيل (LP)", "Low Preferred (LP)"))
       res_rows.append({tr("الرمز", "Code"): code, tr("المثير", "Stimulus"): st.session_state.spa_items_6[code], tr("مرات الاختيار (/5)", "Selected (/5)"): cnt, tr("النسبة", "Percentage"): f"{fmt_num(pct)}%", tr("التصنيف", "Tier"): tier})
-      chart_labels.append(f"Item {code}")
-      chart_pcts.append(pct)
-      chart_colors.append(a_col if pct >= 60 else (p_col if pct >= 40 else "#94A3B8"))
 
     st.table(pd.DataFrame(res_rows))
     st.session_state.spa_top_reinforcers = [st.session_state.spa_items_6[c] for c, cnt in ranked_paired[:3] if cnt > 0]
-
-    plt.close("all")
-    fig_spa, ax_spa = plt.subplots(figsize=(8.5, 4.2))
-    fig_spa.patch.set_facecolor("#FFFFFF")
-    ax_spa.set_facecolor(bg_col)
-    bars = ax_spa.bar(chart_labels, chart_pcts, color=chart_colors, width=0.52)
-    ax_spa.axhline(60, color=a_col, linestyle="--", linewidth=1.2, label="HP Threshold (60%)")
-    ax_spa.set_ylim(0, 115)
-    ax_spa.set_ylabel("Selection Percentage (%)")
-    ax_spa.set_title(f"Paired Stimulus Preference Hierarchy | Case {case_id}", color=p_col, fontweight="bold")
-    ax_spa.spines["top"].set_visible(False)
-    ax_spa.spines["right"].set_visible(False)
-    for bar, pct_v in zip(bars, chart_pcts):
-      ax_spa.text(bar.get_x() + bar.get_width() / 2, pct_v + 3, f"{fmt_num(pct_v)}%", ha="center", fontweight="bold", color=p_col, fontsize=9.5)
-    ax_spa.legend(loc="upper right")
-    st.pyplot(fig_spa)
+    st.image(make_spa_chart_buf(), use_container_width=True)
 
   with spa_t2:
     ss_rows = []
@@ -1970,14 +2110,15 @@ elif active == "mod_spa":
 
   doc_s_title = tr(f"تقرير التقييم (4): تقييم المعززات (SPA) - ملف {case_id}", f"Assessment Report (4): Stimulus Preference (SPA) - Case {case_id}")
   doc_s = init_official_doc(doc_s_title)
-  add_doc_p(doc_s, f"Case: {child_code}")
+  add_doc_p(doc_s, tr(f"تعريف الحالة: {child_code}", f"Case: {child_code}"))
   for r in res_rows:
-    add_doc_p(doc_s, f"Item {r[tr('الرمز', 'Code')]} ({r[tr('المثير', 'Stimulus')]}): {r[tr('النسبة', 'Percentage')]} - {r[tr('التصنيف', 'Tier')]}", style="List Bullet")
+    add_doc_p(doc_s, f"Item {r[tr('الرمز', 'Code')]} ({r[tr('المثير', 'Stimulus')]}): {r[tr('النسبة', 'Percentage')]} - {r[tr('التصنيف', 'Tier')]}", bullet=True)
+  add_doc_chart(doc_s, make_spa_chart_buf())
   buf_s = io.BytesIO()
   doc_s.save(buf_s)
   s_bytes = buf_s.getvalue()
   s_fname = f"Puzzle_Assess4_SPA_{case_id}_{today_str}.docx"
-  if st.download_button(tr("📥 سحب تقرير تقييم المعززات وحفظه (Word)", "📥 Export SPA Hierarchy Report (Word)"), data=s_bytes, file_name=s_fname, use_container_width=True):
+  if st.download_button(tr("📥 سحب تقرير تقييم المعززات بالرسم البياني (Word)", "📥 Export SPA Visual Report (Word)"), data=s_bytes, file_name=s_fname, use_container_width=True):
     archive_report(doc_s_title, "Assessment 4 (.docx)", s_fname, s_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_spa")
 
 # =========================================================
@@ -2020,7 +2161,7 @@ elif active == "mod_itp":
 
   doc_itp_title = tr(f"تقرير التدريب (1): خطة التدخل الفردية (ITP) - ملف {case_id}", f"Training Report (1): Individualized Treatment Plan (ITP) - Case {case_id}")
   doc_itp = init_official_doc(doc_itp_title)
-  add_doc_p(doc_itp, f"Case: {child_code} | HP Reinforcers: {top_reinf_str}")
+  add_doc_p(doc_itp, tr(f"تعريف الحالة: {child_code} | المعززات المعتمدة: {top_reinf_str}", f"Case: {child_code} | HP Reinforcers: {top_reinf_str}"))
   for r in itp_rows:
     add_doc_h2(doc_itp, f"{r[tr('البرنامج', 'Program')]} ({tr('الدرجة الحالية:', 'Baseline:')} {r[tr('الدرجة الحالية (Baseline)', 'Baseline Score')]})")
     add_doc_p(doc_itp, r[tr("الهدف السلوكي (SMART)", "SMART Behavioral Objective")])
@@ -2081,11 +2222,11 @@ elif active == "mod_dtt":
 
     dtt_doc_title = tr(f"تقرير التدريب (2): ورقة تسجيل بيانات DTT / DTI - ملف {case_id}", f"Training Report (2): DTT / DTI Data Sheet - Case {case_id}")
     doc_dtt = init_official_doc(dtt_doc_title)
-    add_doc_p(doc_dtt, f"Case: {child_code} | Domain: {dtt_domain} | Trainer: {dtt_trainer}")
-    add_doc_p(doc_dtt, f"Phase: {dtt_phase} | SD: {dtt_target_op} | Reinforcers: {dtt_reinforcers}")
-    add_doc_p(doc_dtt, f"% Correct: {fmt_num(pct_correct)}% ({c_count}/10) | Next: {st.session_state.dtt_next_step} | D/C: {'Yes' if st.session_state.dtt_dc_status else 'No'}")
+    add_doc_p(doc_dtt, tr(f"الحالة: {child_code} | المجال: {dtt_domain} | المدرب: {dtt_trainer}", f"Case: {child_code} | Domain: {dtt_domain} | Trainer: {dtt_trainer}"))
+    add_doc_p(doc_dtt, tr(f"المرحلة: {dtt_phase} | المثير التمييزي: {dtt_target_op} | المعززات: {dtt_reinforcers}", f"Phase: {dtt_phase} | SD: {dtt_target_op} | Reinforcers: {dtt_reinforcers}"))
+    add_doc_p(doc_dtt, tr(f"نسبة الاستقلالية: {fmt_num(pct_correct)}% ({c_count} من 10) | الخطوة التالية: {st.session_state.dtt_next_step}", f"% Correct: {fmt_num(pct_correct)}% ({c_count}/10) | Next: {st.session_state.dtt_next_step}"))
     for r in st.session_state.dtt_block_trials:
-      add_doc_p(doc_dtt, f"Trial {r['المحاولة']}: [{r['الاستجابة']}] | Prompt: {r['نوع المساعدة']} | Notes: {r['ملاحظات']}")
+      add_doc_p(doc_dtt, f"T{r['المحاولة']}: [{r['الاستجابة']}] | Prompt: {r['نوع المساعدة']} | {r['ملاحظات']}", bullet=True)
     buf_dtt = io.BytesIO()
     doc_dtt.save(buf_dtt)
     dtt_bytes = buf_dtt.getvalue()
@@ -2135,7 +2276,7 @@ elif active == "mod_dtt":
       st.warning(tr("تطبيق تسلسل (P - F - D) ثم إعادة الفحص (Check).", "Execute P - F - D sequence and re-run Check."))
 
 # =========================================================
-# التدريب 3: ملحقات التدريب والنماذج (1 - 5) + تقرير الملحقات
+# التدريب 3: ملحقات التدريب والنماذج (1 - 5) + تقرير بالرسم التراكمي
 # =========================================================
 elif active == "mod_appendages":
   app_t1, app_t2, app_t3, app_t4, app_t5 = st.tabs([
@@ -2194,28 +2335,7 @@ elif active == "mod_appendages":
         st.session_state.cumulative_history.append({"الأسبوع": wk_lbl, "التاريخ": today_str, "المهارات المتقنة التراكمية": final_y, "الحالة": case_type, "ملاحظة": wk_note})
         st.rerun()
 
-    plt.close("all")
-    fig_cum, ax_cum = plt.subplots(figsize=(8.8, 4.6))
-    fig_cum.patch.set_facecolor("#FFFFFF")
-    ax_cum.set_facecolor(bg_col)
-    x_indices = np.arange(len(st.session_state.cumulative_history))
-    x_labels = [f"{r['الأسبوع']}\n({r['التاريخ']})" for r in st.session_state.cumulative_history]
-    y_vals = [r["المهارات المتقنة التراكمية"] if r["المهارات المتقنة التراكمية"] is not None else np.nan for r in st.session_state.cumulative_history]
-    ax_cum.plot(x_indices, y_vals, marker="o", color=p_col, linewidth=2.5, markersize=8)
-    for i, r in enumerate(st.session_state.cumulative_history):
-      val = r["المهارات المتقنة التراكمية"]
-      if val is not None:
-        ax_cum.annotate(f"{int(val)}", (x_indices[i], val), textcoords="offset points", xytext=(0, 8), ha="center", fontweight="bold", color=a_col)
-      if "Phase Change" in r["الحالة"]:
-        ax_cum.axvline(x_indices[i] - 0.5, color=a_col, linestyle="--", linewidth=1.8)
-    valid_y = [v for v in y_vals if not np.isnan(v)]
-    ax_cum.set_xticks(x_indices)
-    ax_cum.set_xticklabels(x_labels, fontsize=8.5)
-    ax_cum.set_ylim(0, max(valid_y + [15]) + 6)
-    ax_cum.set_ylabel("Cumulative Skills Acquired")
-    ax_cum.set_title(f"Cumulative Acquisition Record | Case {case_id}", color=p_col, fontweight="bold")
-    ax_cum.grid(True, linestyle=":", alpha=0.6)
-    st.pyplot(fig_cum)
+    st.image(make_cumulative_chart_buf(), use_container_width=True)
     st.table(pd.DataFrame(st.session_state.cumulative_history))
 
   with app_t4:
@@ -2251,22 +2371,23 @@ elif active == "mod_appendages":
   st.divider()
   doc_app_title = tr(f"تقرير التدريب (3): ملحقات التدريب الرسمية (1-5) - ملف {case_id}", f"Training Report (3): Official Training Appendages (1-5) - Case {case_id}")
   doc_app = init_official_doc(doc_app_title)
-  add_doc_p(doc_app, f"Case: {child_code} | Total Mastered Items: {len(st.session_state.mastered_items)}")
-  add_doc_h2(doc_app, "Skill Tracking & Probe Summary:")
+  add_doc_p(doc_app, tr(f"الحالة: {child_code} | إجمالي العناصر المتقنة: {len(st.session_state.mastered_items)}", f"Case: {child_code} | Total Mastered Items: {len(st.session_state.mastered_items)}"))
+  add_doc_h2(doc_app, tr("تتبع المهارات والفحص:", "Skill Tracking & Probe Summary:"))
   for item in st.session_state.tracking_items:
-    add_doc_p(doc_app, f"[{item['المجال']}] {item['الهدف / المثير (SD)']} -> {item['تاريخ الإتقان']} (Probes: {'-'.join(item['نتائج الفحص الأسبوعي'])})", style="List Bullet")
-  add_doc_h2(doc_app, "Summary of Mastered Items (1-100):")
+    add_doc_p(doc_app, f"[{item['المجال']}] {item['الهدف / المثير (SD)']} -> {item['تاريخ الإتقان']} ({'-'.join(item['نتائج الفحص الأسبوعي'])})", bullet=True)
+  add_doc_chart(doc_app, make_cumulative_chart_buf())
+  add_doc_h2(doc_app, tr("ملخص العناصر المتقنة (1-100):", "Summary of Mastered Items (1-100):"))
   for idx, m in enumerate(st.session_state.mastered_items, 1):
     add_doc_p(doc_app, f"{idx}. {m}")
   buf_app = io.BytesIO()
   doc_app.save(buf_app)
   app_bytes = buf_app.getvalue()
   app_fname = f"Puzzle_Train3_Appendages_{case_id}_{today_str}.docx"
-  if st.download_button(tr("📥 سحب تقرير الملحقات التدريبية وحفظه (Word)", "📥 Export Training Appendages Report (Word)"), data=app_bytes, file_name=app_fname, use_container_width=True):
+  if st.download_button(tr("📥 سحب تقرير الملحقات التدريبية بالرسم التراكمي (Word)", "📥 Export Training Appendages Visual Report (Word)"), data=app_bytes, file_name=app_fname, use_container_width=True):
     archive_report(doc_app_title, "Training 3 (.docx)", app_fname, app_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_appendages")
 
 # =========================================================
-# التدريب 4: المقارنة القبلية والبعدية + تقرير المقارنة
+# التدريب 4: المقارنة القبلية والبعدية + تقرير المقارنة بالرسم البياني
 # =========================================================
 elif active == "mod_prepost":
   with st.expander(tr("تعديل درجات التقييم القبلي (Baseline)", "Edit Baseline (Pre) Scores"), expanded=False):
@@ -2286,33 +2407,20 @@ elif active == "mod_prepost":
   m1.metric(tr("تطور رصيد المعالم", "Milestones Progress"), f"{fmt_num(total_milestones)} / 170", delta=f"{delta_pts:+.1f}")
   m2.metric(tr("نمو العمر التطوري", "Dev. Age Growth"), f"{dev_age} {tr('ش', 'm')}", delta=f"{delta_age:+d}")
 
-  plt.close("all")
-  fig_cmp, ax_cmp = plt.subplots(figsize=(9, 7))
-  fig_cmp.patch.set_facecolor("#FFFFFF")
-  ax_cmp.set_facecolor(bg_col)
-  domains_list = list(st.session_state.scores.keys())[::-1]
-  y_pos = np.arange(len(domains_list))
-  ax_cmp.barh(y_pos - 0.18, [st.session_state.pre_scores[k] for k in domains_list], height=0.36, color="#94A3B8", label="Pre")
-  ax_cmp.barh(y_pos + 0.18, [st.session_state.scores[k] for k in domains_list], height=0.36, color=p_col, label="Post")
-  ax_cmp.set_yticks(y_pos)
-  ax_cmp.set_yticklabels(domains_list)
-  ax_cmp.set_xlim(0, 16)
-  ax_cmp.spines["top"].set_visible(False)
-  ax_cmp.spines["right"].set_visible(False)
-  ax_cmp.legend(loc="lower right")
-  st.pyplot(fig_cmp)
+  st.image(make_prepost_chart_buf(), use_container_width=True)
 
   doc_cmp_title = tr(f"تقرير التدريب (4): المقارنة القبلية والبعدية (Pre/Post) - ملف {case_id}", f"Training Report (4): Pre/Post Comparison - Case {case_id}")
   doc_cmp = init_official_doc(doc_cmp_title)
-  add_doc_p(doc_cmp, f"Case: {child_code} | Baseline: {fmt_num(pre_total_milestones)}/170 -> Post: {fmt_num(total_milestones)}/170 | Net Gain: {delta_pts:+.1f} pts")
+  add_doc_p(doc_cmp, tr(f"الحالة: {child_code} | القبلي: {fmt_num(pre_total_milestones)}/170 -> البعدي: {fmt_num(total_milestones)}/170 | صافي النمو: {delta_pts:+.1f} نقطة", f"Case: {child_code} | Baseline: {fmt_num(pre_total_milestones)}/170 -> Post: {fmt_num(total_milestones)}/170 | Net Gain: {delta_pts:+.1f} pts"))
   for k in st.session_state.scores.keys():
     diff = st.session_state.scores[k] - st.session_state.pre_scores[k]
-    add_doc_p(doc_cmp, f"{DOMAIN_NAMES[k]['ar' if is_ar else 'en']}: Pre {fmt_num(st.session_state.pre_scores[k])} -> Post {fmt_num(st.session_state.scores[k])} ({diff:+.1f})", style="List Bullet")
+    add_doc_p(doc_cmp, f"{DOMAIN_NAMES[k]['ar' if is_ar else 'en']}: {fmt_num(st.session_state.pre_scores[k])} -> {fmt_num(st.session_state.scores[k])} ({diff:+.1f})", bullet=True)
+  add_doc_chart(doc_cmp, make_prepost_chart_buf())
   buf_cmp = io.BytesIO()
   doc_cmp.save(buf_cmp)
   cmp_bytes = buf_cmp.getvalue()
   cmp_fname = f"Puzzle_Train4_PrePost_{case_id}_{today_str}.docx"
-  if st.download_button(tr("📥 سحب تقرير المقارنة القبلية والبعدية وحفظه (Word)", "📥 Export Pre/Post Comparison Report (Word)"), data=cmp_bytes, file_name=cmp_fname, use_container_width=True):
+  if st.download_button(tr("📥 سحب تقرير المقارنة القبلية والبعدية بالرسم البياني (Word)", "📥 Export Pre/Post Visual Report (Word)"), data=cmp_bytes, file_name=cmp_fname, use_container_width=True):
     archive_report(doc_cmp_title, "Training 4 (.docx)", cmp_fname, cmp_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_prepost")
 
 # =========================================================
@@ -2328,14 +2436,14 @@ elif active == "mod_family_archive":
 
   with tab_master_rep:
     st.markdown(
-        f"<div class='guide-box'>{tr('<strong>التقرير الإكلينيكي النهائي الشامل:</strong> يجمع هذا التقرير كافة مخرجات مسار التقييمات ومسار التدريب في وثيقة رسمية محمية بعلامة مائية وترويسة معتمدة.', '<strong>Master Comprehensive Clinical Report:</strong> Consolidates all stages from both Assessment and Training tracks into one watermarked official document.')}</div>",
+        f"<div class='guide-box'>{tr('<strong>التقرير الإكلينيكي النهائي الشامل:</strong> يجمع هذا التقرير كافة مخرجات مسار التقييمات ومسار التدريب مع جميع الرسوم البيانية، محمياً بعلامة مائية في المنتصف وترويسة معتمدة.', '<strong>Master Comprehensive Clinical Report:</strong> Consolidates all stages and charts from both Assessment and Training tracks into one watermarked official document.')}</div>",
         unsafe_allow_html=True,
     )
     st.metric(tr("حالة اكتمال المراحل المسجلة", "Recorded Stages Progress"), f"{len(st.session_state.completed_stages)} / 9")
     m_title, m_bytes = build_master_comprehensive_report(child_code)
     m_fname = f"Puzzle_Master_FinalReport_{case_id}_{today_str}.docx"
     if st.download_button(
-        label=tr("📥 استخراج وتحميل التقرير النهائي الشامل لكافة المراحل (Word)", "📥 Export & Download Master Comprehensive Final Report (Word)"),
+        label=tr("📥 استخراج وتحميل التقرير النهائي الشامل بالرسوم البيانية (Word)", "📥 Export & Download Master Comprehensive Visual Report (Word)"),
         data=m_bytes,
         file_name=m_fname,
         use_container_width=True,
@@ -2398,11 +2506,12 @@ elif active == "mod_family_archive":
     for line in report_text.strip().split("\n"):
       if line.strip():
         add_doc_p(doc_fam, line.strip())
+    add_doc_chart(doc_fam, make_milestones_chart_buf())
     buf_fam = io.BytesIO()
     doc_fam.save(buf_fam)
     fam_bytes = buf_fam.getvalue()
     fam_fname = f"Puzzle_Train5_FamilyReport_{case_id}_{today_str}.docx"
-    if st.download_button(tr("📥 سحب تقرير الأسرة وحفظه (Word)", "📥 Export Caregiver Report (Word)"), data=fam_bytes, file_name=fam_fname, use_container_width=True):
+    if st.download_button(tr("📥 سحب تقرير الأسرة بالرسم البياني وحفظه (Word)", "📥 Export Caregiver Visual Report (Word)"), data=fam_bytes, file_name=fam_fname, use_container_width=True):
       archive_report(fam_doc_title, "Training 5 (.docx)", fam_fname, fam_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_family_archive")
 
   with tab_rep_arch:
