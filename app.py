@@ -413,14 +413,15 @@ if query_admin == st.session_state.admin_pin:
   st.session_state.admin_unlocked = True
   st.session_state.selected_tool = "admin"
 
+# لوحة ألوان ملكية فاخرة (Deep Royal Navy + Terracotta Gold Accent + Warm Alabaster)
 if "cfg_primary_color" not in st.session_state:
-  st.session_state.cfg_primary_color = "#1B2A4A"
+  st.session_state.cfg_primary_color = "#0F1E36"
 if "cfg_accent_color" not in st.session_state:
-  st.session_state.cfg_accent_color = "#E87A5D"
+  st.session_state.cfg_accent_color = "#D97757"
 if "cfg_bg_color" not in st.session_state:
-  st.session_state.cfg_bg_color = "#F7F5F0"
+  st.session_state.cfg_bg_color = "#FAF8F5"
 if "cfg_hover_color" not in st.session_state:
-  st.session_state.cfg_hover_color = "#EEF1F8"
+  st.session_state.cfg_hover_color = "#F1F5FB"
 if "cfg_enabled_modules" not in st.session_state:
   st.session_state.cfg_enabled_modules = {m["id"]: True for m in ALL_MODULES_META}
 if "cfg_max_programs" not in st.session_state:
@@ -432,9 +433,9 @@ if "cfg_mastery_sessions" not in st.session_state:
 if "cfg_academic_gate" not in st.session_state:
   st.session_state.cfg_academic_gate = 75
 if "cfg_clinic_name_ar" not in st.session_state:
-  st.session_state.cfg_clinic_name_ar = "منظومة الاستدلال السلوكي والتدخل الإكلينيكي"
+  st.session_state.cfg_clinic_name_ar = "بازل | منظومة الاستدلال السلوكي والتدخل الإكلينيكي"
 if "cfg_clinic_name_en" not in st.session_state:
-  st.session_state.cfg_clinic_name_en = "Behavioral Reasoning & Clinical Intervention System"
+  st.session_state.cfg_clinic_name_en = "Puzzle | Clinical Behavioral Reasoning System"
 if "cfg_hero_desc_ar" not in st.session_state:
   st.session_state.cfg_hero_desc_ar = (
       "منصة سريرية متكاملة مقسمة إلى مسارين مستقلين: مسار التقييمات الإكلينيكية"
@@ -545,7 +546,7 @@ def archive_report(report_title, report_type, file_name, file_bytes, mime_type, 
         "mime": mime_type,
     })
 
-# 2. CSS متجاوب بالكامل
+# 2. CSS الفاخر المتجاوب بالكامل (Executive Glass & Layered Elevation Design)
 p_col = st.session_state.cfg_primary_color
 a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
@@ -553,17 +554,17 @@ hov_col = st.session_state.cfg_hover_color
 
 css_block = f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
-@keyframes editorialFade {{
-    from {{ opacity: 0; transform: translateY(5px); }}
+@keyframes luxuryReveal {{
+    from {{ opacity: 0; transform: translateY(8px); }}
     to {{ opacity: 1; transform: translateY(0); }}
 }}
 
 html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{
     direction: LTR !important;
-    font-family: 'Cairo', 'Inter', sans-serif !important;
-    background-color: #FFFFFF !important;
+    font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
+    background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 35%, #FAF8F5 100%) !important;
     color: {p_col} !important;
     max-width: 100vw !important;
     overflow-x: hidden !important;
@@ -585,17 +586,17 @@ section[data-testid="stSidebar"],
 .block-container {{
     direction: {dir_css} !important;
     text-align: {align_css} !important;
-    padding-left: 0.9rem !important;
-    padding-right: 0.9rem !important;
-    padding-top: 1rem !important;
-    max-width: 780px !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    padding-top: 1.1rem !important;
+    max-width: 800px !important;
     box-sizing: border-box !important;
 }}
 
 label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {{
     direction: {dir_css} !important;
     text-align: {align_css} !important;
-    font-family: 'Cairo', 'Inter', sans-serif !important;
+    font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
     color: {p_col} !important;
     word-wrap: break-word !important;
 }}
@@ -604,12 +605,13 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {{
 ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     direction: {dir_css} !important;
     text-align: {align_css} !important;
-    font-family: 'Cairo', 'Inter', sans-serif !important;
+    font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
 }}
 [data-baseweb="select"] > div {{
     background-color: #FFFFFF !important;
-    border-radius: 10px !important;
-    border: 1px solid #E2E6F0 !important;
+    border-radius: 12px !important;
+    border: 1px solid #E2E8F0 !important;
+    box-shadow: 0 2px 6px rgba(15, 30, 54, 0.03) !important;
 }}
 
 [data-testid="stHorizontalBlock"] {{
@@ -617,7 +619,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
-    gap: 8px !important;
+    gap: 10px !important;
 }}
 [data-testid="stColumn"], [data-testid="column"] {{
     min-width: 0 !important;
@@ -630,7 +632,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
         flex-direction: row !important;
         flex-wrap: nowrap !important;
         width: 100% !important;
-        gap: 6px !important;
+        gap: 8px !important;
     }}
     [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) > [data-testid="stColumn"],
     [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) > [data-testid="column"] {{
@@ -653,93 +655,92 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     }}
 }}
 
-.top-navbar {{
+/* بطاقة الهوية الفاخرة: اللوغو مقابل اسم المنصة مباشرة */
+.luxury-brand-hero {{
     direction: {dir_css} !important;
-    background-color: {p_col};
-    color: #FFFFFF;
-    padding: 12px 16px;
-    border-radius: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-    box-shadow: 0 4px 14px rgba(27, 42, 74, 0.14);
-    width: 100%;
-    box-sizing: border-box;
-}}
-.top-navbar-brand {{
-    font-size: 18px;
-    font-weight: 800;
-    color: #FFFFFF !important;
-}}
-.top-navbar-sub {{
-    font-size: 10.5px;
-    color: #CBD5E1 !important;
-    font-weight: 600;
-}}
-
-.editorial-hero-card {{
-    direction: {dir_css} !important;
-    background: radial-gradient(circle at center, #FFFFFF 0%, {bg_col} 100%);
-    border: 1px solid #EAE6DF;
-    border-radius: 18px;
-    padding: 22px 18px 20px 18px;
-    text-align: center !important;
+    background: linear-gradient(135deg, #FFFFFF 0%, {bg_col} 100%);
+    border: 1px solid #E5DFD6;
+    border-top: 4px solid {a_col};
+    border-radius: 22px;
+    padding: 20px 22px;
     margin-bottom: 14px;
-    animation: editorialFade 0.35s ease-out;
+    box-shadow: 0 14px 34px rgba(15, 30, 54, 0.06), 0 2px 6px rgba(15, 30, 54, 0.03);
+    animation: luxuryReveal 0.4s ease-out;
     width: 100%;
     box-sizing: border-box;
 }}
-.circular-logo-ring {{
-    display: inline-flex;
+.brand-split-row {{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}}
+.brand-logo-box {{
+    width: 88px;
+    height: 88px;
+    border-radius: 20px;
+    background-color: #FFFFFF;
+    border: 1.5px solid #E2DDD5;
+    box-shadow: 0 8px 20px rgba(15, 30, 54, 0.07);
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 128px;
-    height: 128px;
-    border-radius: 50%;
-    background-color: #FFFFFF;
-    border: 2px solid {p_col};
-    box-shadow: 0 0 0 5px rgba(232, 122, 93, 0.14), 0 8px 20px rgba(27, 42, 74, 0.08);
-    padding: 12px;
-    margin-bottom: 12px;
+    padding: 10px;
+    flex-shrink: 0;
     overflow: hidden;
 }}
-.circular-logo-ring img {{
+.brand-logo-box img {{
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
     mix-blend-mode: multiply !important;
     filter: contrast(1.08) brightness(1.04) !important;
 }}
-
-.category-pill {{
-    display: inline-block;
-    background-color: #EEF1F8;
-    color: #3B4D80 !important;
-    padding: 4px 14px;
-    border-radius: 50px;
-    font-size: 11.5px;
-    font-weight: 700;
-    margin-bottom: 8px;
+.brand-title-col {{
+    flex: 1;
+    text-align: {align_css} !important;
 }}
-
-.editorial-main-title {{
-    font-size: clamp(20px, 5vw, 26px);
+.luxury-badge-pill {{
+    display: inline-block;
+    background: linear-gradient(90deg, {p_col} 0%, #1E3A66 100%);
+    color: #FFFFFF !important;
+    padding: 4px 13px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 6px;
+}}
+.luxury-platform-name {{
+    font-size: clamp(19px, 4.8vw, 25px);
     font-weight: 800;
     color: {p_col} !important;
-    line-height: 1.35;
-    margin: 4px 0 10px 0;
-    text-align: center !important;
+    line-height: 1.3;
+    margin: 0;
+}}
+.luxury-hero-desc {{
+    font-size: 13px;
+    color: #475569 !important;
+    line-height: 1.75;
+    border-top: 1px dashed #E2DDD5;
+    padding-top: 12px;
+    margin: 0;
+    font-weight: 500;
 }}
 
-.hero-user-desc {{
-    font-size: 13.5px;
-    color: #475569 !important;
-    line-height: 1.7;
-    max-width: 620px;
-    margin: 0 auto !important;
-    text-align: center !important;
-    font-weight: 500;
+/* شريط التنقل الزجاجي المدمج */
+.glass-subbar {{
+    direction: {dir_css} !important;
+    background-color: {p_col};
+    color: #FFFFFF;
+    padding: 10px 16px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    box-shadow: 0 6px 18px rgba(15, 30, 54, 0.14);
 }}
 
 .breadcrumb-bar {{
@@ -747,61 +748,61 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     font-size: 12px;
     color: #64748B;
     padding: 6px 4px;
-    margin-bottom: 10px;
-    border-bottom: 1px solid #F1F5F9;
-    word-wrap: break-word;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #EEF2F6;
 }}
 .breadcrumb-bar span {{
     color: {p_col};
-    font-weight: 700;
+    font-weight: 800;
 }}
 
-.author-meta-row {{
+/* بطاقة المشرف الإكلينيكي الفاخرة في آخر الصفحة */
+.footer-authority-card {{
     direction: {dir_css} !important;
+    background: linear-gradient(135deg, {p_col} 0%, #182E52 100%);
+    color: #FFFFFF !important;
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-top: 20px;
+    box-shadow: 0 12px 28px rgba(15, 30, 54, 0.16);
+    border-bottom: 4px solid {a_col};
     display: flex;
     align-items: center;
-    gap: 10px;
-    background-color: {bg_col};
-    border: 1px solid #EAE6DF;
-    border-radius: 14px;
-    padding: 10px 12px;
-    margin-bottom: 14px;
-    width: 100%;
-    box-sizing: border-box;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
 }}
-.author-avatar {{
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
+.footer-authority-card div, .footer-authority-card span {{
+    color: #FFFFFF !important;
+}}
+.footer-seal-badge {{
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
     background-color: #FFFFFF;
-    color: {p_col};
-    font-weight: 800;
-    font-size: 11px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1.5px solid {a_col};
+    padding: 6px;
     flex-shrink: 0;
-    overflow: hidden;
-    padding: 4px;
+    border: 1.5px solid {a_col};
 }}
-.author-avatar img {{
+.footer-seal-badge img {{
     width: 100%;
     height: 100%;
     object-fit: contain;
     mix-blend-mode: multiply !important;
-    filter: contrast(1.08) brightness(1.04) !important;
 }}
 
 .drawer-panel {{
     direction: {dir_css} !important;
-    background-color: {bg_col};
+    background-color: #FFFFFF;
     border: 1px solid #E2DDD5;
     border-top: 3px solid {a_col};
-    border-radius: 16px;
-    padding: 14px;
+    border-radius: 18px;
+    padding: 16px;
     margin-bottom: 16px;
-    box-shadow: 0 12px 28px rgba(27, 42, 74, 0.08);
+    box-shadow: 0 18px 36px rgba(15, 30, 54, 0.10);
 }}
 
 .guide-box {{
@@ -809,35 +810,37 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     background-color: {bg_col};
     border: 1px solid #E6E2DA;
     {border_side}: 4px solid {a_col};
-    padding: 12px 14px;
-    border-radius: 12px;
+    padding: 13px 16px;
+    border-radius: 14px;
     margin-bottom: 14px;
     font-size: 13px;
-    line-height: 1.65;
+    line-height: 1.7;
     color: {p_col};
 }}
 
 .section-header-pill {{
     direction: {dir_css} !important;
-    background-color: #EEF1F8;
+    background: linear-gradient(90deg, #F1F5FB 0%, #FFFFFF 100%);
     color: {p_col};
     {border_side}: 4px solid {a_col};
-    padding: 8px 14px;
-    border-radius: 10px;
+    padding: 9px 16px;
+    border-radius: 12px;
     font-size: 13.5px;
     font-weight: 800;
     margin: 14px 0 10px 0;
+    border-top: 1px solid #E8EEF6;
+    border-bottom: 1px solid #E8EEF6;
 }}
 
 [data-baseweb="input"], [data-baseweb="base-input"] {{
     background-color: #FFFFFF !important;
-    border-radius: 10px !important;
-    border: 1px solid #E2E6F0 !important;
+    border-radius: 12px !important;
+    border: 1px solid #E2E8F0 !important;
     direction: LTR !important;
 }}
 [data-baseweb="input"] input {{
     text-align: {align_css} !important;
-    font-family: 'Cairo', 'Inter', sans-serif !important;
+    font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
     font-weight: 700 !important;
     color: {p_col} !important;
 }}
@@ -846,31 +849,33 @@ div.stButton > button {{
     direction: {dir_css} !important;
     width: 100% !important;
     max-width: 100% !important;
-    border-radius: 12px !important;
-    border: 1px solid #DCE2EE !important;
+    border-radius: 14px !important;
+    border: 1px solid #DCE3F0 !important;
     background-color: #FFFFFF !important;
     color: {p_col} !important;
-    padding: 9px 6px !important;
-    font-size: 12px !important;
+    padding: 11px 10px !important;
+    font-size: 12.5px !important;
     font-weight: 700 !important;
-    transition: all 0.18s ease !important;
-    box-shadow: 0 2px 6px rgba(27, 42, 74, 0.03) !important;
-    min-height: 44px !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: 0 3px 10px rgba(15, 30, 54, 0.04) !important;
+    min-height: 46px !important;
     height: auto !important;
     white-space: normal !important;
     word-wrap: break-word !important;
-    line-height: 1.35 !important;
+    line-height: 1.4 !important;
 }}
 div.stButton > button:hover {{
-    border-color: {p_col} !important;
+    border-color: {a_col} !important;
     background-color: {hov_col} !important;
     color: {p_col} !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15, 30, 54, 0.08) !important;
 }}
 div.stButton > button:active,
 div.stButton > button:focus,
 div.stButton > button:focus:not(:active) {{
     border-color: {a_col} !important;
-    background-color: #E3E8F4 !important;
+    background-color: #E6ECF8 !important;
     color: {p_col} !important;
     outline: none !important;
 }}
@@ -881,15 +886,16 @@ div.stButton > button p, div.stButton > button span, div.stButton > button div {
 
 div.stDownloadButton > button {{
     direction: {dir_css} !important;
-    background-color: {a_col} !important;
+    background: linear-gradient(135deg, {a_col} 0%, #C86242 100%) !important;
     color: #FFFFFF !important;
     border: none !important;
-    border-radius: 12px !important;
-    font-weight: 700 !important;
+    border-radius: 14px !important;
+    font-weight: 800 !important;
     font-size: 13.5px !important;
-    padding: 12px 16px !important;
+    padding: 13px 18px !important;
     white-space: normal !important;
     height: auto !important;
+    box-shadow: 0 6px 18px rgba(217, 119, 87, 0.28) !important;
 }}
 div.stDownloadButton > button p, div.stDownloadButton > button span {{
     color: #FFFFFF !important;
@@ -897,45 +903,48 @@ div.stDownloadButton > button p, div.stDownloadButton > button span {{
 
 [data-testid="stMetric"] {{
     direction: {dir_css} !important;
-    background-color: {bg_col} !important;
-    border: 1px solid #EAE6DF !important;
+    background: linear-gradient(180deg, #FFFFFF 0%, {bg_col} 100%) !important;
+    border: 1px solid #E5DFD6 !important;
     border-top: 3px solid {a_col} !important;
-    padding: 10px 8px !important;
-    border-radius: 12px !important;
+    padding: 12px 10px !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 12px rgba(15, 30, 54, 0.03) !important;
 }}
 [data-testid="stMetricLabel"] p {{
     font-size: 11px !important;
+    font-weight: 700 !important;
 }}
 [data-testid="stMetricValue"] {{
     color: {p_col} !important;
     font-weight: 800 !important;
-    font-size: 17px !important;
+    font-size: 18px !important;
 }}
 
 .clinical-card {{
     direction: {dir_css} !important;
     background: #FFFFFF;
-    border: 1px solid #E2E6F0;
+    border: 1px solid #E2E8F0;
     {border_side}: 4px solid {a_col};
-    padding: 12px 14px;
-    border-radius: 12px;
+    padding: 13px 15px;
+    border-radius: 14px;
     margin-bottom: 10px;
     color: {p_col};
     font-size: 13px;
     line-height: 1.65;
+    box-shadow: 0 2px 8px rgba(15, 30, 54, 0.03);
 }}
 
-.lvl-header-1 {{ background-color: #FCECE8; color: #8A3A24; border: 1px solid #F5C6B8; padding: 7px; border-radius: 8px; font-weight: 800; text-align: center; margin: 8px 0; }}
-.lvl-header-2 {{ background-color: #EEF1F8; color: #1B2A4A; border: 1px solid #CFD8EB; padding: 7px; border-radius: 8px; font-weight: 800; text-align: center; margin: 8px 0; }}
-.lvl-header-3 {{ background-color: #E6F0EC; color: #1D4A3A; border: 1px solid #C2DDD3; padding: 7px; border-radius: 8px; font-weight: 800; text-align: center; margin: 8px 0; }}
+.lvl-header-1 {{ background-color: #FCECE8; color: #8A3A24; border: 1px solid #F5C6B8; padding: 7px; border-radius: 10px; font-weight: 800; text-align: center; margin: 8px 0; }}
+.lvl-header-2 {{ background-color: #EEF1F8; color: #0F1E36; border: 1px solid #CFD8EB; padding: 7px; border-radius: 10px; font-weight: 800; text-align: center; margin: 8px 0; }}
+.lvl-header-3 {{ background-color: #E6F0EC; color: #1D4A3A; border: 1px solid #C2DDD3; padding: 7px; border-radius: 10px; font-weight: 800; text-align: center; margin: 8px 0; }}
 
-[data-baseweb="tab-list"] {{ direction: {dir_css} !important; gap: 6px; border-bottom: 1px solid #E2E6F0 !important; flex-wrap: wrap !important; }}
-button[data-baseweb="tab"] {{ font-family: 'Cairo', 'Inter', sans-serif !important; font-weight: 700 !important; font-size: 12px !important; color: #64748B !important; }}
+[data-baseweb="tab-list"] {{ direction: {dir_css} !important; gap: 6px; border-bottom: 1px solid #E2E8F0 !important; flex-wrap: wrap !important; }}
+button[data-baseweb="tab"] {{ font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-weight: 700 !important; font-size: 12px !important; color: #64748B !important; }}
 button[data-baseweb="tab"][aria-selected="true"] {{ color: {p_col} !important; }}
 [data-baseweb="tab-highlight"] {{ background-color: {a_col} !important; height: 3px !important; }}
 
-[data-testid="stTable"] {{ direction: {dir_css} !important; background-color: #FFFFFF !important; border-radius: 12px; border: 1px solid #E2E6F0 !important; overflow-x: auto !important; }}
-th, td {{ text-align: {align_css} !important; font-family: 'Cairo', 'Inter', sans-serif !important; font-size: 12.5px !important; }}
+[data-testid="stTable"] {{ direction: {dir_css} !important; background-color: #FFFFFF !important; border-radius: 14px; border: 1px solid #E2E8F0 !important; overflow-x: auto !important; }}
+th, td {{ text-align: {align_css} !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-size: 12.5px !important; }}
 </style>
 """
 st.markdown(css_block, unsafe_allow_html=True)
@@ -1237,7 +1246,7 @@ def init_official_doc(title_text):
   r_brand = p_info.add_run(tr("منظومة بازل للاستدلال السلوكي والتدخل الإكلينيكي\n", "Puzzle Behavioral Reasoning & Clinical System\n"))
   r_brand.bold = True
   r_brand.font.size = Pt(12)
-  r_brand.font.color.rgb = RGBColor(27, 42, 74)
+  r_brand.font.color.rgb = RGBColor(15, 30, 54)
   r_sub = p_info.add_run(
       tr(
           f"إشراف: غادة فيصل (IBA #108739169 | QASP-S #14574)\nرقم الملف: {case_id} | التاريخ: {today_str}",
@@ -1370,23 +1379,51 @@ def build_master_comprehensive_report(c_identity):
   doc.save(m_buf)
   return title, m_buf.getvalue()
 
-# 3. الشريط العلوي المؤسسي + صف أفقي للقائمة الرئيسية واللغة
-st.markdown(
-    """
-    <div class='top-navbar'>
-        <div>
-            <div class='top-navbar-brand'>بازل | Puzzle</div>
-            <div class='top-navbar-sub'>Clinical Behavioral Intelligence</div>
-        </div>
-        <div style='font-size:11px; color:#F5B7A6; font-weight:700;'>● ABA / VB-MAPP</div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+# =========================================================
+# 3. الترويسة الفاخرة: اللوغو مقابل اسم المنصة مباشرة
+# =========================================================
+logo_img_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle Logo">' if logo_b64 else '<span style="font-size:24px; font-weight:800;">بازل</span>'
+cat_text = tr("تحليل السلوك التطبيقي • التقييم والتدخل الإكلينيكي", "Applied Behavior Analysis • Clinical Assessment & Intervention")
+clinic_title = tr(st.session_state.cfg_clinic_name_ar, st.session_state.cfg_clinic_name_en)
+hero_desc_txt = tr(st.session_state.cfg_hero_desc_ar, st.session_state.cfg_hero_desc_en)
 
+if st.session_state.selected_tool == "home":
+  st.markdown(
+      f"""
+      <div class='luxury-brand-hero'>
+          <div class='brand-split-row'>
+              <div class='brand-logo-box'>{logo_img_tag}</div>
+              <div class='brand-title-col'>
+                  <span class='luxury-badge-pill'>{cat_text}</span>
+                  <h1 class='luxury-platform-name'>{clinic_title}</h1>
+              </div>
+          </div>
+          <p class='luxury-hero-desc'>{hero_desc_txt}</p>
+      </div>
+      """,
+      unsafe_allow_html=True,
+  )
+else:
+  st.markdown(
+      f"""
+      <div class='glass-subbar'>
+          <div style='display:flex; align-items:center; gap:10px;'>
+              <div style='width:34px; height:34px; border-radius:9px; background:#FFFFFF; padding:3px; display:flex; align-items:center; justify-content:center;'>{logo_img_tag}</div>
+              <div>
+                  <div style='font-size:15px; font-weight:800; color:#FFFFFF !important;'>{clinic_title}</div>
+                  <div style='font-size:10px; color:#CBD5E1 !important;'>{cat_text}</div>
+              </div>
+          </div>
+          <div style='font-size:11px; color:#F5B7A6; font-weight:700;'>● {today_str}</div>
+      </div>
+      """,
+      unsafe_allow_html=True,
+  )
+
+# صف أفقي للقائمة الرئيسية واللغة
 bar_c1, bar_c2 = st.columns([1, 1])
 with bar_c1:
-  menu_label = tr("✕ إغلاق", "✕ Close") if st.session_state.menu_drawer_open else tr("☰ القائمة", "☰ Menu")
+  menu_label = tr("✕ إغلاق القائمة", "✕ Close Menu") if st.session_state.menu_drawer_open else tr("☰ القائمة الرئيسية", "☰ Main Menu")
   if st.button(menu_label, key="toggle_main_drawer", use_container_width=True):
     st.session_state.menu_drawer_open = not st.session_state.menu_drawer_open
     st.rerun()
@@ -1423,24 +1460,6 @@ if st.session_state.menu_drawer_open:
 
 active = st.session_state.selected_tool
 
-# 4. بطاقة الشعار الدائرية + الوصف التعريفي في الرئيسية
-if active == "home":
-  logo_img_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle Logo">' if logo_b64 else '<span style="font-size:30px; font-weight:800;">بازل</span>'
-  cat_text = tr("تحليل السلوك التطبيقي • التقييم والتدخل الإكلينيكي", "Applied Behavior Analysis • Clinical Assessment & Intervention")
-  clinic_title = tr(st.session_state.cfg_clinic_name_ar, st.session_state.cfg_clinic_name_en)
-  hero_desc_txt = tr(st.session_state.cfg_hero_desc_ar, st.session_state.cfg_hero_desc_en)
-  st.markdown(
-      f"""
-      <div class='editorial-hero-card'>
-          <div class='circular-logo-ring'>{logo_img_tag}</div>
-          <div><span class='category-pill'>{cat_text}</span></div>
-          <div class='editorial-main-title'>{clinic_title}</div>
-          <p class='hero-user-desc'>{hero_desc_txt}</p>
-      </div>
-      """,
-      unsafe_allow_html=True,
-  )
-
 # شريط المسار (Breadcrumb)
 curr_stage_name = tr("اختيار المسار", "Track Selection")
 curr_page_title = tr("القائمة الرئيسية", "Home")
@@ -1458,28 +1477,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# بطاقة المشرف بشعار بازل الدائري المصغر
-mini_logo_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle">' if logo_b64 else 'بازل'
-supervisor_line = tr(
-    "إشراف إكلينيكي: غادة فيصل • محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)",
-    "Clinical Supervision: Ghada Faisal • Certified Behavior Analyst (IBA #108739169 | QASP-S #14574)",
-)
-date_lbl = tr("التاريخ:", "Date:")
-round_lbl = tr("الدورة:", "Round:")
-st.markdown(
-    f"""
-    <div class='author-meta-row'>
-        <div class='author-avatar'>{mini_logo_tag}</div>
-        <div style='font-size:11.5px; line-height:1.5;'>
-            <div style='font-weight:800; color:{p_col};'>{supervisor_line}</div>
-            <div style='color:#64748B;'>{date_lbl} {today_str} • {round_lbl} {st.session_state.eval_round}</div>
-        </div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
-# 5. شريط تعريف الحالة
+# 4. شريط تعريف الحالة
 registered_codes = list(st.session_state.student_registry.keys())
 col_sel, col_id = st.columns(2)
 with col_sel:
@@ -1525,7 +1523,7 @@ child_code = display_identity if (reg_info and st.session_state.admin_unlocked a
 
 active_case_lbl = tr("الملف النشط:", "Active Case:")
 st.markdown(
-    f"<div style='background:#EEF1F8; border-radius:10px; padding:8px 12px; font-size:12px; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between;'><span><strong>{active_case_lbl}</strong> {display_identity}</span><span>{privacy_status}</span></div>",
+    f"<div style='background:#F1F5FB; border:1px solid #DCE5F2; border-radius:12px; padding:9px 14px; font-size:12px; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between;'><span><strong>{active_case_lbl}</strong> {display_identity}</span><span>{privacy_status} • {today_str}</span></div>",
     unsafe_allow_html=True,
 )
 
@@ -1559,7 +1557,7 @@ def render_nav_bar(key_suffix="top"):
     with n3:
       page_text = tr(f"{curr_idx} / {total_pages}", f"{curr_idx} of {total_pages}")
       st.markdown(
-          f"<div style='background:#EEF1F8; border-radius:10px; padding:10px 4px; text-align:center; font-size:12px; font-weight:800;'>{page_text}</div>",
+          f"<div style='background:#F1F5FB; border:1px solid #DCE5F2; border-radius:12px; padding:10px 4px; text-align:center; font-size:12px; font-weight:800;'>{page_text}</div>",
           unsafe_allow_html=True,
       )
     with n4:
@@ -2165,6 +2163,7 @@ elif active == "mod_itp":
   for r in itp_rows:
     add_doc_h2(doc_itp, f"{r[tr('البرنامج', 'Program')]} ({tr('الدرجة الحالية:', 'Baseline:')} {r[tr('الدرجة الحالية (Baseline)', 'Baseline Score')]})")
     add_doc_p(doc_itp, r[tr("الهدف السلوكي (SMART)", "SMART Behavioral Objective")])
+  add_doc_chart(doc_itp, make_milestones_chart_buf())
   buf_itp = io.BytesIO()
   doc_itp.save(buf_itp)
   itp_bytes = buf_itp.getvalue()
@@ -2625,11 +2624,30 @@ if active != "home":
   render_nav_bar("bottom")
 
 # =========================================================
-# تذييل الصفحة النظيف
+# 6. بطاقة الإشراف الإكلينيكي الفاخرة في آخر الصفحة + حقوق الملكية 2025
 # =========================================================
-st.divider()
-footer_txt = tr("منظومة بازل الإكلينيكية • جميع الحقوق محفوظة © 2025 أ. غادة فيصل", "Puzzle Clinical System • All Rights Reserved © 2025 Ghada Faisal")
+sup_title_line = tr(
+    "إشراف إكلينيكي: غادة فيصل • محلل سلوك دولي معتمد",
+    "Clinical Supervision: Ghada Faisal • Certified Behavior Analyst",
+)
+sup_cred_line = "IBA #108739169  |  QASP-S #14574"
+rights_line = tr(
+    "منظومة بازل الإكلينيكية • جميع الحقوق محفوظة © 2025",
+    "Puzzle Clinical Behavioral System • All Rights Reserved © 2025",
+)
+
 st.markdown(
-    f"<div style='font-size:12px; color:#64748B; text-align:center; padding-top:4px;'>{footer_txt}</div>",
+    f"""
+    <div class='footer-authority-card'>
+        <div style='display:flex; align-items:center; gap:12px;'>
+            <div class='footer-seal-badge'>{logo_img_tag}</div>
+            <div style='line-height:1.55;'>
+                <div style='font-size:13px; font-weight:800;'>{sup_title_line}</div>
+                <div style='font-size:11.5px; color:#F5B7A6 !important; font-weight:700;'>{sup_cred_line}</div>
+                <div style='font-size:11px; color:#CBD5E1 !important; margin-top:2px;'>{rights_line}</div>
+            </div>
+        </div>
+    </div>
+    """,
     unsafe_allow_html=True,
 )
