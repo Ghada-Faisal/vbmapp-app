@@ -413,7 +413,6 @@ if query_admin == st.session_state.admin_pin:
   st.session_state.admin_unlocked = True
   st.session_state.selected_tool = "admin"
 
-# لوحة ألوان ملكية فاخرة (Deep Royal Navy + Terracotta Gold Accent + Warm Alabaster)
 if "cfg_primary_color" not in st.session_state:
   st.session_state.cfg_primary_color = "#0F1E36"
 if "cfg_accent_color" not in st.session_state:
@@ -546,7 +545,7 @@ def archive_report(report_title, report_type, file_name, file_bytes, mime_type, 
         "mime": mime_type,
     })
 
-# 2. CSS الفاخر المتجاوب بالكامل (Executive Glass & Layered Elevation Design)
+# 2. CSS الفاخر المتجاوب بالكامل
 p_col = st.session_state.cfg_primary_color
 a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
@@ -655,14 +654,14 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     }}
 }}
 
-/* بطاقة الهوية الفاخرة: اللوغو مقابل اسم المنصة مباشرة */
+/* بطاقة الهوية الفاخرة: متجاوبة بدون أي تكسّر للكلمات على الموبايل */
 .luxury-brand-hero {{
     direction: {dir_css} !important;
     background: linear-gradient(135deg, #FFFFFF 0%, {bg_col} 100%);
     border: 1px solid #E5DFD6;
     border-top: 4px solid {a_col};
     border-radius: 22px;
-    padding: 20px 22px;
+    padding: 20px 18px;
     margin-bottom: 14px;
     box-shadow: 0 14px 34px rgba(15, 30, 54, 0.06), 0 2px 6px rgba(15, 30, 54, 0.03);
     animation: luxuryReveal 0.4s ease-out;
@@ -676,13 +675,24 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     gap: 16px;
     margin-bottom: 14px;
 }}
+@media (max-width: 600px) {{
+    .brand-split-row {{
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 10px !important;
+    }}
+    .brand-title-col {{
+        text-align: center !important;
+        width: 100% !important;
+    }}
+}}
 .brand-logo-box {{
-    width: 88px;
-    height: 88px;
-    border-radius: 20px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
     background-color: #FFFFFF;
-    border: 1.5px solid #E2DDD5;
-    box-shadow: 0 8px 20px rgba(15, 30, 54, 0.07);
+    border: 2px solid {p_col};
+    box-shadow: 0 0 0 4px rgba(217, 119, 87, 0.14), 0 8px 20px rgba(15, 30, 54, 0.07);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -699,25 +709,25 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
 }}
 .brand-title-col {{
     flex: 1;
-    text-align: {align_css} !important;
+    text-align: {align_css};
 }}
 .luxury-badge-pill {{
     display: inline-block;
     background: linear-gradient(90deg, {p_col} 0%, #1E3A66 100%);
     color: #FFFFFF !important;
-    padding: 4px 13px;
+    padding: 4px 14px;
     border-radius: 50px;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.3px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }}
 .luxury-platform-name {{
-    font-size: clamp(19px, 4.8vw, 25px);
+    font-size: clamp(19px, 4.6vw, 24px);
     font-weight: 800;
     color: {p_col} !important;
-    line-height: 1.3;
+    line-height: 1.4;
     margin: 0;
+    word-break: keep-all !important;
 }}
 .luxury-hero-desc {{
     font-size: 13px;
@@ -726,10 +736,10 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     border-top: 1px dashed #E2DDD5;
     padding-top: 12px;
     margin: 0;
+    text-align: center !important;
     font-weight: 500;
 }}
 
-/* شريط التنقل الزجاجي المدمج */
 .glass-subbar {{
     direction: {dir_css} !important;
     background-color: {p_col};
@@ -756,42 +766,98 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     font-weight: 800;
 }}
 
-/* بطاقة المشرف الإكلينيكي الفاخرة في آخر الصفحة */
-.footer-authority-card {{
+/* بطاقة الإشراف والتواصل المباشر والاعتمادات الموثقة في آخر الصفحة */
+.footer-executive-panel {{
     direction: {dir_css} !important;
-    background: linear-gradient(135deg, {p_col} 0%, #182E52 100%);
+    background: linear-gradient(145deg, #0B1324 0%, {p_col} 100%);
     color: #FFFFFF !important;
-    border-radius: 18px;
-    padding: 18px 20px;
-    margin-top: 20px;
-    box-shadow: 0 12px 28px rgba(15, 30, 54, 0.16);
-    border-bottom: 4px solid {a_col};
+    border-radius: 22px;
+    padding: 24px 20px;
+    margin-top: 22px;
+    box-shadow: 0 16px 36px rgba(11, 19, 36, 0.22);
+    border-top: 4px solid {a_col};
+}}
+.footer-executive-panel div, .footer-executive-panel span, .footer-executive-panel p {{
+    color: #FFFFFF !important;
+}}
+.footer-section-title {{
+    font-size: 15px;
+    font-weight: 800;
+    text-align: center !important;
+    margin-bottom: 4px;
+}}
+.footer-accent-bar {{
+    width: 44px;
+    height: 3px;
+    background: linear-gradient(90deg, #7C3AED, {a_col});
+    border-radius: 4px;
+    margin: 0 auto 14px auto;
+}}
+.contact-grid {{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 380px;
+    margin: 0 auto 18px auto;
+}}
+.contact-item-row {{
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    flex-wrap: wrap;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none !important;
+    color: #F8FAFC !important;
 }}
-.footer-authority-card div, .footer-authority-card span {{
-    color: #FFFFFF !important;
-}}
-.footer-seal-badge {{
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background-color: #FFFFFF;
+.contact-icon-box {{
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 6px;
+    font-size: 14px;
     flex-shrink: 0;
-    border: 1.5px solid {a_col};
 }}
-.footer-seal-badge img {{
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    mix-blend-mode: multiply !important;
+.accreditations-row {{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 12px 0 16px 0;
+}}
+.acc-circle-badge {{
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center !important;
+    padding: 6px;
+}}
+.acc-stars {{
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+}}
+.acc-code {{
+    font-size: 13px;
+    font-weight: 800;
+}}
+.acc-desc {{
+    font-size: 9.5px;
+    opacity: 0.88;
+    line-height: 1.25;
 }}
 
 .drawer-panel {{
@@ -1380,7 +1446,7 @@ def build_master_comprehensive_report(c_identity):
   return title, m_buf.getvalue()
 
 # =========================================================
-# 3. الترويسة الفاخرة: اللوغو مقابل اسم المنصة مباشرة
+# 3. الترويسة الفاخرة: اللوغو مقابل اسم المنصة مباشرة بدون تكسّر الكلمات
 # =========================================================
 logo_img_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle Logo">' if logo_b64 else '<span style="font-size:24px; font-weight:800;">بازل</span>'
 cat_text = tr("تحليل السلوك التطبيقي • التقييم والتدخل الإكلينيكي", "Applied Behavior Analysis • Clinical Assessment & Intervention")
@@ -1408,9 +1474,9 @@ else:
       f"""
       <div class='glass-subbar'>
           <div style='display:flex; align-items:center; gap:10px;'>
-              <div style='width:34px; height:34px; border-radius:9px; background:#FFFFFF; padding:3px; display:flex; align-items:center; justify-content:center;'>{logo_img_tag}</div>
+              <div style='width:34px; height:34px; border-radius:50%; background:#FFFFFF; padding:3px; display:flex; align-items:center; justify-content:center; flex-shrink:0;'>{logo_img_tag}</div>
               <div>
-                  <div style='font-size:15px; font-weight:800; color:#FFFFFF !important;'>{clinic_title}</div>
+                  <div style='font-size:14.5px; font-weight:800; color:#FFFFFF !important;'>{clinic_title}</div>
                   <div style='font-size:10px; color:#CBD5E1 !important;'>{cat_text}</div>
               </div>
           </div>
@@ -2624,28 +2690,60 @@ if active != "home":
   render_nav_bar("bottom")
 
 # =========================================================
-# 6. بطاقة الإشراف الإكلينيكي الفاخرة في آخر الصفحة + حقوق الملكية 2025
+# 6. التذييل التنفيذي الفاخر: تواصل مباشر + الاعتمادات الموثقة + الإشراف
 # =========================================================
-sup_title_line = tr(
-    "إشراف إكلينيكي: غادة فيصل • محلل سلوك دولي معتمد",
-    "Clinical Supervision: Ghada Faisal • Certified Behavior Analyst",
+contact_hdr = tr("تواصل مباشر", "Direct Contact")
+acc_hdr = tr("الاعتمادات الموثقة", "Verified Accreditations")
+sup_line = tr(
+    "إشراف إكلينيكي: غادة فيصل • محلل سلوك دولي معتمد (IBA #108739169 | QASP-S #14574)",
+    "Clinical Supervision: Ghada Faisal • Certified Behavior Analyst (IBA #108739169 | QASP-S #14574)",
 )
-sup_cred_line = "IBA #108739169  |  QASP-S #14574"
 rights_line = tr(
-    "منظومة بازل الإكلينيكية • جميع الحقوق محفوظة © 2025",
-    "Puzzle Clinical Behavioral System • All Rights Reserved © 2025",
+    "جميع الحقوق محفوظة - غادة فيصل أبو غالية © 2025",
+    "All Rights Reserved - Ghada Faisal Abughalieh © 2025",
 )
 
 st.markdown(
     f"""
-    <div class='footer-authority-card'>
-        <div style='display:flex; align-items:center; gap:12px;'>
-            <div class='footer-seal-badge'>{logo_img_tag}</div>
-            <div style='line-height:1.55;'>
-                <div style='font-size:13px; font-weight:800;'>{sup_title_line}</div>
-                <div style='font-size:11.5px; color:#F5B7A6 !important; font-weight:700;'>{sup_cred_line}</div>
-                <div style='font-size:11px; color:#CBD5E1 !important; margin-top:2px;'>{rights_line}</div>
+    <div class='footer-executive-panel'>
+        <div class='footer-section-title'>{contact_hdr}</div>
+        <div class='footer-accent-bar'></div>
+        <div class='contact-grid'>
+            <a class='contact-item-row' href='mailto:ghada198718@gmail.com'>
+                <div class='contact-icon-box'>✉️</div>
+                <span dir='ltr'>ghada198718@gmail.com</span>
+            </a>
+            <a class='contact-item-row' href='https://wa.me/962797987784' target='_blank'>
+                <div class='contact-icon-box'>💬</div>
+                <span>{tr('واتساب:', 'WhatsApp:')} <span dir='ltr'>+962 797987784</span></span>
+            </a>
+            <div class='contact-item-row'>
+                <div class='contact-icon-box'>📍</div>
+                <span>{tr('عمان، الأردن', 'Amman, Jordan')}</span>
             </div>
+        </div>
+        <div class='footer-section-title' style='font-size:13.5px; margin-top:16px;'>{acc_hdr}</div>
+        <div class='footer-accent-bar'></div>
+        <div class='accreditations-row'>
+            <div class='acc-circle-badge'>
+                <div class='acc-stars' style='color:#34D399 !important;'>★ ★ ★</div>
+                <div class='acc-code' style='color:#34D399 !important;'>ACP</div>
+                <div class='acc-desc' style='color:#6EE7B7 !important;'>{tr('محتوى IBA معتمد', 'Approved IBA Content')}</div>
+            </div>
+            <div class='acc-circle-badge'>
+                <div class='acc-stars' style='color:#F87171 !important;'>★ ★ ★</div>
+                <div class='acc-code' style='color:#F87171 !important;'>ACP</div>
+                <div class='acc-desc' style='color:#FCA5A5 !important;'>{tr('محتوى IBT معتمد', 'Approved IBT Content')}</div>
+            </div>
+            <div class='acc-circle-badge'>
+                <div class='acc-stars' style='color:#A78BFA !important;'>★ ★ ★</div>
+                <div class='acc-code' style='color:#A78BFA !important;'>CEU</div>
+                <div class='acc-desc' style='color:#C4B5FD !important;'>{tr('مزود معتمد', 'Approved Provider')}</div>
+            </div>
+        </div>
+        <div style='border-top:1px solid rgba(255,255,255,0.12); padding-top:14px; text-align:center !important;'>
+            <div style='font-size:12px; font-weight:700; color:#F5B7A6 !important; margin-bottom:4px;'>{sup_line}</div>
+            <div style='font-size:11px; color:#94A3B8 !important;'>{rights_line}</div>
         </div>
     </div>
     """,
