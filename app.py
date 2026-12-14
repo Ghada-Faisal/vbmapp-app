@@ -408,6 +408,13 @@ if "admin_unlocked" not in st.session_state:
 if "admin_pin" not in st.session_state:
   st.session_state.admin_pin = "14574"
 
+# التوجيه عند الضغط على اللوغو للعودة إلى الصفحة الرئيسية
+if st.query_params.get("go_home") == "1":
+  st.session_state.selected_tool = "home"
+  st.session_state.menu_drawer_open = False
+  st.query_params.clear()
+  st.rerun()
+
 query_admin = st.query_params.get("admin", "")
 if query_admin == st.session_state.admin_pin:
   st.session_state.admin_unlocked = True
@@ -543,7 +550,7 @@ def archive_report(report_title, report_type, file_name, file_bytes, mime_type, 
         "mime": mime_type,
     })
 
-# 2. CSS الفاخر بخطوط متوازنة وتأثيرات حركية ناعمة
+# 2. CSS الفاخر بخطوط مصغّرة وتأثيرات حركية جذابة
 p_col = st.session_state.cfg_primary_color
 a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
@@ -553,19 +560,19 @@ css_block = f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
-@keyframes softFloat {{
-    0%, 100% {{ transform: translateY(0px); }}
-    50% {{ transform: translateY(-4px); }}
-}}
-
 @keyframes smoothSlideIn {{
     from {{ opacity: 0; transform: translateY(6px); }}
     to {{ opacity: 1; transform: translateY(0); }}
 }}
 
-@keyframes subtleGlow {{
-    0%, 100% {{ box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.12), 0 6px 16px rgba(15, 30, 54, 0.08); }}
-    50% {{ box-shadow: 0 0 0 6px rgba(217, 119, 87, 0.22), 0 10px 22px rgba(15, 30, 54, 0.12); }}
+@keyframes logoPulseRing {{
+    0%, 100% {{ box-shadow: 0 0 0 2px rgba(217, 119, 87, 0.14), 0 4px 12px rgba(15, 30, 54, 0.08); transform: scale(1); }}
+    50% {{ box-shadow: 0 0 0 5px rgba(217, 119, 87, 0.24), 0 6px 16px rgba(15, 30, 54, 0.12); transform: scale(1.03); }}
+}}
+
+@keyframes shimmerSweep {{
+    0% {{ background-position: -200% center; }}
+    100% {{ background-position: 200% center; }}
 }}
 
 html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{
@@ -595,7 +602,7 @@ section[data-testid="stSidebar"],
     text-align: {align_css} !important;
     padding-left: 0.9rem !important;
     padding-right: 0.9rem !important;
-    padding-top: 0.9rem !important;
+    padding-top: 0.85rem !important;
     max-width: 780px !important;
     box-sizing: border-box !important;
 }}
@@ -613,7 +620,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     direction: {dir_css} !important;
     text-align: {align_css} !important;
     font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
-    font-size: 12.5px !important;
+    font-size: 12px !important;
 }}
 [data-baseweb="select"] > div {{
     background-color: #FFFFFF !important;
@@ -663,89 +670,81 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     }}
 }}
 
-/* اللوغو الأيسر الأنيق في الشريط العلوي */
-.top-left-logo-chip {{
+/* اللوغو القابل للنقر في أعلى اليسار */
+.top-logo-link {{
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     background-color: #FFFFFF;
     border: 1.5px solid {a_col};
     padding: 5px;
     margin-right: auto;
     margin-left: 0;
-    animation: subtleGlow 4s infinite ease-in-out;
+    cursor: pointer;
+    text-decoration: none !important;
+    animation: logoPulseRing 3.8s infinite ease-in-out;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     overflow: hidden;
 }}
-.top-left-logo-chip img {{
+.top-logo-link:hover {{
+    transform: scale(1.1) rotate(-4deg);
+}}
+.top-logo-link img {{
     width: 100%;
     height: 100%;
     object-fit: contain;
     mix-blend-mode: multiply !important;
 }}
 
-/* بطاقة الهوية الفاخرة بحجم خط لطيف ومتوازن */
+/* بطاقة الهيرو الأنيقة بدون لوغو وبحجم خط صغير ومتناسق */
 .luxury-brand-hero {{
     direction: {dir_css} !important;
     background: linear-gradient(135deg, #FFFFFF 0%, {bg_col} 100%);
     border: 1px solid #E5DFD6;
     border-top: 3px solid {a_col};
-    border-radius: 18px;
-    padding: 16px 16px 14px 16px;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-top: 6px;
     margin-bottom: 12px;
-    box-shadow: 0 10px 26px rgba(15, 30, 54, 0.05);
+    box-shadow: 0 8px 22px rgba(15, 30, 54, 0.04);
     animation: smoothSlideIn 0.45s ease-out;
     text-align: center !important;
     width: 100%;
     box-sizing: border-box;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
 }}
-.hero-mini-logo {{
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background-color: #FFFFFF;
-    border: 1.5px solid {p_col};
-    padding: 7px;
-    margin-bottom: 8px;
-    animation: softFloat 3.8s infinite ease-in-out, subtleGlow 4s infinite ease-in-out;
-    overflow: hidden;
-}}
-.hero-mini-logo img {{
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    mix-blend-mode: multiply !important;
-    filter: contrast(1.08) brightness(1.04) !important;
+.luxury-brand-hero:hover {{
+    box-shadow: 0 12px 28px rgba(15, 30, 54, 0.08);
 }}
 .luxury-badge-pill {{
     display: inline-block;
-    background: linear-gradient(90deg, {p_col} 0%, #1E3A66 100%);
+    background: linear-gradient(90deg, {p_col}, #25477A, {p_col});
+    background-size: 200% auto;
+    animation: shimmerSweep 6s linear infinite;
     color: #FFFFFF !important;
     padding: 3px 12px;
     border-radius: 50px;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
     margin-bottom: 6px;
 }}
 .luxury-platform-name {{
-    font-size: clamp(16.5px, 4.2vw, 20.5px);
-    font-weight: 800;
+    font-size: clamp(14.5px, 3.6vw, 17.5px) !important;
+    font-weight: 800 !important;
     color: {p_col} !important;
-    line-height: 1.4;
-    margin: 2px 0 8px 0;
+    line-height: 1.45 !important;
+    margin: 2px 0 8px 0 !important;
     text-align: center !important;
 }}
 .luxury-hero-desc {{
-    font-size: 12px;
+    font-size: 11.5px !important;
     color: #475569 !important;
-    line-height: 1.65;
+    line-height: 1.65 !important;
     border-top: 1px dashed #E2DDD5;
-    padding-top: 9px;
+    padding-top: 8px;
     margin: 0;
     text-align: center !important;
     font-weight: 500;
@@ -753,7 +752,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
 
 .breadcrumb-bar {{
     direction: {dir_css} !important;
-    font-size: 11.5px;
+    font-size: 11px;
     color: #64748B;
     padding: 5px 4px;
     margin-bottom: 10px;
@@ -769,10 +768,10 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     direction: {dir_css} !important;
     background: linear-gradient(145deg, #0B1324 0%, {p_col} 100%);
     color: #FFFFFF !important;
-    border-radius: 20px;
-    padding: 20px 16px;
+    border-radius: 18px;
+    padding: 18px 16px;
     margin-top: 20px;
-    box-shadow: 0 14px 30px rgba(11, 19, 36, 0.20);
+    box-shadow: 0 12px 28px rgba(11, 19, 36, 0.18);
     border-top: 3px solid {a_col};
     animation: smoothSlideIn 0.5s ease-out;
 }}
@@ -780,65 +779,67 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     color: #FFFFFF !important;
 }}
 .footer-section-title {{
-    font-size: 13.5px;
+    font-size: 12.5px;
     font-weight: 800;
     text-align: center !important;
     margin-bottom: 4px;
 }}
 .footer-accent-bar {{
-    width: 38px;
-    height: 2.5px;
+    width: 34px;
+    height: 2px;
     background: linear-gradient(90deg, #7C3AED, {a_col});
     border-radius: 4px;
-    margin: 0 auto 12px auto;
+    margin: 0 auto 10px auto;
 }}
 .contact-grid {{
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    max-width: 350px;
-    margin: 0 auto 14px auto;
+    gap: 6px;
+    max-width: 330px;
+    margin: 0 auto 12px auto;
 }}
 .contact-item-row {{
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 11px;
-    padding: 7px 11px;
-    font-size: 11.5px;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 11px;
     font-weight: 600;
     text-decoration: none !important;
     color: #F8FAFC !important;
-    transition: all 0.2s ease;
+    transition: all 0.25s ease;
 }}
 .contact-item-row:hover {{
-    background: rgba(255, 255, 255, 0.13);
-    transform: translateX(-2px);
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateX(-3px);
 }}
 .contact-icon-box {{
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     border-radius: 7px;
     background: rgba(255, 255, 255, 0.1);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 12.5px;
+    font-size: 11px;
+    color: {a_col} !important;
+    font-weight: 800;
     flex-shrink: 0;
 }}
 .accreditations-row {{
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     flex-wrap: wrap;
-    margin: 10px 0 14px 0;
+    margin: 8px 0 12px 0;
 }}
 .acc-circle-badge {{
-    width: 82px;
-    height: 82px;
+    width: 76px;
+    height: 76px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.04);
     border: 1.5px solid rgba(255, 255, 255, 0.16);
@@ -847,23 +848,24 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     align-items: center;
     justify-content: center;
     text-align: center !important;
-    padding: 5px;
-    transition: transform 0.25s ease;
+    padding: 4px;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease;
 }}
 .acc-circle-badge:hover {{
-    transform: scale(1.06);
+    transform: translateY(-3px) scale(1.05);
+    border-color: rgba(255, 255, 255, 0.4);
 }}
 .acc-stars {{
-    font-size: 8px;
+    font-size: 7.5px;
     letter-spacing: 1.5px;
-    margin-bottom: 2px;
+    margin-bottom: 1px;
 }}
 .acc-code {{
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 800;
 }}
 .acc-desc {{
-    font-size: 8.5px;
+    font-size: 8px;
     opacity: 0.88;
     line-height: 1.2;
 }}
@@ -873,10 +875,11 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     background-color: #FFFFFF;
     border: 1px solid #E2DDD5;
     border-top: 3px solid {a_col};
-    border-radius: 16px;
-    padding: 14px;
-    margin-bottom: 14px;
-    box-shadow: 0 14px 30px rgba(15, 30, 54, 0.09);
+    border-radius: 14px;
+    padding: 12px;
+    margin-top: 6px;
+    margin-bottom: 12px;
+    box-shadow: 0 12px 26px rgba(15, 30, 54, 0.08);
     animation: smoothSlideIn 0.25s ease-out;
 }}
 
@@ -885,12 +888,13 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     background-color: {bg_col};
     border: 1px solid #E6E2DA;
     {border_side}: 3.5px solid {a_col};
-    padding: 11px 14px;
-    border-radius: 12px;
+    padding: 10px 13px;
+    border-radius: 11px;
     margin-bottom: 12px;
-    font-size: 12px;
+    font-size: 11.5px;
     line-height: 1.65;
     color: {p_col};
+    animation: smoothSlideIn 0.35s ease-out;
 }}
 
 .section-header-pill {{
@@ -898,9 +902,9 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     background: linear-gradient(90deg, #F1F5FB 0%, #FFFFFF 100%);
     color: {p_col};
     {border_side}: 3.5px solid {a_col};
-    padding: 7px 14px;
+    padding: 7px 13px;
     border-radius: 10px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 800;
     margin: 12px 0 8px 0;
     border-top: 1px solid #E8EEF6;
@@ -917,7 +921,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     text-align: {align_css} !important;
     font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
     font-weight: 700 !important;
-    font-size: 12.5px !important;
+    font-size: 12px !important;
     color: {p_col} !important;
 }}
 
@@ -925,16 +929,16 @@ div.stButton > button {{
     direction: {dir_css} !important;
     width: 100% !important;
     max-width: 100% !important;
-    border-radius: 12px !important;
+    border-radius: 11px !important;
     border: 1px solid #DCE3F0 !important;
     background-color: #FFFFFF !important;
     color: {p_col} !important;
     padding: 8px 8px !important;
     font-size: 11.5px !important;
     font-weight: 700 !important;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    box-shadow: 0 2px 8px rgba(15, 30, 54, 0.03) !important;
-    min-height: 40px !important;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: 0 2px 6px rgba(15, 30, 54, 0.03) !important;
+    min-height: 38px !important;
     height: auto !important;
     white-space: normal !important;
     word-wrap: break-word !important;
@@ -944,7 +948,7 @@ div.stButton > button:hover {{
     border-color: {a_col} !important;
     background-color: {hov_col} !important;
     color: {p_col} !important;
-    transform: translateY(-1px);
+    transform: translateY(-2px);
     box-shadow: 0 6px 14px rgba(15, 30, 54, 0.07) !important;
 }}
 div.stButton > button:active,
@@ -965,18 +969,18 @@ div.stDownloadButton > button {{
     background: linear-gradient(135deg, {a_col} 0%, #C86242 100%) !important;
     color: #FFFFFF !important;
     border: none !important;
-    border-radius: 12px !important;
+    border-radius: 11px !important;
     font-weight: 700 !important;
-    font-size: 12.5px !important;
-    padding: 11px 16px !important;
+    font-size: 12px !important;
+    padding: 10px 15px !important;
     white-space: normal !important;
     height: auto !important;
-    box-shadow: 0 5px 15px rgba(217, 119, 87, 0.25) !important;
-    transition: all 0.2s ease !important;
+    box-shadow: 0 4px 12px rgba(217, 119, 87, 0.24) !important;
+    transition: all 0.22s ease !important;
 }}
 div.stDownloadButton > button:hover {{
-    transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(217, 119, 87, 0.35) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(217, 119, 87, 0.34) !important;
 }}
 div.stDownloadButton > button p, div.stDownloadButton > button span {{
     color: #FFFFFF !important;
@@ -987,18 +991,22 @@ div.stDownloadButton > button p, div.stDownloadButton > button span {{
     background: linear-gradient(180deg, #FFFFFF 0%, {bg_col} 100%) !important;
     border: 1px solid #E5DFD6 !important;
     border-top: 2.5px solid {a_col} !important;
-    padding: 9px 8px !important;
-    border-radius: 12px !important;
-    box-shadow: 0 3px 10px rgba(15, 30, 54, 0.03) !important;
+    padding: 8px 8px !important;
+    border-radius: 11px !important;
+    box-shadow: 0 2px 8px rgba(15, 30, 54, 0.03) !important;
+    transition: transform 0.2s ease !important;
+}}
+[data-testid="stMetric"]:hover {{
+    transform: translateY(-1px);
 }}
 [data-testid="stMetricLabel"] p {{
-    font-size: 10.5px !important;
+    font-size: 10px !important;
     font-weight: 700 !important;
 }}
 [data-testid="stMetricValue"] {{
     color: {p_col} !important;
     font-weight: 800 !important;
-    font-size: 15.5px !important;
+    font-size: 14.5px !important;
 }}
 
 .clinical-card {{
@@ -1006,26 +1014,27 @@ div.stDownloadButton > button p, div.stDownloadButton > button span {{
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
     {border_side}: 3.5px solid {a_col};
-    padding: 11px 13px;
-    border-radius: 12px;
+    padding: 10px 12px;
+    border-radius: 11px;
     margin-bottom: 8px;
     color: {p_col};
-    font-size: 12px;
+    font-size: 11.5px;
     line-height: 1.6;
     box-shadow: 0 2px 6px rgba(15, 30, 54, 0.02);
+    animation: smoothSlideIn 0.35s ease-out;
 }}
 
-.lvl-header-1 {{ background-color: #FCECE8; color: #8A3A24; border: 1px solid #F5C6B8; padding: 6px; border-radius: 8px; font-weight: 800; font-size: 12px; text-align: center; margin: 6px 0; }}
-.lvl-header-2 {{ background-color: #EEF1F8; color: #0F1E36; border: 1px solid #CFD8EB; padding: 6px; border-radius: 8px; font-weight: 800; font-size: 12px; text-align: center; margin: 6px 0; }}
-.lvl-header-3 {{ background-color: #E6F0EC; color: #1D4A3A; border: 1px solid #C2DDD3; padding: 6px; border-radius: 8px; font-weight: 800; font-size: 12px; text-align: center; margin: 6px 0; }}
+.lvl-header-1 {{ background-color: #FCECE8; color: #8A3A24; border: 1px solid #F5C6B8; padding: 6px; border-radius: 8px; font-weight: 800; font-size: 11.5px; text-align: center; margin: 6px 0; }}
+.lvl-header-2 {{ background-color: #EEF1F8; color: #0F1E36; border: 1px solid #CFD8EB; padding: 6px; border-radius: 8px; font-weight: 800; font-size: 11.5px; text-align: center; margin: 6px 0; }}
+.lvl-header-3 {{ background-color: #E6F0EC; color: #1D4A3A; border: 1px solid #C2DDD3; padding: 6px; border-radius: 8px; font-weight: 800; font-size: 11.5px; text-align: center; margin: 6px 0; }}
 
 [data-baseweb="tab-list"] {{ direction: {dir_css} !important; gap: 5px; border-bottom: 1px solid #E2E8F0 !important; flex-wrap: wrap !important; }}
-button[data-baseweb="tab"] {{ font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-weight: 700 !important; font-size: 11.5px !important; color: #64748B !important; }}
+button[data-baseweb="tab"] {{ font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-weight: 700 !important; font-size: 11px !important; color: #64748B !important; }}
 button[data-baseweb="tab"][aria-selected="true"] {{ color: {p_col} !important; }}
 [data-baseweb="tab-highlight"] {{ background-color: {a_col} !important; height: 2.5px !important; }}
 
-[data-testid="stTable"] {{ direction: {dir_css} !important; background-color: #FFFFFF !important; border-radius: 12px; border: 1px solid #E2E8F0 !important; overflow-x: auto !important; }}
-th, td {{ text-align: {align_css} !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-size: 12px !important; }}
+[data-testid="stTable"] {{ direction: {dir_css} !important; background-color: #FFFFFF !important; border-radius: 11px; border: 1px solid #E2E8F0 !important; overflow-x: auto !important; }}
+th, td {{ text-align: {align_css} !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-size: 11.5px !important; }}
 </style>
 """
 st.markdown(css_block, unsafe_allow_html=True)
@@ -1461,35 +1470,38 @@ def build_master_comprehensive_report(c_identity):
   return title, m_buf.getvalue()
 
 # =========================================================
-# 3. الشريط العلوي الموحد: القائمة الرئيسية واللغة يميناً + اللوغو يساراً
+# 3. الشريط العلوي الموحد: القائمة الرئيسية واللغة يميناً + اللوغو التفاعلي يساراً
 # =========================================================
-logo_img_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle Logo">' if logo_b64 else '<span style="font-size:16px; font-weight:800;">بازل</span>'
+logo_img_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle Logo">' if logo_b64 else '<span style="font-size:14px; font-weight:800;">بازل</span>'
 cat_text = tr("تحليل السلوك التطبيقي • التقييم والتدخل الإكلينيكي", "Applied Behavior Analysis • Clinical Assessment & Intervention")
 clinic_title = tr(st.session_state.cfg_clinic_name_ar, st.session_state.cfg_clinic_name_en)
 hero_desc_txt = tr(st.session_state.cfg_hero_desc_ar, st.session_state.cfg_hero_desc_en)
 
-bar_c1, bar_c2, bar_c3 = st.columns([1.3, 1.1, 0.7])
+bar_c1, bar_c2, bar_c3 = st.columns([1.35, 1.15, 0.7])
 with bar_c1:
   menu_label = tr("✕ إغلاق", "✕ Close") if st.session_state.menu_drawer_open else tr("☰ القائمة", "☰ Menu")
   if st.button(menu_label, key="toggle_main_drawer", use_container_width=True):
     st.session_state.menu_drawer_open = not st.session_state.menu_drawer_open
     st.rerun()
 with bar_c2:
-  lang_btn_lbl = "English 🌐" if is_ar else "العربية 🌐"
+  lang_btn_lbl = "English ◈" if is_ar else "العربية ◈"
   if st.button(lang_btn_lbl, key="switch_lang_btn", use_container_width=True):
     st.session_state.lang = "en" if is_ar else "ar"
     st.rerun()
 with bar_c3:
-  st.markdown(f"<div class='top-left-logo-chip'>{logo_img_tag}</div>", unsafe_allow_html=True)
+  st.markdown(
+      f"<a class='top-logo-link' href='?go_home=1' target='_self' title='{tr('العودة للرئيسية', 'Back to Home')}'>{logo_img_tag}</a>",
+      unsafe_allow_html=True,
+  )
 
-# القائمة الرئيسية المنبثقة مفصولة الخيارات بين التقييم والتدريب
+# القائمة الرئيسية المنبثقة برموز هندسية بلون التصميم
 if st.session_state.menu_drawer_open:
   st.markdown("<div class='drawer-panel'>", unsafe_allow_html=True)
   if st.button(tr("⌂ الصفحة الرئيسية واختيار المسار", "⌂ Home & Track Selection"), key="drw_home"):
     st.session_state.selected_tool = "home"
     st.session_state.menu_drawer_open = False
     st.rerun()
-  st.markdown(f"<div style='font-weight:800; font-size:12.5px; color:{p_col}; margin:8px 0 4px 0;'>📋 {tr('خيارات قسم التقييمات:', 'Assessments Track:')}</div>", unsafe_allow_html=True)
+  st.markdown(f"<div style='font-weight:800; font-size:12px; color:{p_col}; margin:8px 0 4px 0;'>◈ {tr('خيارات قسم التقييمات:', 'Assessments Track:')}</div>", unsafe_allow_html=True)
   for m in [mod for mod in ALL_MODULES_META if mod["stage"] == "eval" and st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
     m_title = m["title_ar"] if is_ar else m["title_en"]
     if st.button(f"◈ {m_title}", key=f"drw_{m['id']}"):
@@ -1497,7 +1509,7 @@ if st.session_state.menu_drawer_open:
       st.session_state.selected_tool = m["id"]
       st.session_state.menu_drawer_open = False
       st.rerun()
-  st.markdown(f"<div style='font-weight:800; font-size:12.5px; color:{p_col}; margin:8px 0 4px 0;'>🎯 {tr('خيارات قسم التدريب:', 'Training Track:')}</div>", unsafe_allow_html=True)
+  st.markdown(f"<div style='font-weight:800; font-size:12px; color:{p_col}; margin:8px 0 4px 0;'>❖ {tr('خيارات قسم التدريب:', 'Training Track:')}</div>", unsafe_allow_html=True)
   for m in [mod for mod in ALL_MODULES_META if mod["stage"] == "train" and st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
     m_title = m["title_ar"] if is_ar else m["title_en"]
     if st.button(f"❖ {m_title}", key=f"drw_{m['id']}"):
@@ -1509,12 +1521,11 @@ if st.session_state.menu_drawer_open:
 
 active = st.session_state.selected_tool
 
-# بطاقة الهوية اللطيفة بحجم خط متوازن في الرئيسية
+# بطاقة الهيرو الأنيقة بدون لوغو وبحجم عنوان صغير ومتناسق
 if active == "home":
   st.markdown(
       f"""
       <div class='luxury-brand-hero'>
-          <div class='hero-mini-logo'>{logo_img_tag}</div>
           <div><span class='luxury-badge-pill'>{cat_text}</span></div>
           <h1 class='luxury-platform-name'>{clinic_title}</h1>
           <p class='luxury-hero-desc'>{hero_desc_txt}</p>
@@ -1574,13 +1585,13 @@ if reg_info:
   st.session_state.child_code = reg_info["initials"]
   if st.session_state.admin_unlocked:
     display_identity = f"{reg_info['full_name']} ({case_id})"
-    privacy_status = tr("🔓 وضع المشرفة نشط", "🔓 Supervisor Mode")
+    privacy_status = tr("◈ وضع المشرفة نشط", "◈ Supervisor Mode")
   else:
     display_identity = f"[{case_id}] • {reg_info['initials']}"
-    privacy_status = tr("🔒 خصوصية محمية", "🔒 Shield Active")
+    privacy_status = tr("◈ خصوصية محمية", "◈ Shield Active")
 else:
   display_identity = f"[{case_id}] • {st.session_state.child_code}"
-  privacy_status = tr("🔒 خصوصية محمية", "🔒 Shield Active")
+  privacy_status = tr("◈ خصوصية محمية", "◈ Shield Active")
 
 child_code = display_identity if (reg_info and st.session_state.admin_unlocked and st.session_state.reveal_real_name_in_reports) else f"{st.session_state.child_code} ({case_id})"
 
@@ -1636,7 +1647,7 @@ def render_nav_bar(key_suffix="top"):
       st.rerun()
 
 # =========================================================
-# الصفحة الرئيسية: فصل خيارات التقييمات عن خيارات التدريب بوضوح
+# الصفحة الرئيسية: رموز هندسية بلون التصميم وفصل مسار التقييمات عن التدريب
 # =========================================================
 if active == "home":
   m_top1, m_top2 = st.columns(2)
@@ -1654,13 +1665,13 @@ if active == "home":
 
   tr_c1, tr_c2 = st.columns(2)
   with tr_c1:
-    eval_active_mark = "● " if st.session_state.selected_track == "eval" else ""
-    if st.button(f"{eval_active_mark}📋 {tr('مسار التقييمات الإكلينيكية (4 مراحل)', 'Clinical Assessments Track (4 Stages)')}", key="pick_track_eval"):
+    eval_active_mark = "● " if st.session_state.selected_track == "eval" else "◈ "
+    if st.button(f"{eval_active_mark}{tr('مسار التقييمات الإكلينيكية (4 مراحل)', 'Clinical Assessments Track (4 Stages)')}", key="pick_track_eval"):
       st.session_state.selected_track = "eval"
       st.rerun()
   with tr_c2:
-    train_active_mark = "● " if st.session_state.selected_track == "train" else ""
-    if st.button(f"{train_active_mark}🎯 {tr('مسار التدريب والمتابعة (5 مراحل)', 'Training & Follow-up Track (5 Stages)')}", key="pick_track_train"):
+    train_active_mark = "● " if st.session_state.selected_track == "train" else "❖ "
+    if st.button(f"{train_active_mark}{tr('مسار التدريب والمتابعة (5 مراحل)', 'Training & Follow-up Track (5 Stages)')}", key="pick_track_train"):
       st.session_state.selected_track = "train"
       st.rerun()
 
@@ -1669,7 +1680,7 @@ if active == "home":
   if st.session_state.selected_track == "eval":
     eval_mods = [m for m in ALL_MODULES_META if m["stage"] == "eval" and st.session_state.cfg_enabled_modules.get(m["id"], True)]
     st.markdown(
-        f"<div style='font-size:13.5px; color:{p_col}; font-weight:800; margin-bottom:8px;'>📋 {tr('خيارات مسار التقييمات الإكلينيكية:', 'Clinical Assessments Options:')}</div>",
+        f"<div style='font-size:13px; color:{p_col}; font-weight:800; margin-bottom:8px;'>◈ {tr('خيارات مسار التقييمات الإكلينيكية:', 'Clinical Assessments Options:')}</div>",
         unsafe_allow_html=True,
     )
     for mod in eval_mods:
@@ -1684,7 +1695,7 @@ if active == "home":
     as_title, as_bytes = build_assessments_summary_report(child_code)
     as_fname = f"Puzzle_Assessments_Summary_{case_id}_{today_str}.docx"
     if st.download_button(
-        label=tr("📥 سحب تقرير التقييمات الإكلينيكية الشامل بالرسوم البيانية (Word)", "📥 Export Comprehensive Assessments Visual Report (Word)"),
+        label=tr("↓ سحب تقرير التقييمات الإكلينيكية الشامل بالرسوم البيانية (Word)", "↓ Export Comprehensive Assessments Visual Report (Word)"),
         data=as_bytes,
         file_name=as_fname,
         use_container_width=True,
@@ -1694,7 +1705,7 @@ if active == "home":
   else:
     train_mods = [m for m in ALL_MODULES_META if m["stage"] == "train" and st.session_state.cfg_enabled_modules.get(m["id"], True)]
     st.markdown(
-        f"<div style='font-size:13.5px; color:{p_col}; font-weight:800; margin-bottom:8px;'>🎯 {tr('خيارات مسار التدريب والمتابعة والأرشيف:', 'Training, Follow-up & Archive Options:')}</div>",
+        f"<div style='font-size:13px; color:{p_col}; font-weight:800; margin-bottom:8px;'>❖ {tr('خيارات مسار التدريب والمتابعة والأرشيف:', 'Training, Follow-up & Archive Options:')}</div>",
         unsafe_allow_html=True,
     )
     for mod in train_mods:
@@ -1709,7 +1720,7 @@ if active == "home":
     m_title, m_bytes = build_master_comprehensive_report(child_code)
     m_fname = f"Puzzle_Master_FinalReport_{case_id}_{today_str}.docx"
     if st.download_button(
-        label=tr("📑 استخراج التقرير الإكلينيكي النهائي الشامل بالرسوم البيانية (Word)", "📑 Download Master Comprehensive Visual Report - All Stages (Word)"),
+        label=tr("↓ استخراج التقرير الإكلينيكي النهائي الشامل بالرسوم البيانية (Word)", "↓ Download Master Comprehensive Visual Report - All Stages (Word)"),
         data=m_bytes,
         file_name=m_fname,
         use_container_width=True,
@@ -1719,7 +1730,7 @@ if active == "home":
 else:
   render_nav_bar("top")
   st.markdown(
-      f"<h4 style='color:{p_col}; font-weight:800; text-align:{align_css}; margin-top:8px;'>{curr_page_title}</h4>",
+      f"<div style='font-size:15px; color:{p_col}; font-weight:800; text-align:{align_css}; margin:8px 0;'>{curr_page_title}</div>",
       unsafe_allow_html=True,
   )
 
@@ -1729,7 +1740,7 @@ else:
 if active == "admin" and st.session_state.admin_unlocked:
   c_top1, c_top2 = st.columns([3, 1])
   c_top1.success(tr("وضع الإشراف الخاص نشط (أهلاً أ. غادة فيصل)", "Supervisor Private Mode Active (Welcome Ghada Faisal)"))
-  if c_top2.button(tr("🔒 خروج وقفل", "🔒 Exit & Lock")):
+  if c_top2.button(tr("✕ خروج وقفل", "✕ Exit & Lock")):
     st.session_state.admin_unlocked = False
     st.session_state.selected_tool = "home"
     st.query_params.clear()
@@ -1829,7 +1840,7 @@ if active == "admin" and st.session_state.admin_unlocked:
     with pd.ExcelWriter(reg_buf, engine="openpyxl") as writer:
       df_reg_export.to_excel(writer, index=False, sheet_name="Confidential_Registry")
     st.download_button(
-        tr("📥 تصدير سجل الأسماء السري (Excel .xlsx)", "📥 Export Confidential Registry (Excel .xlsx)"),
+        tr("↓ تصدير سجل الأسماء السري (Excel .xlsx)", "↓ Export Confidential Registry (Excel .xlsx)"),
         data=reg_buf.getvalue(),
         file_name=f"Puzzle_Confidential_Registry_{today_str}.xlsx",
         use_container_width=True,
@@ -1862,7 +1873,7 @@ elif active == "mod_milestones":
       tr("المجالات الأساسية (1-6)", "Core Domains (1-6)"),
       tr("الاجتماعية والصوتية (7-11)", "Social & Vocal (7-11)"),
       tr("الأكاديمية المتقدمة (12-16)", "Academic & Group (12-16)"),
-      tr("📋 شبكة تسجيل المعالم (1-15)", "📋 Master Scoring Grid (1-15)"),
+      tr("◈ شبكة تسجيل المعالم (1-15)", "◈ Master Scoring Grid (1-15)"),
   ])
   with tab1:
     c1, c2 = st.columns(2)
@@ -1942,7 +1953,7 @@ elif active == "mod_milestones":
 
   findings = get_clinical_findings()
   findings_hdr = tr("الاستنتاج الإكلينيكي وتحديد الأولويات:", "Clinical Reasoning & Priorities:")
-  st.markdown(f"<div style='font-size:13.5px; color:{p_col}; font-weight:800; margin:8px 0;'>{findings_hdr}</div>", unsafe_allow_html=True)
+  st.markdown(f"<div style='font-size:13px; color:{p_col}; font-weight:800; margin:8px 0;'>{findings_hdr}</div>", unsafe_allow_html=True)
   for f in findings:
     st.markdown(f"<div class='clinical-card'>{f}</div>", unsafe_allow_html=True)
 
@@ -1959,7 +1970,7 @@ elif active == "mod_milestones":
   doc.save(buf)
   rep_bytes = buf.getvalue()
   rep_fname = f"Puzzle_Assess1_Milestones_{case_id}_{today_str}.docx"
-  if st.download_button(tr("📥 سحب تقرير تقييم المعالم بالرسم البياني (Word)", "📥 Export Milestones Visual Report (Word)"), data=rep_bytes, file_name=rep_fname, use_container_width=True):
+  if st.download_button(tr("↓ سحب تقرير تقييم المعالم بالرسم البياني (Word)", "↓ Export Milestones Visual Report (Word)"), data=rep_bytes, file_name=rep_fname, use_container_width=True):
     archive_report(doc_title, "Assessment 1 (.docx)", rep_fname, rep_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_milestones")
 
 # =========================================================
@@ -2002,7 +2013,7 @@ elif active == "mod_barriers":
   doc_b.save(buf_b)
   b_bytes = buf_b.getvalue()
   b_fname = f"Puzzle_Assess2_Barriers_{case_id}_{today_str}.docx"
-  if st.download_button(tr("📥 سحب تقرير عوائق التعلم بالرسم البياني (Word)", "📥 Export Barriers Visual Report (Word)"), data=b_bytes, file_name=b_fname, use_container_width=True):
+  if st.download_button(tr("↓ سحب تقرير عوائق التعلم بالرسم البياني (Word)", "↓ Export Barriers Visual Report (Word)"), data=b_bytes, file_name=b_fname, use_container_width=True):
     archive_report(doc_b_title, "Assessment 2 (.docx)", b_fname, b_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_barriers")
 
 # =========================================================
@@ -2043,7 +2054,7 @@ elif active == "mod_transition":
   doc_t.save(buf_t)
   t_bytes = buf_t.getvalue()
   t_fname = f"Puzzle_Assess3_Transition_{case_id}_{today_str}.docx"
-  if st.download_button(tr("📥 سحب تقرير الجاهزية الانتقالية بالرسم البياني (Word)", "📥 Export Transition Visual Report (Word)"), data=t_bytes, file_name=t_fname, use_container_width=True):
+  if st.download_button(tr("↓ سحب تقرير الجاهزية الانتقالية بالرسم البياني (Word)", "↓ Export Transition Visual Report (Word)"), data=t_bytes, file_name=t_fname, use_container_width=True):
     archive_report(doc_t_title, "Assessment 3 (.docx)", t_fname, t_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_transition")
 
 # =========================================================
@@ -2179,7 +2190,7 @@ elif active == "mod_spa":
   doc_s.save(buf_s)
   s_bytes = buf_s.getvalue()
   s_fname = f"Puzzle_Assess4_SPA_{case_id}_{today_str}.docx"
-  if st.download_button(tr("📥 سحب تقرير تقييم المعززات بالرسم البياني (Word)", "📥 Export SPA Visual Report (Word)"), data=s_bytes, file_name=s_fname, use_container_width=True):
+  if st.download_button(tr("↓ سحب تقرير تقييم المعززات بالرسم البياني (Word)", "↓ Export SPA Visual Report (Word)"), data=s_bytes, file_name=s_fname, use_container_width=True):
     archive_report(doc_s_title, "Assessment 4 (.docx)", s_fname, s_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_spa")
 
 # =========================================================
@@ -2231,7 +2242,7 @@ elif active == "mod_itp":
   doc_itp.save(buf_itp)
   itp_bytes = buf_itp.getvalue()
   itp_fname = f"Puzzle_Train1_ITP_{case_id}_{today_str}.docx"
-  if st.download_button(tr("📥 سحب وثيقة خطة التدخل الفردية (ITP) وحفظها (Word)", "📥 Export ITP Plan Document (Word)"), data=itp_bytes, file_name=itp_fname, use_container_width=True):
+  if st.download_button(tr("↓ سحب وثيقة خطة التدخل الفردية (ITP) وحفظها (Word)", "↓ Export ITP Plan Document (Word)"), data=itp_bytes, file_name=itp_fname, use_container_width=True):
     archive_report(doc_itp_title, "Training 1 (.docx)", itp_fname, itp_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_itp")
 
 # =========================================================
@@ -2293,7 +2304,7 @@ elif active == "mod_dtt":
     doc_dtt.save(buf_dtt)
     dtt_bytes = buf_dtt.getvalue()
     dtt_fname = f"Puzzle_Train2_DTT_{case_id}_{today_str}.docx"
-    if st.download_button(tr("📥 سحب ورقة بيانات DTT وحفظها (Word)", "📥 Export DTT Data Sheet (Word)"), data=dtt_bytes, file_name=dtt_fname, use_container_width=True):
+    if st.download_button(tr("↓ سحب ورقة بيانات DTT وحفظها (Word)", "↓ Export DTT Data Sheet (Word)"), data=dtt_bytes, file_name=dtt_fname, use_container_width=True):
       archive_report(dtt_doc_title, "Training 2 (.docx)", dtt_fname, dtt_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_dtt")
 
   with dtt_t2:
@@ -2405,7 +2416,7 @@ elif active == "mod_appendages":
       probes_str = " - ".join(item["نتائج الفحص الأسبوعي"]) if item["نتائج الفحص الأسبوعي"] else "-"
       st.markdown(f"**{idx + 1}. {item['الهدف / المثير (SD)']}** ({item['المجال']}) | `{probes_str}` | **{item['تاريخ الإتقان']}**")
       p_c1, p_c2, p_c3, p_c4 = st.columns(4)
-      if p_c1.button("⭕ Y", key=f"py_{idx}"):
+      if p_c1.button("● Y", key=f"py_{idx}"):
         item["نتائج الفحص الأسبوعي"].append("Y")
         req_y = st.session_state.cfg_mastery_sessions
         if len(item["نتائج الفحص الأسبوعي"]) >= req_y and all(x == "Y" for x in item["نتائج الفحص الأسبوعي"][-req_y:]):
@@ -2413,7 +2424,7 @@ elif active == "mod_appendages":
           if item["الهدف / المثير (SD)"] not in st.session_state.mastered_items:
             st.session_state.mastered_items.append(item["الهدف / المثير (SD)"])
         st.rerun()
-      if p_c2.button("❌ N", key=f"pn_{idx}"):
+      if p_c2.button("✕ N", key=f"pn_{idx}"):
         item["نتائج الفحص الأسبوعي"].append("N")
         st.rerun()
       if p_c3.button("A", key=f"pa_{idx}"):
@@ -2445,7 +2456,7 @@ elif active == "mod_appendages":
   doc_app.save(buf_app)
   app_bytes = buf_app.getvalue()
   app_fname = f"Puzzle_Train3_Appendages_{case_id}_{today_str}.docx"
-  if st.download_button(tr("📥 سحب تقرير الملحقات التدريبية بالرسم التراكمي (Word)", "📥 Export Training Appendages Visual Report (Word)"), data=app_bytes, file_name=app_fname, use_container_width=True):
+  if st.download_button(tr("↓ سحب تقرير الملحقات التدريبية بالرسم التراكمي (Word)", "↓ Export Training Appendages Visual Report (Word)"), data=app_bytes, file_name=app_fname, use_container_width=True):
     archive_report(doc_app_title, "Training 3 (.docx)", app_fname, app_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_appendages")
 
 # =========================================================
@@ -2482,7 +2493,7 @@ elif active == "mod_prepost":
   doc_cmp.save(buf_cmp)
   cmp_bytes = buf_cmp.getvalue()
   cmp_fname = f"Puzzle_Train4_PrePost_{case_id}_{today_str}.docx"
-  if st.download_button(tr("📥 سحب تقرير المقارنة القبلية والبعدية بالرسم البياني (Word)", "📥 Export Pre/Post Visual Report (Word)"), data=cmp_bytes, file_name=cmp_fname, use_container_width=True):
+  if st.download_button(tr("↓ سحب تقرير المقارنة القبلية والبعدية بالرسم البياني (Word)", "↓ Export Pre/Post Visual Report (Word)"), data=cmp_bytes, file_name=cmp_fname, use_container_width=True):
     archive_report(doc_cmp_title, "Training 4 (.docx)", cmp_fname, cmp_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_prepost")
 
 # =========================================================
@@ -2490,7 +2501,7 @@ elif active == "mod_prepost":
 # =========================================================
 elif active == "mod_family_archive":
   tab_master_rep, tab_fam, tab_rep_arch, tab_xl_case = st.tabs([
-      tr("📑 التقرير النهائي الشامل", "📑 Master Final Report"),
+      tr("❖ التقرير النهائي الشامل", "❖ Master Final Report"),
       tr("1. تقرير ولي الأمر", "1. Caregiver Report"),
       tr(f"2. أرشيف التقارير ({len(st.session_state.reports_archive)})", f"2. Reports Archive ({len(st.session_state.reports_archive)})"),
       tr("3. حفظ / استرجاع Excel", "3. Excel Backup & Restore"),
@@ -2505,7 +2516,7 @@ elif active == "mod_family_archive":
     m_title, m_bytes = build_master_comprehensive_report(child_code)
     m_fname = f"Puzzle_Master_FinalReport_{case_id}_{today_str}.docx"
     if st.download_button(
-        label=tr("📥 استخراج وتحميل التقرير النهائي الشامل بالرسوم البيانية (Word)", "📥 Export & Download Master Comprehensive Visual Report (Word)"),
+        label=tr("↓ استخراج وتحميل التقرير النهائي الشامل بالرسوم البيانية (Word)", "↓ Export & Download Master Comprehensive Visual Report (Word)"),
         data=m_bytes,
         file_name=m_fname,
         use_container_width=True,
@@ -2573,7 +2584,7 @@ elif active == "mod_family_archive":
     doc_fam.save(buf_fam)
     fam_bytes = buf_fam.getvalue()
     fam_fname = f"Puzzle_Train5_FamilyReport_{case_id}_{today_str}.docx"
-    if st.download_button(tr("📥 سحب تقرير الأسرة بالرسم البياني وحفظه (Word)", "📥 Export Caregiver Visual Report (Word)"), data=fam_bytes, file_name=fam_fname, use_container_width=True):
+    if st.download_button(tr("↓ سحب تقرير الأسرة بالرسم البياني وحفظه (Word)", "↓ Export Caregiver Visual Report (Word)"), data=fam_bytes, file_name=fam_fname, use_container_width=True):
       archive_report(fam_doc_title, "Training 5 (.docx)", fam_fname, fam_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_family_archive")
 
   with tab_rep_arch:
@@ -2595,7 +2606,7 @@ elif active == "mod_family_archive":
 
       for idx, r in enumerate(st.session_state.reports_archive):
         st.download_button(
-            label=f"📥 {tr('إعادة تحميل:', 'Re-download:')} {r['file_name']} ({r['timestamp']})",
+            label=f"↓ {tr('إعادة تحميل:', 'Re-download:')} {r['file_name']} ({r['timestamp']})",
             data=r["bytes"],
             file_name=r["file_name"],
             mime=r["mime"],
@@ -2707,19 +2718,19 @@ st.markdown(
         <div class='footer-accent-bar'></div>
         <div class='contact-grid'>
             <a class='contact-item-row' href='mailto:ghada198718@gmail.com'>
-                <div class='contact-icon-box'>✉️</div>
+                <div class='contact-icon-box'>@</div>
                 <span dir='ltr'>ghada198718@gmail.com</span>
             </a>
             <a class='contact-item-row' href='https://wa.me/962797987784' target='_blank'>
-                <div class='contact-icon-box'>💬</div>
+                <div class='contact-icon-box'>◈</div>
                 <span>{tr('واتساب:', 'WhatsApp:')} <span dir='ltr'>+962 797987784</span></span>
             </a>
             <div class='contact-item-row'>
-                <div class='contact-icon-box'>📍</div>
+                <div class='contact-icon-box'>⌖</div>
                 <span>{tr('عمان، الأردن', 'Amman, Jordan')}</span>
             </div>
         </div>
-        <div class='footer-section-title' style='font-size:12.5px; margin-top:14px;'>{acc_hdr}</div>
+        <div class='footer-section-title' style='font-size:12px; margin-top:12px;'>{acc_hdr}</div>
         <div class='footer-accent-bar'></div>
         <div class='accreditations-row'>
             <div class='acc-circle-badge'>
@@ -2738,9 +2749,9 @@ st.markdown(
                 <div class='acc-desc' style='color:#C4B5FD !important;'>{tr('مزود معتمد', 'Approved Provider')}</div>
             </div>
         </div>
-        <div style='border-top:1px solid rgba(255,255,255,0.12); padding-top:12px; text-align:center !important;'>
-            <div style='font-size:11.5px; font-weight:700; color:#F5B7A6 !important; margin-bottom:4px;'>{sup_line}</div>
-            <div style='font-size:10.5px; color:#94A3B8 !important;'>{rights_line}</div>
+        <div style='border-top:1px solid rgba(255,255,255,0.12); padding-top:10px; text-align:center !important;'>
+            <div style='font-size:11px; font-weight:700; color:#F5B7A6 !important; margin-bottom:3px;'>{sup_line}</div>
+            <div style='font-size:10px; color:#94A3B8 !important;'>{rights_line}</div>
         </div>
     </div>
     """,
