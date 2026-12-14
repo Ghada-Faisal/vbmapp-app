@@ -1,6 +1,7 @@
 import base64
 import datetime
 import io
+import json
 import os
 import matplotlib.pyplot as plt
 import numpy as np
@@ -20,6 +21,58 @@ st.set_page_config(
     layout="centered",
     initial_sidebar_state="collapsed",
 )
+
+REGISTRY_FILE = "puzzle_registry.json"
+
+def load_persistent_registry():
+  default_reg = {
+      "PZ-4180": {
+          "full_name": "أحمد محمد / Ahmad Mohammad",
+          "initials": "أ. م. / A.M.",
+          "age_months": 48,
+          "guardian": "والد الطالب / Guardian",
+          "notes": "ملف قيد المتابعة الإكلينيكية",
+      },
+      "PZ-4181": {
+          "full_name": "سارة خالد / Sara Khaled",
+          "initials": "س. خ. / S.K.",
+          "age_months": 36,
+          "guardian": "والدة الطالبة / Guardian",
+          "notes": "بداية التقييم الأولي",
+      },
+  }
+  if os.path.exists(REGISTRY_FILE):
+    try:
+      with open(REGISTRY_FILE, "r", encoding="utf-8") as f:
+        data = json.load(f)
+        if isinstance(data, dict) and data:
+          return data
+    except Exception:
+      pass
+  return default_reg
+
+def save_persistent_registry(reg_dict):
+  try:
+    with open(REGISTRY_FILE, "w", encoding="utf-8") as f:
+      json.dump(reg_dict, f, ensure_ascii=False, indent=2)
+  except Exception:
+    pass
+
+def generate_next_case_code(reg_dict):
+  max_num = 4180
+  for code in reg_dict.keys():
+    parts = str(code).split("-")
+    if len(parts) == 2 and parts[1].isdigit():
+      max_num = max(max_num, int(parts[1]))
+  return f"PZ-{max_num + 1}"
+
+def extract_initials(full_name):
+  words = [w.strip() for w in full_name.split() if w.strip()]
+  if not words:
+    return "ط. ج."
+  if len(words) == 1:
+    return f"{words[0][0]}."
+  return f"{words[0][0]}. {words[1][0]}."
 
 def get_logo_base64():
   for fname in [
@@ -393,22 +446,7 @@ if "reports_archive" not in st.session_state:
   st.session_state.reports_archive = []
 
 if "student_registry" not in st.session_state:
-  st.session_state.student_registry = {
-      "PZ-4180": {
-          "full_name": "أحمد محمد / Ahmad Mohammad",
-          "initials": "أ. م. / A.M.",
-          "age_months": 48,
-          "guardian": "والد الطالب / Guardian",
-          "notes": "ملف قيد المتابعة الإكلينيكية",
-      },
-      "PZ-4181": {
-          "full_name": "سارة خالد / Sara Khaled",
-          "initials": "س. خ. / S.K.",
-          "age_months": 36,
-          "guardian": "والدة الطالبة / Guardian",
-          "notes": "بداية التقييم الأولي",
-      },
-  }
+  st.session_state.student_registry = load_persistent_registry()
 if "reveal_real_name_in_reports" not in st.session_state:
   st.session_state.reveal_real_name_in_reports = False
 
@@ -559,7 +597,7 @@ def archive_report(report_title, report_type, file_name, file_bytes, mime_type, 
         "mime": mime_type,
     })
 
-# 2. CSS الفاخر مع تساوي مقاس ومستوى بطاقتي المسارين تماماً
+# 2. CSS الفاخر مع لوغو كبير وشفاف بلا خلفية في الناف بار
 p_col = st.session_state.cfg_primary_color
 a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
@@ -572,7 +610,6 @@ action_arrow_code = "\\F12E" if is_ar else "\\F138"
 raw_css = f"""
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 @keyframes smoothSlideIn {{ from {{ opacity: 0; transform: translateY(6px); }} to {{ opacity: 1; transform: translateY(0); }} }}
-@keyframes logoPulseRing {{ 0%, 100% {{ box-shadow: 0 0 0 2px rgba(217, 119, 87, 0.14), 0 4px 12px rgba(15, 30, 54, 0.08); transform: scale(1); }} 50% {{ box-shadow: 0 0 0 5px rgba(217, 119, 87, 0.24), 0 6px 16px rgba(15, 30, 54, 0.12); transform: scale(1.03); }} }}
 @keyframes shimmerSweep {{ 0% {{ background-position: -200% center; }} 100% {{ background-position: 200% center; }} }}
 html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{ direction: LTR !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 35%, #FAF8F5 100%) !important; color: {p_col} !important; max-width: 100vw !important; overflow-x: hidden !important; }}
 section[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"], #MainMenu, footer, header {{ display: none !important; position: fixed !important; left: -9999px !important; width: 0px !important; height: 0px !important; opacity: 0 !important; pointer-events: none !important; }}
@@ -583,16 +620,28 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {{ 
 [data-baseweb="select"] > div {{ background-color: #FFFFFF !important; border-radius: 10px !important; border: 1px solid #E2E8F0 !important; }}
 [data-testid="stHorizontalBlock"] {{ direction: {dir_css} !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; gap: 8px !important; align-items: stretch !important; }}
 [data-testid="stColumn"], [data-testid="column"] {{ min-width: 0 !important; box-sizing: border-box !important; }}
+/* الناف بار العلوي بخلفية وإطار مرتب */
+[data-testid="stHorizontalBlock"]:has(.st-key-toggle_main_drawer) {{
+    background: linear-gradient(135deg, #FFFFFF 0%, {bg_col} 100%) !important;
+    border: 1px solid #DFD8CE !important;
+    border-top: 3px solid {a_col} !important;
+    border-radius: 15px !important;
+    padding: 6px 12px !important;
+    margin-bottom: 10px !important;
+    box-shadow: 0 6px 18px rgba(15, 30, 54, 0.05) !important;
+    align-items: center !important;
+}}
 @media (max-width: 640px) {{
-[data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) {{ display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; width: 100% !important; gap: 6px !important; align-items: stretch !important; }}
+[data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) {{ display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; width: 100% !important; gap: 6px !important; align-items: center !important; }}
 [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) > [data-testid="column"] {{ flex: 1 1 0px !important; width: 0px !important; min-width: 0px !important; max-width: 100% !important; }}
 [data-testid="stHorizontalBlock"]:has(input), [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) {{ flex-direction: column !important; }}
 [data-testid="stHorizontalBlock"]:has(input) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has(input) > [data-testid="column"], [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) > [data-testid="column"] {{ width: 100% !important; min-width: 100% !important; flex: 1 1 100% !important; }}
 }}
-.top-logo-link {{ display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background-color: #FFFFFF; border: 1.5px solid {a_col}; padding: 5px; margin-right: auto; margin-left: 0; cursor: pointer; text-decoration: none !important; animation: logoPulseRing 3.8s infinite ease-in-out; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); overflow: hidden; }}
-.top-logo-link:hover {{ transform: scale(1.1) rotate(-4deg); }}
-.top-logo-link img {{ width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply !important; }}
-.luxury-brand-hero {{ direction: {dir_css} !important; background: linear-gradient(135deg, #FFFFFF 0%, {bg_col} 100%); border: 1px solid #E5DFD6; border-top: 3px solid {a_col}; border-radius: 16px; padding: 14px 16px; margin-top: 6px; margin-bottom: 12px; box-shadow: 0 8px 22px rgba(15, 30, 54, 0.04); animation: smoothSlideIn 0.45s ease-out; text-align: center !important; width: 100%; box-sizing: border-box; transition: box-shadow 0.3s ease, transform 0.3s ease; }}
+/* اللوغو في الناف بار بدون خلفية أو دائرة وبحجم واضح */
+.top-logo-link {{ display: flex; align-items: center; justify-content: center; width: 58px; height: 50px; background: transparent !important; border: none !important; box-shadow: none !important; padding: 0; margin-right: auto; margin-left: 0; cursor: pointer; text-decoration: none !important; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); overflow: visible; }}
+.top-logo-link:hover {{ transform: scale(1.08); }}
+.top-logo-link img {{ width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply !important; filter: contrast(1.06); }}
+.luxury-brand-hero {{ direction: {dir_css} !important; background: linear-gradient(135deg, #FFFFFF 0%, {bg_col} 100%); border: 1px solid #E5DFD6; border-top: 3px solid {a_col}; border-radius: 16px; padding: 14px 16px; margin-top: 4px; margin-bottom: 12px; box-shadow: 0 8px 22px rgba(15, 30, 54, 0.04); animation: smoothSlideIn 0.45s ease-out; text-align: center !important; width: 100%; box-sizing: border-box; transition: box-shadow 0.3s ease, transform 0.3s ease; }}
 .luxury-brand-hero:hover {{ box-shadow: 0 12px 28px rgba(15, 30, 54, 0.08); }}
 .luxury-badge-pill {{ display: inline-block; background: linear-gradient(90deg, {p_col}, #25477A, {p_col}); background-size: 200% auto; animation: shimmerSweep 6s linear infinite; color: #FFFFFF !important; padding: 3px 12px; border-radius: 50px; font-size: 10px; font-weight: 700; margin-bottom: 6px; }}
 .luxury-platform-name {{ font-size: clamp(14.5px, 3.6vw, 17.5px) !important; font-weight: 800 !important; color: {p_col} !important; line-height: 1.45 !important; margin: 2px 0 8px 0 !important; text-align: center !important; }}
@@ -863,8 +912,44 @@ def make_prepost_chart_buf():
   return img_buf
 
 # =========================================================
-# دوال Word: ضبط الاتجاه الحقيقي (RTL/LTR) + علامة مائية في المنتصف + ترويسة
+# دوال Word: علامة مائية متوافقة مع Word و WPS و Google Docs على الموبايل والحاسوب
 # =========================================================
+def make_watermark_image_buf():
+  plt.close("all")
+  fig, ax = plt.subplots(figsize=(7.5, 5.5))
+  fig.patch.set_alpha(0.0)
+  ax.set_facecolor("none")
+  ax.axis("off")
+  ax.text(
+      0.5,
+      0.58,
+      "PUZZLE CLINICAL SYSTEM",
+      fontsize=26,
+      fontweight="bold",
+      color="#94A3B8",
+      alpha=0.22,
+      ha="center",
+      va="center",
+      rotation=30,
+  )
+  ax.text(
+      0.5,
+      0.42,
+      "Supervised by Ghada Faisal | IBA #108739169",
+      fontsize=14,
+      fontweight="bold",
+      color="#D97757",
+      alpha=0.22,
+      ha="center",
+      va="center",
+      rotation=30,
+  )
+  wm_buf = io.BytesIO()
+  fig.savefig(wm_buf, format="png", dpi=150, transparent=True, bbox_inches="tight")
+  plt.close(fig)
+  wm_buf.seek(0)
+  return wm_buf
+
 def set_paragraph_rtl(paragraph, rtl=True):
   pPr = paragraph._p.get_or_add_pPr()
   bidi = OxmlElement("w:bidi")
@@ -877,53 +962,42 @@ def set_paragraph_rtl(paragraph, rtl=True):
     rtl_el.set(qn("w:val"), "1" if rtl else "0")
     rPr.append(rtl_el)
 
-def add_word_watermark(doc, watermark_text):
+def add_word_watermark(doc):
+  wm_buf = make_watermark_image_buf()
   for section in doc.sections:
     header = section.header
     p_wm = header.paragraphs[0] if header.paragraphs else header.add_paragraph()
     p_wm.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run_wm = p_wm.add_run()
-    vml_xml = (
-        '<w:pict'
-        ' xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
-        ' xmlns:v="urn:schemas-microsoft-com:vml"'
-        ' xmlns:o="urn:schemas-microsoft-com:office:office">'
-        '<v:shapetype id="_x0000_t136" coordsize="21600,21600" o:spt="136"'
-        ' adj="10800" path="m@7,l@8,m@5,21600l@6,21600e">'
-        '<v:formulas>'
-        '<v:f eqn="sum #0 0 10800"/>'
-        '<v:f eqn="prod #0 2 1"/>'
-        '<v:f eqn="sum 21600 0 @1"/>'
-        '<v:f eqn="sum 0 0 @2"/>'
-        '<v:f eqn="sum 21600 0 @3"/>'
-        '<v:f eqn="if @0 @3 0"/>'
-        '<v:f eqn="if @0 21600 @1"/>'
-        '<v:f eqn="if @0 0 @2"/>'
-        '<v:f eqn="if @0 @4 21600"/>'
-        '<v:f eqn="mid @5 @6"/>'
-        '<v:f eqn="mid @8 @5"/>'
-        '<v:f eqn="mid @7 @8"/>'
-        '<v:f eqn="mid @6 @7"/>'
-        '<v:f eqn="sum @6 0 @5"/>'
-        '</v:formulas>'
-        '<v:path textpathok="t" o:connecttype="custom"'
-        ' o:connectlocs="@9,0;@10,10800;@11,21600;@12,10800"'
-        ' o:connectangles="270,180,90,0"/>'
-        '<v:textpath on="t" fitshape="t"/>'
-        '<v:handles><v:h position="#0,bottomRight" xrange="6629,14971"/></v:handles>'
-        '<o:lock v:ext="edit" text="t" shapetype="t"/>'
-        '</v:shapetype>'
-        '<v:shape id="PowerPlusWaterMarkObject" o:spid="_x0000_s2049"'
-        ' type="#_x0000_t136"'
-        ' style="position:absolute;left:0;top:0;width:470pt;height:105pt;rotation:315;z-index:-251654144;mso-position-horizontal:center;mso-position-horizontal-relative:page;mso-position-vertical:center;mso-position-vertical-relative:page"'
-        ' o:allowincell="f" fillcolor="#94A3B8" stroked="f">'
-        '<v:fill opacity=".42"/>'
-        '<v:textpath style="font-family:\'Cairo\',\'Calibri\';font-size:1pt"'
-        f' string="{watermark_text}"/>'
-        '</v:shape>'
-        '</w:pict>'
-    )
-    run_wm._r.append(parse_xml(vml_xml))
+    run_wm.add_picture(wm_buf, width=Inches(5.6))
+    inline_el = run_wm._r.find(qn("w:drawing")).find(qn("wp:inline"))
+    if inline_el is not None:
+      extent = inline_el.find(qn("wp:extent"))
+      cx = extent.get("cx") if extent is not None else "5120640"
+      cy = extent.get("cy") if extent is not None else "3755136"
+      docPr = inline_el.find(qn("wp:docPr"))
+      pic_id = docPr.get("id") if docPr is not None else "99"
+      graphic = inline_el.find(qn("a:graphic"))
+      anchor_xml = (
+          '<wp:anchor xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"'
+          ' distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="0"'
+          ' behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">'
+          '<wp:simplePos x="0" y="0"/>'
+          '<wp:positionH relativeFrom="page"><wp:align>center</wp:align></wp:positionH>'
+          '<wp:positionV relativeFrom="page"><wp:align>center</wp:align></wp:positionV>'
+          f'<wp:extent cx="{cx}" cy="{cy}"/>'
+          '<wp:effectExtent l="0" t="0" r="0" b="0"/>'
+          '<wp:wrapNone/>'
+          f'<wp:docPr id="{pic_id}" name="PuzzleWatermark"/>'
+          '<wp:cNvGraphicFramePr/>'
+          '</wp:anchor>'
+      )
+      anchor_el = parse_xml(anchor_xml)
+      anchor_el.append(graphic)
+      drawing_el = run_wm._r.find(qn("w:drawing"))
+      drawing_el.remove(inline_el)
+      drawing_el.append(anchor_el)
+    wm_buf.seek(0)
 
 def init_official_doc(title_text):
   doc = Document()
@@ -933,11 +1007,7 @@ def init_official_doc(title_text):
     bidi_sec.set(qn("w:val"), "1" if is_ar else "0")
     sectPr.append(bidi_sec)
 
-  wm_str = tr(
-      "منظومة بازل الإكلينيكية | أ. غادة فيصل",
-      "Puzzle Clinical System | Ghada Faisal",
-  )
-  add_word_watermark(doc, wm_str)
+  add_word_watermark(doc)
 
   hdr_tbl = doc.add_table(rows=1, cols=2)
   hdr_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -1085,14 +1155,14 @@ def build_master_comprehensive_report(c_identity):
   return title, m_buf.getvalue()
 
 # =========================================================
-# 3. الشريط العلوي الموحد: القائمة الرئيسية واللغة يميناً + اللوغو التفاعلي يساراً
+# 3. الشريط العلوي الموحد (الناف بار): القائمة الرئيسية واللغة يميناً + اللوغو كبير وبلا خلفية يساراً
 # =========================================================
-logo_img_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle Logo">' if logo_b64 else '<i class="bi bi-puzzle" style="font-size:18px; color:#0F1E36;"></i>'
+logo_img_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle Logo">' if logo_b64 else '<i class="bi bi-puzzle" style="font-size:22px; color:#0F1E36;"></i>'
 cat_text = tr("تحليل السلوك التطبيقي • التقييم والتدخل الإكلينيكي", "Applied Behavior Analysis • Clinical Assessment & Intervention")
 clinic_title = tr(st.session_state.cfg_clinic_name_ar, st.session_state.cfg_clinic_name_en)
 hero_desc_txt = tr(st.session_state.cfg_hero_desc_ar, st.session_state.cfg_hero_desc_en)
 
-bar_c1, bar_c2, bar_c3 = st.columns([1.35, 1.15, 0.7])
+bar_c1, bar_c2, bar_c3 = st.columns([1.3, 1.1, 0.8])
 with bar_c1:
   menu_label = tr("✕ إغلاق", "✕ Close") if st.session_state.menu_drawer_open else tr("☰ القائمة", "☰ Menu")
   if st.button(menu_label, key="toggle_main_drawer", use_container_width=True):
@@ -1360,7 +1430,7 @@ else:
   )
 
 # =========================================================
-# لوحة التحكم الإشرافية الخاصة (تفتح فقط عبر الرابط السري /?admin=14574)
+# لوحة التحكم الإشرافية الخاصة: توليد الكود المشفر تلقائياً وحفظه فوراً
 # =========================================================
 if active == "admin" and st.session_state.admin_unlocked:
   c_top1, c_top2 = st.columns([3, 1])
@@ -1399,24 +1469,45 @@ if active == "admin" and st.session_state.admin_unlocked:
     ]
     st.table(pd.DataFrame(reg_rows))
 
-    with st.expander(tr("+ تسجيل كود طالب جديد في السجل السري", "+ Register New Student in Confidential Registry"), expanded=True):
-      r_c1, r_c2 = st.columns(2)
-      new_code = r_c1.text_input(tr("كود الطالب (مثال: PZ-4182):", "Case ID (e.g., PZ-4182):"), value="PZ-4182")
-      new_fullname = r_c2.text_input(tr("الاسم الحقيقي الكامل للطالب:", "Full Student Name:"))
-      r_c3, r_c4, r_c5 = st.columns(3)
-      new_init = r_c3.text_input(tr("الأحرف الأولى (مثال: م. ع.):", "Initials (e.g., M.A.):"))
-      new_age = r_c4.number_input(tr("العمر بالشهور:", "Age (Months):"), 1, 240, 42)
-      new_guard = r_c5.text_input(tr("ولي الأمر / التواصل:", "Guardian / Contact:"))
-      new_notes = st.text_input(tr("ملاحظات إكلينيكية:", "Clinical Notes:"))
-      if st.button(tr("حفظ الطالب في السجل السري", "Save Student to Registry")) and new_code and new_fullname:
-        st.session_state.student_registry[new_code] = {
-            "full_name": new_fullname,
-            "initials": new_init or new_fullname[:4],
-            "age_months": new_age,
-            "guardian": new_guard,
-            "notes": new_notes,
+    st.markdown(
+        f"<div class='section-header-pill'><i class='bi bi-person-plus' style='color:{a_col};'></i> {tr('إضافة طالب جديد وتوليد الكود المشفّر تلقائياً:', 'Register New Student & Auto-Generate Encrypted Code:')}</div>",
+        unsafe_allow_html=True,
+    )
+    suggested_code = generate_next_case_code(st.session_state.student_registry)
+    r_c1, r_c2 = st.columns(2)
+    new_fullname = r_c1.text_input(tr("الاسم الحقيقي الكامل للطالب:", "Full Student Name:"), key="reg_new_name")
+    new_code = r_c2.text_input(tr("الكود المشفّر (يولّد تلقائياً):", "Encrypted Case ID (Auto):"), value=suggested_code, key="reg_new_code")
+    r_c3, r_c4, r_c5 = st.columns(3)
+    auto_init_val = extract_initials(new_fullname) if new_fullname.strip() else ""
+    new_init = r_c3.text_input(tr("الأحرف الأولى (تلقائي):", "Initials (Auto):"), value=auto_init_val, key="reg_new_init")
+    new_age = r_c4.number_input(tr("العمر بالشهور:", "Age (Months):"), 1, 240, 42, key="reg_new_age")
+    new_guard = r_c5.text_input(tr("ولي الأمر / التواصل:", "Guardian / Contact:"), key="reg_new_guard")
+    new_notes = st.text_input(tr("ملاحظات إكلينيكية:", "Clinical Notes:"), key="reg_new_notes")
+
+    if st.button(tr("حفظ الطالب وتوليد الكود المشفّر", "Save Student & Assign Encrypted Code"), key="btn_save_student_reg"):
+      clean_name = new_fullname.strip()
+      clean_code = new_code.strip() or generate_next_case_code(st.session_state.student_registry)
+      if not clean_name:
+        st.error(tr("يرجى إدخال اسم الطالب الحقيقي أولاً.", "Please enter the student's full name first."))
+      else:
+        final_initials = new_init.strip() or extract_initials(clean_name)
+        st.session_state.student_registry[clean_code] = {
+            "full_name": clean_name,
+            "initials": final_initials,
+            "age_months": int(new_age),
+            "guardian": new_guard.strip() or tr("ولي الأمر", "Guardian"),
+            "notes": new_notes.strip() or tr("ملف مسجل", "Registered Case"),
         }
-        st.success(tr("تم الحفظ بنجاح!", "Saved successfully!"))
+        save_persistent_registry(st.session_state.student_registry)
+        st.session_state.case_id = clean_code
+        st.session_state.child_code = final_initials
+        st.session_state.chrono_age = int(new_age)
+        st.success(
+            tr(
+                f"تم حفظ الطالب ({clean_name}) ومنحه الكود المشفّر ({clean_code}) وتفعيله كملف نشط!",
+                f"Saved ({clean_name}) with encrypted code ({clean_code}) and set as active case!",
+            )
+        )
         st.rerun()
 
   with cp_t1:
@@ -1481,6 +1572,7 @@ if active == "admin" and st.session_state.admin_unlocked:
             "guardian": str(row["Guardian"]),
             "notes": str(row["Notes"]),
         }
+      save_persistent_registry(st.session_state.student_registry)
       st.success(tr("تم استيراد سجل الأسماء السري بنجاح!", "Confidential Registry imported!"))
       st.rerun()
 
