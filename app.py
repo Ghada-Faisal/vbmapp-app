@@ -439,15 +439,13 @@ if "cfg_hero_desc_ar" not in st.session_state:
   st.session_state.cfg_hero_desc_ar = (
       "منصة سريرية متكاملة مقسمة إلى مسارين مستقلين: مسار التقييمات الإكلينيكية"
       " (المعالم، العوائق، الانتقالية، المعززات) ومسار برامج التدريب والمتابعة"
-      " (ITP, DTT/DTI, الملحقات، والأرشيف)، مع إمكانية سحب تقرير لكل مرحلة"
-      " وتقرير نهائي شامل مدعّم بالرسوم البيانية."
+      " (ITP, DTT/DTI, الملحقات، والأرشيف)، مع تقارير مرحلية ونهائية مصوّرة."
   )
 if "cfg_hero_desc_en" not in st.session_state:
   st.session_state.cfg_hero_desc_en = (
       "An integrated clinical platform organized into two clear tracks: Clinical"
       " Assessments (Milestones, Barriers, Transition, SPA) and Training &"
-      " Follow-up (ITP, DTT/DTI, Appendages, Archive), supporting stage-by-stage"
-      " and comprehensive final visual reports."
+      " Follow-up (ITP, DTT/DTI, Appendages, Archive), with visual reports."
   )
 if "cfg_therapists" not in st.session_state:
   st.session_state.cfg_therapists = [
@@ -545,7 +543,7 @@ def archive_report(report_title, report_type, file_name, file_bytes, mime_type, 
         "mime": mime_type,
     })
 
-# 2. CSS الفاخر المتجاوب بالكامل
+# 2. CSS الفاخر بخطوط متوازنة وتأثيرات حركية ناعمة
 p_col = st.session_state.cfg_primary_color
 a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
@@ -555,9 +553,19 @@ css_block = f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
-@keyframes luxuryReveal {{
-    from {{ opacity: 0; transform: translateY(8px); }}
+@keyframes softFloat {{
+    0%, 100% {{ transform: translateY(0px); }}
+    50% {{ transform: translateY(-4px); }}
+}}
+
+@keyframes smoothSlideIn {{
+    from {{ opacity: 0; transform: translateY(6px); }}
     to {{ opacity: 1; transform: translateY(0); }}
+}}
+
+@keyframes subtleGlow {{
+    0%, 100% {{ box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.12), 0 6px 16px rgba(15, 30, 54, 0.08); }}
+    50% {{ box-shadow: 0 0 0 6px rgba(217, 119, 87, 0.22), 0 10px 22px rgba(15, 30, 54, 0.12); }}
 }}
 
 html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{
@@ -585,10 +593,10 @@ section[data-testid="stSidebar"],
 .block-container {{
     direction: {dir_css} !important;
     text-align: {align_css} !important;
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
-    padding-top: 1.1rem !important;
-    max-width: 800px !important;
+    padding-left: 0.9rem !important;
+    padding-right: 0.9rem !important;
+    padding-top: 0.9rem !important;
+    max-width: 780px !important;
     box-sizing: border-box !important;
 }}
 
@@ -605,12 +613,12 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     direction: {dir_css} !important;
     text-align: {align_css} !important;
     font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 12.5px !important;
 }}
 [data-baseweb="select"] > div {{
     background-color: #FFFFFF !important;
-    border-radius: 12px !important;
+    border-radius: 10px !important;
     border: 1px solid #E2E8F0 !important;
-    box-shadow: 0 2px 6px rgba(15, 30, 54, 0.03) !important;
 }}
 
 [data-testid="stHorizontalBlock"] {{
@@ -618,7 +626,8 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
-    gap: 10px !important;
+    gap: 8px !important;
+    align-items: center !important;
 }}
 [data-testid="stColumn"], [data-testid="column"] {{
     min-width: 0 !important;
@@ -631,7 +640,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
         flex-direction: row !important;
         flex-wrap: nowrap !important;
         width: 100% !important;
-        gap: 8px !important;
+        gap: 6px !important;
     }}
     [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) > [data-testid="stColumn"],
     [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) > [data-testid="column"] {{
@@ -654,111 +663,100 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     }}
 }}
 
-/* بطاقة الهوية الفاخرة: متجاوبة بدون أي تكسّر للكلمات على الموبايل */
+/* اللوغو الأيسر الأنيق في الشريط العلوي */
+.top-left-logo-chip {{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    border: 1.5px solid {a_col};
+    padding: 5px;
+    margin-right: auto;
+    margin-left: 0;
+    animation: subtleGlow 4s infinite ease-in-out;
+    overflow: hidden;
+}}
+.top-left-logo-chip img {{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply !important;
+}}
+
+/* بطاقة الهوية الفاخرة بحجم خط لطيف ومتوازن */
 .luxury-brand-hero {{
     direction: {dir_css} !important;
     background: linear-gradient(135deg, #FFFFFF 0%, {bg_col} 100%);
     border: 1px solid #E5DFD6;
-    border-top: 4px solid {a_col};
-    border-radius: 22px;
-    padding: 20px 18px;
-    margin-bottom: 14px;
-    box-shadow: 0 14px 34px rgba(15, 30, 54, 0.06), 0 2px 6px rgba(15, 30, 54, 0.03);
-    animation: luxuryReveal 0.4s ease-out;
+    border-top: 3px solid {a_col};
+    border-radius: 18px;
+    padding: 16px 16px 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 10px 26px rgba(15, 30, 54, 0.05);
+    animation: smoothSlideIn 0.45s ease-out;
+    text-align: center !important;
     width: 100%;
     box-sizing: border-box;
 }}
-.brand-split-row {{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 14px;
-}}
-@media (max-width: 600px) {{
-    .brand-split-row {{
-        flex-direction: column !important;
-        text-align: center !important;
-        gap: 10px !important;
-    }}
-    .brand-title-col {{
-        text-align: center !important;
-        width: 100% !important;
-    }}
-}}
-.brand-logo-box {{
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
-    background-color: #FFFFFF;
-    border: 2px solid {p_col};
-    box-shadow: 0 0 0 4px rgba(217, 119, 87, 0.14), 0 8px 20px rgba(15, 30, 54, 0.07);
-    display: flex;
+.hero-mini-logo {{
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 10px;
-    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    border: 1.5px solid {p_col};
+    padding: 7px;
+    margin-bottom: 8px;
+    animation: softFloat 3.8s infinite ease-in-out, subtleGlow 4s infinite ease-in-out;
     overflow: hidden;
 }}
-.brand-logo-box img {{
+.hero-mini-logo img {{
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
     mix-blend-mode: multiply !important;
     filter: contrast(1.08) brightness(1.04) !important;
 }}
-.brand-title-col {{
-    flex: 1;
-    text-align: {align_css};
-}}
 .luxury-badge-pill {{
     display: inline-block;
     background: linear-gradient(90deg, {p_col} 0%, #1E3A66 100%);
     color: #FFFFFF !important;
-    padding: 4px 14px;
+    padding: 3px 12px;
     border-radius: 50px;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }}
 .luxury-platform-name {{
-    font-size: clamp(19px, 4.6vw, 24px);
+    font-size: clamp(16.5px, 4.2vw, 20.5px);
     font-weight: 800;
     color: {p_col} !important;
     line-height: 1.4;
-    margin: 0;
-    word-break: keep-all !important;
+    margin: 2px 0 8px 0;
+    text-align: center !important;
 }}
 .luxury-hero-desc {{
-    font-size: 13px;
+    font-size: 12px;
     color: #475569 !important;
-    line-height: 1.75;
+    line-height: 1.65;
     border-top: 1px dashed #E2DDD5;
-    padding-top: 12px;
+    padding-top: 9px;
     margin: 0;
     text-align: center !important;
     font-weight: 500;
 }}
 
-.glass-subbar {{
-    direction: {dir_css} !important;
-    background-color: {p_col};
-    color: #FFFFFF;
-    padding: 10px 16px;
-    border-radius: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-    box-shadow: 0 6px 18px rgba(15, 30, 54, 0.14);
-}}
-
 .breadcrumb-bar {{
     direction: {dir_css} !important;
-    font-size: 12px;
+    font-size: 11.5px;
     color: #64748B;
-    padding: 6px 4px;
-    margin-bottom: 12px;
+    padding: 5px 4px;
+    margin-bottom: 10px;
     border-bottom: 1px solid #EEF2F6;
 }}
 .breadcrumb-bar span {{
@@ -771,70 +769,76 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     direction: {dir_css} !important;
     background: linear-gradient(145deg, #0B1324 0%, {p_col} 100%);
     color: #FFFFFF !important;
-    border-radius: 22px;
-    padding: 24px 20px;
-    margin-top: 22px;
-    box-shadow: 0 16px 36px rgba(11, 19, 36, 0.22);
-    border-top: 4px solid {a_col};
+    border-radius: 20px;
+    padding: 20px 16px;
+    margin-top: 20px;
+    box-shadow: 0 14px 30px rgba(11, 19, 36, 0.20);
+    border-top: 3px solid {a_col};
+    animation: smoothSlideIn 0.5s ease-out;
 }}
 .footer-executive-panel div, .footer-executive-panel span, .footer-executive-panel p {{
     color: #FFFFFF !important;
 }}
 .footer-section-title {{
-    font-size: 15px;
+    font-size: 13.5px;
     font-weight: 800;
     text-align: center !important;
     margin-bottom: 4px;
 }}
 .footer-accent-bar {{
-    width: 44px;
-    height: 3px;
+    width: 38px;
+    height: 2.5px;
     background: linear-gradient(90deg, #7C3AED, {a_col});
     border-radius: 4px;
-    margin: 0 auto 14px auto;
+    margin: 0 auto 12px auto;
 }}
 .contact-grid {{
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    max-width: 380px;
-    margin: 0 auto 18px auto;
+    gap: 7px;
+    max-width: 350px;
+    margin: 0 auto 14px auto;
 }}
 .contact-item-row {{
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 12px;
-    padding: 8px 12px;
-    font-size: 12.5px;
+    border-radius: 11px;
+    padding: 7px 11px;
+    font-size: 11.5px;
     font-weight: 600;
     text-decoration: none !important;
     color: #F8FAFC !important;
+    transition: all 0.2s ease;
+}}
+.contact-item-row:hover {{
+    background: rgba(255, 255, 255, 0.13);
+    transform: translateX(-2px);
 }}
 .contact-icon-box {{
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
     background: rgba(255, 255, 255, 0.1);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
+    font-size: 12.5px;
     flex-shrink: 0;
 }}
 .accreditations-row {{
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
-    margin: 12px 0 16px 0;
+    margin: 10px 0 14px 0;
 }}
 .acc-circle-badge {{
-    width: 96px;
-    height: 96px;
+    width: 82px;
+    height: 82px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.04);
     border: 1.5px solid rgba(255, 255, 255, 0.16);
@@ -843,21 +847,25 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     align-items: center;
     justify-content: center;
     text-align: center !important;
-    padding: 6px;
+    padding: 5px;
+    transition: transform 0.25s ease;
+}}
+.acc-circle-badge:hover {{
+    transform: scale(1.06);
 }}
 .acc-stars {{
-    font-size: 9px;
-    letter-spacing: 2px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
     margin-bottom: 2px;
 }}
 .acc-code {{
-    font-size: 13px;
+    font-size: 11.5px;
     font-weight: 800;
 }}
 .acc-desc {{
-    font-size: 9.5px;
+    font-size: 8.5px;
     opacity: 0.88;
-    line-height: 1.25;
+    line-height: 1.2;
 }}
 
 .drawer-panel {{
@@ -865,22 +873,23 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     background-color: #FFFFFF;
     border: 1px solid #E2DDD5;
     border-top: 3px solid {a_col};
-    border-radius: 18px;
-    padding: 16px;
-    margin-bottom: 16px;
-    box-shadow: 0 18px 36px rgba(15, 30, 54, 0.10);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 14px 30px rgba(15, 30, 54, 0.09);
+    animation: smoothSlideIn 0.25s ease-out;
 }}
 
 .guide-box {{
     direction: {dir_css} !important;
     background-color: {bg_col};
     border: 1px solid #E6E2DA;
-    {border_side}: 4px solid {a_col};
-    padding: 13px 16px;
-    border-radius: 14px;
-    margin-bottom: 14px;
-    font-size: 13px;
-    line-height: 1.7;
+    {border_side}: 3.5px solid {a_col};
+    padding: 11px 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    line-height: 1.65;
     color: {p_col};
 }}
 
@@ -888,19 +897,19 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     direction: {dir_css} !important;
     background: linear-gradient(90deg, #F1F5FB 0%, #FFFFFF 100%);
     color: {p_col};
-    {border_side}: 4px solid {a_col};
-    padding: 9px 16px;
-    border-radius: 12px;
-    font-size: 13.5px;
+    {border_side}: 3.5px solid {a_col};
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 12.5px;
     font-weight: 800;
-    margin: 14px 0 10px 0;
+    margin: 12px 0 8px 0;
     border-top: 1px solid #E8EEF6;
     border-bottom: 1px solid #E8EEF6;
 }}
 
 [data-baseweb="input"], [data-baseweb="base-input"] {{
     background-color: #FFFFFF !important;
-    border-radius: 12px !important;
+    border-radius: 10px !important;
     border: 1px solid #E2E8F0 !important;
     direction: LTR !important;
 }}
@@ -908,6 +917,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     text-align: {align_css} !important;
     font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
     font-weight: 700 !important;
+    font-size: 12.5px !important;
     color: {p_col} !important;
 }}
 
@@ -915,27 +925,27 @@ div.stButton > button {{
     direction: {dir_css} !important;
     width: 100% !important;
     max-width: 100% !important;
-    border-radius: 14px !important;
+    border-radius: 12px !important;
     border: 1px solid #DCE3F0 !important;
     background-color: #FFFFFF !important;
     color: {p_col} !important;
-    padding: 11px 10px !important;
-    font-size: 12.5px !important;
+    padding: 8px 8px !important;
+    font-size: 11.5px !important;
     font-weight: 700 !important;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    box-shadow: 0 3px 10px rgba(15, 30, 54, 0.04) !important;
-    min-height: 46px !important;
+    box-shadow: 0 2px 8px rgba(15, 30, 54, 0.03) !important;
+    min-height: 40px !important;
     height: auto !important;
     white-space: normal !important;
     word-wrap: break-word !important;
-    line-height: 1.4 !important;
+    line-height: 1.35 !important;
 }}
 div.stButton > button:hover {{
     border-color: {a_col} !important;
     background-color: {hov_col} !important;
     color: {p_col} !important;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(15, 30, 54, 0.08) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(15, 30, 54, 0.07) !important;
 }}
 div.stButton > button:active,
 div.stButton > button:focus,
@@ -955,13 +965,18 @@ div.stDownloadButton > button {{
     background: linear-gradient(135deg, {a_col} 0%, #C86242 100%) !important;
     color: #FFFFFF !important;
     border: none !important;
-    border-radius: 14px !important;
-    font-weight: 800 !important;
-    font-size: 13.5px !important;
-    padding: 13px 18px !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    font-size: 12.5px !important;
+    padding: 11px 16px !important;
     white-space: normal !important;
     height: auto !important;
-    box-shadow: 0 6px 18px rgba(217, 119, 87, 0.28) !important;
+    box-shadow: 0 5px 15px rgba(217, 119, 87, 0.25) !important;
+    transition: all 0.2s ease !important;
+}}
+div.stDownloadButton > button:hover {{
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(217, 119, 87, 0.35) !important;
 }}
 div.stDownloadButton > button p, div.stDownloadButton > button span {{
     color: #FFFFFF !important;
@@ -971,46 +986,46 @@ div.stDownloadButton > button p, div.stDownloadButton > button span {{
     direction: {dir_css} !important;
     background: linear-gradient(180deg, #FFFFFF 0%, {bg_col} 100%) !important;
     border: 1px solid #E5DFD6 !important;
-    border-top: 3px solid {a_col} !important;
-    padding: 12px 10px !important;
-    border-radius: 14px !important;
-    box-shadow: 0 4px 12px rgba(15, 30, 54, 0.03) !important;
+    border-top: 2.5px solid {a_col} !important;
+    padding: 9px 8px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 10px rgba(15, 30, 54, 0.03) !important;
 }}
 [data-testid="stMetricLabel"] p {{
-    font-size: 11px !important;
+    font-size: 10.5px !important;
     font-weight: 700 !important;
 }}
 [data-testid="stMetricValue"] {{
     color: {p_col} !important;
     font-weight: 800 !important;
-    font-size: 18px !important;
+    font-size: 15.5px !important;
 }}
 
 .clinical-card {{
     direction: {dir_css} !important;
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
-    {border_side}: 4px solid {a_col};
-    padding: 13px 15px;
-    border-radius: 14px;
-    margin-bottom: 10px;
+    {border_side}: 3.5px solid {a_col};
+    padding: 11px 13px;
+    border-radius: 12px;
+    margin-bottom: 8px;
     color: {p_col};
-    font-size: 13px;
-    line-height: 1.65;
-    box-shadow: 0 2px 8px rgba(15, 30, 54, 0.03);
+    font-size: 12px;
+    line-height: 1.6;
+    box-shadow: 0 2px 6px rgba(15, 30, 54, 0.02);
 }}
 
-.lvl-header-1 {{ background-color: #FCECE8; color: #8A3A24; border: 1px solid #F5C6B8; padding: 7px; border-radius: 10px; font-weight: 800; text-align: center; margin: 8px 0; }}
-.lvl-header-2 {{ background-color: #EEF1F8; color: #0F1E36; border: 1px solid #CFD8EB; padding: 7px; border-radius: 10px; font-weight: 800; text-align: center; margin: 8px 0; }}
-.lvl-header-3 {{ background-color: #E6F0EC; color: #1D4A3A; border: 1px solid #C2DDD3; padding: 7px; border-radius: 10px; font-weight: 800; text-align: center; margin: 8px 0; }}
+.lvl-header-1 {{ background-color: #FCECE8; color: #8A3A24; border: 1px solid #F5C6B8; padding: 6px; border-radius: 8px; font-weight: 800; font-size: 12px; text-align: center; margin: 6px 0; }}
+.lvl-header-2 {{ background-color: #EEF1F8; color: #0F1E36; border: 1px solid #CFD8EB; padding: 6px; border-radius: 8px; font-weight: 800; font-size: 12px; text-align: center; margin: 6px 0; }}
+.lvl-header-3 {{ background-color: #E6F0EC; color: #1D4A3A; border: 1px solid #C2DDD3; padding: 6px; border-radius: 8px; font-weight: 800; font-size: 12px; text-align: center; margin: 6px 0; }}
 
-[data-baseweb="tab-list"] {{ direction: {dir_css} !important; gap: 6px; border-bottom: 1px solid #E2E8F0 !important; flex-wrap: wrap !important; }}
-button[data-baseweb="tab"] {{ font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-weight: 700 !important; font-size: 12px !important; color: #64748B !important; }}
+[data-baseweb="tab-list"] {{ direction: {dir_css} !important; gap: 5px; border-bottom: 1px solid #E2E8F0 !important; flex-wrap: wrap !important; }}
+button[data-baseweb="tab"] {{ font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-weight: 700 !important; font-size: 11.5px !important; color: #64748B !important; }}
 button[data-baseweb="tab"][aria-selected="true"] {{ color: {p_col} !important; }}
-[data-baseweb="tab-highlight"] {{ background-color: {a_col} !important; height: 3px !important; }}
+[data-baseweb="tab-highlight"] {{ background-color: {a_col} !important; height: 2.5px !important; }}
 
-[data-testid="stTable"] {{ direction: {dir_css} !important; background-color: #FFFFFF !important; border-radius: 14px; border: 1px solid #E2E8F0 !important; overflow-x: auto !important; }}
-th, td {{ text-align: {align_css} !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-size: 12.5px !important; }}
+[data-testid="stTable"] {{ direction: {dir_css} !important; background-color: #FFFFFF !important; border-radius: 12px; border: 1px solid #E2E8F0 !important; overflow-x: auto !important; }}
+th, td {{ text-align: {align_css} !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-size: 12px !important; }}
 </style>
 """
 st.markdown(css_block, unsafe_allow_html=True)
@@ -1446,50 +1461,16 @@ def build_master_comprehensive_report(c_identity):
   return title, m_buf.getvalue()
 
 # =========================================================
-# 3. الترويسة الفاخرة: اللوغو مقابل اسم المنصة مباشرة بدون تكسّر الكلمات
+# 3. الشريط العلوي الموحد: القائمة الرئيسية واللغة يميناً + اللوغو يساراً
 # =========================================================
-logo_img_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle Logo">' if logo_b64 else '<span style="font-size:24px; font-weight:800;">بازل</span>'
+logo_img_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle Logo">' if logo_b64 else '<span style="font-size:16px; font-weight:800;">بازل</span>'
 cat_text = tr("تحليل السلوك التطبيقي • التقييم والتدخل الإكلينيكي", "Applied Behavior Analysis • Clinical Assessment & Intervention")
 clinic_title = tr(st.session_state.cfg_clinic_name_ar, st.session_state.cfg_clinic_name_en)
 hero_desc_txt = tr(st.session_state.cfg_hero_desc_ar, st.session_state.cfg_hero_desc_en)
 
-if st.session_state.selected_tool == "home":
-  st.markdown(
-      f"""
-      <div class='luxury-brand-hero'>
-          <div class='brand-split-row'>
-              <div class='brand-logo-box'>{logo_img_tag}</div>
-              <div class='brand-title-col'>
-                  <span class='luxury-badge-pill'>{cat_text}</span>
-                  <h1 class='luxury-platform-name'>{clinic_title}</h1>
-              </div>
-          </div>
-          <p class='luxury-hero-desc'>{hero_desc_txt}</p>
-      </div>
-      """,
-      unsafe_allow_html=True,
-  )
-else:
-  st.markdown(
-      f"""
-      <div class='glass-subbar'>
-          <div style='display:flex; align-items:center; gap:10px;'>
-              <div style='width:34px; height:34px; border-radius:50%; background:#FFFFFF; padding:3px; display:flex; align-items:center; justify-content:center; flex-shrink:0;'>{logo_img_tag}</div>
-              <div>
-                  <div style='font-size:14.5px; font-weight:800; color:#FFFFFF !important;'>{clinic_title}</div>
-                  <div style='font-size:10px; color:#CBD5E1 !important;'>{cat_text}</div>
-              </div>
-          </div>
-          <div style='font-size:11px; color:#F5B7A6; font-weight:700;'>● {today_str}</div>
-      </div>
-      """,
-      unsafe_allow_html=True,
-  )
-
-# صف أفقي للقائمة الرئيسية واللغة
-bar_c1, bar_c2 = st.columns([1, 1])
+bar_c1, bar_c2, bar_c3 = st.columns([1.3, 1.1, 0.7])
 with bar_c1:
-  menu_label = tr("✕ إغلاق القائمة", "✕ Close Menu") if st.session_state.menu_drawer_open else tr("☰ القائمة الرئيسية", "☰ Main Menu")
+  menu_label = tr("✕ إغلاق", "✕ Close") if st.session_state.menu_drawer_open else tr("☰ القائمة", "☰ Menu")
   if st.button(menu_label, key="toggle_main_drawer", use_container_width=True):
     st.session_state.menu_drawer_open = not st.session_state.menu_drawer_open
     st.rerun()
@@ -1498,6 +1479,8 @@ with bar_c2:
   if st.button(lang_btn_lbl, key="switch_lang_btn", use_container_width=True):
     st.session_state.lang = "en" if is_ar else "ar"
     st.rerun()
+with bar_c3:
+  st.markdown(f"<div class='top-left-logo-chip'>{logo_img_tag}</div>", unsafe_allow_html=True)
 
 # القائمة الرئيسية المنبثقة مفصولة الخيارات بين التقييم والتدريب
 if st.session_state.menu_drawer_open:
@@ -1506,7 +1489,7 @@ if st.session_state.menu_drawer_open:
     st.session_state.selected_tool = "home"
     st.session_state.menu_drawer_open = False
     st.rerun()
-  st.markdown(f"<div style='font-weight:800; font-size:13px; color:{p_col}; margin:8px 0 4px 0;'>📋 {tr('خيارات قسم التقييمات:', 'Assessments Track:')}</div>", unsafe_allow_html=True)
+  st.markdown(f"<div style='font-weight:800; font-size:12.5px; color:{p_col}; margin:8px 0 4px 0;'>📋 {tr('خيارات قسم التقييمات:', 'Assessments Track:')}</div>", unsafe_allow_html=True)
   for m in [mod for mod in ALL_MODULES_META if mod["stage"] == "eval" and st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
     m_title = m["title_ar"] if is_ar else m["title_en"]
     if st.button(f"◈ {m_title}", key=f"drw_{m['id']}"):
@@ -1514,7 +1497,7 @@ if st.session_state.menu_drawer_open:
       st.session_state.selected_tool = m["id"]
       st.session_state.menu_drawer_open = False
       st.rerun()
-  st.markdown(f"<div style='font-weight:800; font-size:13px; color:{p_col}; margin:8px 0 4px 0;'>🎯 {tr('خيارات قسم التدريب:', 'Training Track:')}</div>", unsafe_allow_html=True)
+  st.markdown(f"<div style='font-weight:800; font-size:12.5px; color:{p_col}; margin:8px 0 4px 0;'>🎯 {tr('خيارات قسم التدريب:', 'Training Track:')}</div>", unsafe_allow_html=True)
   for m in [mod for mod in ALL_MODULES_META if mod["stage"] == "train" and st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
     m_title = m["title_ar"] if is_ar else m["title_en"]
     if st.button(f"❖ {m_title}", key=f"drw_{m['id']}"):
@@ -1525,6 +1508,20 @@ if st.session_state.menu_drawer_open:
   st.markdown("</div>", unsafe_allow_html=True)
 
 active = st.session_state.selected_tool
+
+# بطاقة الهوية اللطيفة بحجم خط متوازن في الرئيسية
+if active == "home":
+  st.markdown(
+      f"""
+      <div class='luxury-brand-hero'>
+          <div class='hero-mini-logo'>{logo_img_tag}</div>
+          <div><span class='luxury-badge-pill'>{cat_text}</span></div>
+          <h1 class='luxury-platform-name'>{clinic_title}</h1>
+          <p class='luxury-hero-desc'>{hero_desc_txt}</p>
+      </div>
+      """,
+      unsafe_allow_html=True,
+  )
 
 # شريط المسار (Breadcrumb)
 curr_stage_name = tr("اختيار المسار", "Track Selection")
@@ -1589,7 +1586,7 @@ child_code = display_identity if (reg_info and st.session_state.admin_unlocked a
 
 active_case_lbl = tr("الملف النشط:", "Active Case:")
 st.markdown(
-    f"<div style='background:#F1F5FB; border:1px solid #DCE5F2; border-radius:12px; padding:9px 14px; font-size:12px; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between;'><span><strong>{active_case_lbl}</strong> {display_identity}</span><span>{privacy_status} • {today_str}</span></div>",
+    f"<div style='background:#F1F5FB; border:1px solid #DCE5F2; border-radius:10px; padding:7px 12px; font-size:11.5px; margin-bottom:12px; display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between;'><span><strong>{active_case_lbl}</strong> {display_identity}</span><span>{privacy_status} • {today_str}</span></div>",
     unsafe_allow_html=True,
 )
 
@@ -1623,7 +1620,7 @@ def render_nav_bar(key_suffix="top"):
     with n3:
       page_text = tr(f"{curr_idx} / {total_pages}", f"{curr_idx} of {total_pages}")
       st.markdown(
-          f"<div style='background:#F1F5FB; border:1px solid #DCE5F2; border-radius:12px; padding:10px 4px; text-align:center; font-size:12px; font-weight:800;'>{page_text}</div>",
+          f"<div style='background:#F1F5FB; border:1px solid #DCE5F2; border-radius:10px; padding:9px 4px; text-align:center; font-size:11.5px; font-weight:800;'>{page_text}</div>",
           unsafe_allow_html=True,
       )
     with n4:
@@ -1672,7 +1669,7 @@ if active == "home":
   if st.session_state.selected_track == "eval":
     eval_mods = [m for m in ALL_MODULES_META if m["stage"] == "eval" and st.session_state.cfg_enabled_modules.get(m["id"], True)]
     st.markdown(
-        f"<h4 style='color:{p_col}; font-weight:800;'>📋 {tr('خيارات مسار التقييمات الإكلينيكية:', 'Clinical Assessments Options:')}</h4>",
+        f"<div style='font-size:13.5px; color:{p_col}; font-weight:800; margin-bottom:8px;'>📋 {tr('خيارات مسار التقييمات الإكلينيكية:', 'Clinical Assessments Options:')}</div>",
         unsafe_allow_html=True,
     )
     for mod in eval_mods:
@@ -1697,7 +1694,7 @@ if active == "home":
   else:
     train_mods = [m for m in ALL_MODULES_META if m["stage"] == "train" and st.session_state.cfg_enabled_modules.get(m["id"], True)]
     st.markdown(
-        f"<h4 style='color:{p_col}; font-weight:800;'>🎯 {tr('خيارات مسار التدريب والمتابعة والأرشيف:', 'Training, Follow-up & Archive Options:')}</h4>",
+        f"<div style='font-size:13.5px; color:{p_col}; font-weight:800; margin-bottom:8px;'>🎯 {tr('خيارات مسار التدريب والمتابعة والأرشيف:', 'Training, Follow-up & Archive Options:')}</div>",
         unsafe_allow_html=True,
     )
     for mod in train_mods:
@@ -1722,7 +1719,7 @@ if active == "home":
 else:
   render_nav_bar("top")
   st.markdown(
-      f"<h3 style='color:{p_col}; font-weight:800; text-align:{align_css}; margin-top:10px;'>{curr_page_title}</h3>",
+      f"<h4 style='color:{p_col}; font-weight:800; text-align:{align_css}; margin-top:8px;'>{curr_page_title}</h4>",
       unsafe_allow_html=True,
   )
 
@@ -1945,7 +1942,7 @@ elif active == "mod_milestones":
 
   findings = get_clinical_findings()
   findings_hdr = tr("الاستنتاج الإكلينيكي وتحديد الأولويات:", "Clinical Reasoning & Priorities:")
-  st.markdown(f"<h4 style='color:{p_col}; font-weight:800;'>{findings_hdr}</h4>", unsafe_allow_html=True)
+  st.markdown(f"<div style='font-size:13.5px; color:{p_col}; font-weight:800; margin:8px 0;'>{findings_hdr}</div>", unsafe_allow_html=True)
   for f in findings:
     st.markdown(f"<div class='clinical-card'>{f}</div>", unsafe_allow_html=True)
 
@@ -2722,7 +2719,7 @@ st.markdown(
                 <span>{tr('عمان، الأردن', 'Amman, Jordan')}</span>
             </div>
         </div>
-        <div class='footer-section-title' style='font-size:13.5px; margin-top:16px;'>{acc_hdr}</div>
+        <div class='footer-section-title' style='font-size:12.5px; margin-top:14px;'>{acc_hdr}</div>
         <div class='footer-accent-bar'></div>
         <div class='accreditations-row'>
             <div class='acc-circle-badge'>
@@ -2741,9 +2738,9 @@ st.markdown(
                 <div class='acc-desc' style='color:#C4B5FD !important;'>{tr('مزود معتمد', 'Approved Provider')}</div>
             </div>
         </div>
-        <div style='border-top:1px solid rgba(255,255,255,0.12); padding-top:14px; text-align:center !important;'>
-            <div style='font-size:12px; font-weight:700; color:#F5B7A6 !important; margin-bottom:4px;'>{sup_line}</div>
-            <div style='font-size:11px; color:#94A3B8 !important;'>{rights_line}</div>
+        <div style='border-top:1px solid rgba(255,255,255,0.12); padding-top:12px; text-align:center !important;'>
+            <div style='font-size:11.5px; font-weight:700; color:#F5B7A6 !important; margin-bottom:4px;'>{sup_line}</div>
+            <div style='font-size:10.5px; color:#94A3B8 !important;'>{rights_line}</div>
         </div>
     </div>
     """,
