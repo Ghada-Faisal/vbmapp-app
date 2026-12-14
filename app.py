@@ -559,522 +559,89 @@ def archive_report(report_title, report_type, file_name, file_bytes, mime_type, 
         "mime": mime_type,
     })
 
-# 2. CSS الفاخر مع توحيد ألوان التذييل مع ألوان التصميم
+# 2. CSS الفاخر مضغوط في سطر واحد لمنع تحويله إلى Code Block في Streamlit
 p_col = st.session_state.cfg_primary_color
 a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
 hov_col = st.session_state.cfg_hover_color
 
-css_block = f"""
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<style>
+st.markdown('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">', unsafe_allow_html=True)
+
+raw_css = f"""
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
-
-@keyframes smoothSlideIn {{
-    from {{ opacity: 0; transform: translateY(6px); }}
-    to {{ opacity: 1; transform: translateY(0); }}
-}}
-
-@keyframes logoPulseRing {{
-    0%, 100% {{ box-shadow: 0 0 0 2px rgba(217, 119, 87, 0.14), 0 4px 12px rgba(15, 30, 54, 0.08); transform: scale(1); }}
-    50% {{ box-shadow: 0 0 0 5px rgba(217, 119, 87, 0.24), 0 6px 16px rgba(15, 30, 54, 0.12); transform: scale(1.03); }}
-}}
-
-@keyframes shimmerSweep {{
-    0% {{ background-position: -200% center; }}
-    100% {{ background-position: 200% center; }}
-}}
-
-html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{
-    direction: LTR !important;
-    font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
-    background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 35%, #FAF8F5 100%) !important;
-    color: {p_col} !important;
-    max-width: 100vw !important;
-    overflow-x: hidden !important;
-}}
-
-section[data-testid="stSidebar"],
-[data-testid="stSidebarCollapsedControl"],
-[data-testid="collapsedControl"],
-#MainMenu, footer, header {{
-    display: none !important;
-    position: fixed !important;
-    left: -9999px !important;
-    width: 0px !important;
-    height: 0px !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-}}
-
-.block-container {{
-    direction: {dir_css} !important;
-    text-align: {align_css} !important;
-    padding-left: 0.9rem !important;
-    padding-right: 0.9rem !important;
-    padding-top: 0.85rem !important;
-    max-width: 780px !important;
-    box-sizing: border-box !important;
-}}
-
-label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {{
-    direction: {dir_css} !important;
-    text-align: {align_css} !important;
-    font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
-    color: {p_col} !important;
-    word-wrap: break-word !important;
-}}
-
-.bi {{
-    vertical-align: -0.12em;
-    display: inline-block;
-}}
-
-[data-baseweb="select"], [data-baseweb="select"] > div, [data-baseweb="popover"],
-ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
-    direction: {dir_css} !important;
-    text-align: {align_css} !important;
-    font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
-    font-size: 12px !important;
-}}
-[data-baseweb="select"] > div {{
-    background-color: #FFFFFF !important;
-    border-radius: 10px !important;
-    border: 1px solid #E2E8F0 !important;
-}}
-
-[data-testid="stHorizontalBlock"] {{
-    direction: {dir_css} !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    gap: 8px !important;
-    align-items: center !important;
-}}
-[data-testid="stColumn"], [data-testid="column"] {{
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-}}
-
+@keyframes smoothSlideIn {{ from {{ opacity: 0; transform: translateY(6px); }} to {{ opacity: 1; transform: translateY(0); }} }}
+@keyframes logoPulseRing {{ 0%, 100% {{ box-shadow: 0 0 0 2px rgba(217, 119, 87, 0.14), 0 4px 12px rgba(15, 30, 54, 0.08); transform: scale(1); }} 50% {{ box-shadow: 0 0 0 5px rgba(217, 119, 87, 0.24), 0 6px 16px rgba(15, 30, 54, 0.12); transform: scale(1.03); }} }}
+@keyframes shimmerSweep {{ 0% {{ background-position: -200% center; }} 100% {{ background-position: 200% center; }} }}
+html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{ direction: LTR !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 35%, #FAF8F5 100%) !important; color: {p_col} !important; max-width: 100vw !important; overflow-x: hidden !important; }}
+section[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"], #MainMenu, footer, header {{ display: none !important; position: fixed !important; left: -9999px !important; width: 0px !important; height: 0px !important; opacity: 0 !important; pointer-events: none !important; }}
+.block-container {{ direction: {dir_css} !important; text-align: {align_css} !important; padding-left: 0.9rem !important; padding-right: 0.9rem !important; padding-top: 0.85rem !important; max-width: 780px !important; box-sizing: border-box !important; }}
+label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {{ direction: {dir_css} !important; text-align: {align_css} !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; color: {p_col} !important; word-wrap: break-word !important; }}
+.bi {{ vertical-align: -0.12em; display: inline-block; }}
+[data-baseweb="select"], [data-baseweb="select"] > div, [data-baseweb="popover"], ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{ direction: {dir_css} !important; text-align: {align_css} !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-size: 12px !important; }}
+[data-baseweb="select"] > div {{ background-color: #FFFFFF !important; border-radius: 10px !important; border: 1px solid #E2E8F0 !important; }}
+[data-testid="stHorizontalBlock"] {{ direction: {dir_css} !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; gap: 8px !important; align-items: center !important; }}
+[data-testid="stColumn"], [data-testid="column"] {{ min-width: 0 !important; box-sizing: border-box !important; }}
 @media (max-width: 640px) {{
-    [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) {{
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        width: 100% !important;
-        gap: 6px !important;
-    }}
-    [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) > [data-testid="stColumn"],
-    [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) > [data-testid="column"] {{
-        flex: 1 1 0px !important;
-        width: 0px !important;
-        min-width: 0px !important;
-        max-width: 100% !important;
-    }}
-    [data-testid="stHorizontalBlock"]:has(input),
-    [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) {{
-        flex-direction: column !important;
-    }}
-    [data-testid="stHorizontalBlock"]:has(input) > [data-testid="stColumn"],
-    [data-testid="stHorizontalBlock"]:has(input) > [data-testid="column"],
-    [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) > [data-testid="stColumn"],
-    [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) > [data-testid="column"] {{
-        width: 100% !important;
-        min-width: 100% !important;
-        flex: 1 1 100% !important;
-    }}
+[data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) {{ display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; width: 100% !important; gap: 6px !important; }}
+[data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) > [data-testid="column"] {{ flex: 1 1 0px !important; width: 0px !important; min-width: 0px !important; max-width: 100% !important; }}
+[data-testid="stHorizontalBlock"]:has(input), [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) {{ flex-direction: column !important; }}
+[data-testid="stHorizontalBlock"]:has(input) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has(input) > [data-testid="column"], [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) > [data-testid="column"] {{ width: 100% !important; min-width: 100% !important; flex: 1 1 100% !important; }}
 }}
-
-/* اللوغو القابل للنقر في أعلى اليسار */
-.top-logo-link {{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background-color: #FFFFFF;
-    border: 1.5px solid {a_col};
-    padding: 5px;
-    margin-right: auto;
-    margin-left: 0;
-    cursor: pointer;
-    text-decoration: none !important;
-    animation: logoPulseRing 3.8s infinite ease-in-out;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    overflow: hidden;
-}}
-.top-logo-link:hover {{
-    transform: scale(1.1) rotate(-4deg);
-}}
-.top-logo-link img {{
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    mix-blend-mode: multiply !important;
-}}
-
-/* بطاقة الهيرو الأنيقة بدون لوغو وبحجم خط صغير ومتناسق */
-.luxury-brand-hero {{
-    direction: {dir_css} !important;
-    background: linear-gradient(135deg, #FFFFFF 0%, {bg_col} 100%);
-    border: 1px solid #E5DFD6;
-    border-top: 3px solid {a_col};
-    border-radius: 16px;
-    padding: 14px 16px;
-    margin-top: 6px;
-    margin-bottom: 12px;
-    box-shadow: 0 8px 22px rgba(15, 30, 54, 0.04);
-    animation: smoothSlideIn 0.45s ease-out;
-    text-align: center !important;
-    width: 100%;
-    box-sizing: border-box;
-    transition: box-shadow 0.3s ease, transform 0.3s ease;
-}}
-.luxury-brand-hero:hover {{
-    box-shadow: 0 12px 28px rgba(15, 30, 54, 0.08);
-}}
-.luxury-badge-pill {{
-    display: inline-block;
-    background: linear-gradient(90deg, {p_col}, #25477A, {p_col});
-    background-size: 200% auto;
-    animation: shimmerSweep 6s linear infinite;
-    color: #FFFFFF !important;
-    padding: 3px 12px;
-    border-radius: 50px;
-    font-size: 10px;
-    font-weight: 700;
-    margin-bottom: 6px;
-}}
-.luxury-platform-name {{
-    font-size: clamp(14.5px, 3.6vw, 17.5px) !important;
-    font-weight: 800 !important;
-    color: {p_col} !important;
-    line-height: 1.45 !important;
-    margin: 2px 0 8px 0 !important;
-    text-align: center !important;
-}}
-.luxury-hero-desc {{
-    font-size: 11.5px !important;
-    color: #475569 !important;
-    line-height: 1.65 !important;
-    border-top: 1px dashed #E2DDD5;
-    padding-top: 8px;
-    margin: 0;
-    text-align: center !important;
-    font-weight: 500;
-}}
-
-.breadcrumb-bar {{
-    direction: {dir_css} !important;
-    font-size: 11px;
-    color: #64748B;
-    padding: 5px 4px;
-    margin-bottom: 10px;
-    border-bottom: 1px solid #EEF2F6;
-}}
-.breadcrumb-bar span {{
-    color: {p_col};
-    font-weight: 800;
-}}
-
-/* بطاقة الإشراف والتواصل المباشر والاعتمادات الموثقة بألوان الهوية الموحدة فقط */
-.footer-executive-panel {{
-    direction: {dir_css} !important;
-    background: linear-gradient(145deg, {p_col} 0%, #16294A 100%);
-    color: #FFFFFF !important;
-    border-radius: 18px;
-    padding: 18px 16px;
-    margin-top: 20px;
-    box-shadow: 0 12px 28px rgba(15, 30, 54, 0.16);
-    border-top: 3px solid {a_col};
-    animation: smoothSlideIn 0.5s ease-out;
-}}
-.footer-executive-panel div, .footer-executive-panel span, .footer-executive-panel p {{
-    color: #FFFFFF !important;
-}}
-.footer-section-title {{
-    font-size: 12.5px;
-    font-weight: 800;
-    text-align: center !important;
-    margin-bottom: 4px;
-}}
-.footer-accent-bar {{
-    width: 36px;
-    height: 2.5px;
-    background-color: {a_col};
-    border-radius: 4px;
-    margin: 0 auto 10px auto;
-}}
-.contact-grid {{
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    max-width: 330px;
-    margin: 0 auto 12px auto;
-}}
-.contact-item-row {{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 10px;
-    padding: 6px 10px;
-    font-size: 11px;
-    font-weight: 600;
-    text-decoration: none !important;
-    color: #F8FAFC !important;
-    transition: all 0.25s ease;
-}}
-.contact-item-row:hover {{
-    background: rgba(217, 119, 87, 0.16);
-    border-color: rgba(217, 119, 87, 0.45);
-    transform: translateX(-3px);
-}}
-.contact-icon-box {{
-    width: 24px;
-    height: 24px;
-    border-radius: 7px;
-    background: rgba(217, 119, 87, 0.16);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    color: #F5B7A6 !important;
-    flex-shrink: 0;
-}}
-.accreditations-row {{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 9px;
-    flex-wrap: wrap;
-    margin: 8px 0 12px 0;
-}}
-.acc-circle-badge {{
-    width: 78px;
-    height: 78px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1.5px solid rgba(217, 119, 87, 0.38);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center !important;
-    padding: 4px;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, background 0.25s ease;
-}}
-.acc-circle-badge:hover {{
-    transform: translateY(-3px) scale(1.05);
-    border-color: {a_col};
-    background: rgba(217, 119, 87, 0.12);
-}}
-.acc-stars {{
-    font-size: 7.5px;
-    letter-spacing: 1.5px;
-    margin-bottom: 1px;
-    color: #F5B7A6 !important;
-}}
-.acc-code {{
-    font-size: 11px;
-    font-weight: 800;
-    color: #FFFFFF !important;
-}}
-.acc-desc {{
-    font-size: 8px;
-    color: #CBD5E1 !important;
-    line-height: 1.2;
-}}
-
-.drawer-panel {{
-    direction: {dir_css} !important;
-    background-color: #FFFFFF;
-    border: 1px solid #E2DDD5;
-    border-top: 3px solid {a_col};
-    border-radius: 14px;
-    padding: 12px;
-    margin-top: 6px;
-    margin-bottom: 12px;
-    box-shadow: 0 12px 26px rgba(15, 30, 54, 0.08);
-    animation: smoothSlideIn 0.25s ease-out;
-}}
-
-.guide-box {{
-    direction: {dir_css} !important;
-    background-color: {bg_col};
-    border: 1px solid #E6E2DA;
-    {border_side}: 3.5px solid {a_col};
-    padding: 10px 13px;
-    border-radius: 11px;
-    margin-bottom: 12px;
-    font-size: 11.5px;
-    line-height: 1.65;
-    color: {p_col};
-    animation: smoothSlideIn 0.35s ease-out;
-}}
-
-.section-header-pill {{
-    direction: {dir_css} !important;
-    background: linear-gradient(90deg, #F1F5FB 0%, #FFFFFF 100%);
-    color: {p_col};
-    {border_side}: 3.5px solid {a_col};
-    padding: 7px 13px;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 800;
-    margin: 12px 0 8px 0;
-    border-top: 1px solid #E8EEF6;
-    border-bottom: 1px solid #E8EEF6;
-}}
-
-.track-badge-strip {{
-    direction: {dir_css} !important;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12.5px;
-    font-weight: 800;
-    color: {p_col};
-    margin-bottom: 8px;
-    padding: 6px 10px;
-    background-color: {bg_col};
-    border: 1px solid #E5DFD6;
-    border-radius: 10px;
-}}
-.track-badge-strip i {{
-    color: {a_col};
-    font-size: 15px;
-}}
-
-[data-baseweb="input"], [data-baseweb="base-input"] {{
-    background-color: #FFFFFF !important;
-    border-radius: 10px !important;
-    border: 1px solid #E2E8F0 !important;
-    direction: LTR !important;
-}}
-[data-baseweb="input"] input {{
-    text-align: {align_css} !important;
-    font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
-    font-weight: 700 !important;
-    font-size: 12px !important;
-    color: {p_col} !important;
-}}
-
-div.stButton > button {{
-    direction: {dir_css} !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    border-radius: 11px !important;
-    border: 1px solid #DCE3F0 !important;
-    background-color: #FFFFFF !important;
-    color: {p_col} !important;
-    padding: 8px 8px !important;
-    font-size: 11.5px !important;
-    font-weight: 700 !important;
-    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    box-shadow: 0 2px 6px rgba(15, 30, 54, 0.03) !important;
-    min-height: 38px !important;
-    height: auto !important;
-    white-space: normal !important;
-    word-wrap: break-word !important;
-    line-height: 1.35 !important;
-}}
-div.stButton > button:hover {{
-    border-color: {a_col} !important;
-    background-color: {hov_col} !important;
-    color: {p_col} !important;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(15, 30, 54, 0.07) !important;
-}}
-div.stButton > button:active,
-div.stButton > button:focus,
-div.stButton > button:focus:not(:active) {{
-    border-color: {a_col} !important;
-    background-color: #E6ECF8 !important;
-    color: {p_col} !important;
-    outline: none !important;
-}}
-div.stButton > button p, div.stButton > button span, div.stButton > button div {{
-    color: {p_col} !important;
-    white-space: normal !important;
-}}
-
-div.stDownloadButton > button {{
-    direction: {dir_css} !important;
-    background: linear-gradient(135deg, {a_col} 0%, #C86242 100%) !important;
-    color: #FFFFFF !important;
-    border: none !important;
-    border-radius: 11px !important;
-    font-weight: 700 !important;
-    font-size: 12px !important;
-    padding: 10px 15px !important;
-    white-space: normal !important;
-    height: auto !important;
-    box-shadow: 0 4px 12px rgba(217, 119, 87, 0.24) !important;
-    transition: all 0.22s ease !important;
-}}
-div.stDownloadButton > button:hover {{
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(217, 119, 87, 0.34) !important;
-}}
-div.stDownloadButton > button p, div.stDownloadButton > button span {{
-    color: #FFFFFF !important;
-}}
-
-[data-testid="stMetric"] {{
-    direction: {dir_css} !important;
-    background: linear-gradient(180deg, #FFFFFF 0%, {bg_col} 100%) !important;
-    border: 1px solid #E5DFD6 !important;
-    border-top: 2.5px solid {a_col} !important;
-    padding: 8px 8px !important;
-    border-radius: 11px !important;
-    box-shadow: 0 2px 8px rgba(15, 30, 54, 0.03) !important;
-    transition: transform 0.2s ease !important;
-}}
-[data-testid="stMetric"]:hover {{
-    transform: translateY(-1px);
-}}
-[data-testid="stMetricLabel"] p {{
-    font-size: 10px !important;
-    font-weight: 700 !important;
-}}
-[data-testid="stMetricValue"] {{
-    color: {p_col} !important;
-    font-weight: 800 !important;
-    font-size: 14.5px !important;
-}}
-
-.clinical-card {{
-    direction: {dir_css} !important;
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    {border_side}: 3.5px solid {a_col};
-    padding: 10px 12px;
-    border-radius: 11px;
-    margin-bottom: 8px;
-    color: {p_col};
-    font-size: 11.5px;
-    line-height: 1.6;
-    box-shadow: 0 2px 6px rgba(15, 30, 54, 0.02);
-    animation: smoothSlideIn 0.35s ease-out;
-}}
-
+.top-logo-link {{ display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background-color: #FFFFFF; border: 1.5px solid {a_col}; padding: 5px; margin-right: auto; margin-left: 0; cursor: pointer; text-decoration: none !important; animation: logoPulseRing 3.8s infinite ease-in-out; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); overflow: hidden; }}
+.top-logo-link:hover {{ transform: scale(1.1) rotate(-4deg); }}
+.top-logo-link img {{ width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply !important; }}
+.luxury-brand-hero {{ direction: {dir_css} !important; background: linear-gradient(135deg, #FFFFFF 0%, {bg_col} 100%); border: 1px solid #E5DFD6; border-top: 3px solid {a_col}; border-radius: 16px; padding: 14px 16px; margin-top: 6px; margin-bottom: 12px; box-shadow: 0 8px 22px rgba(15, 30, 54, 0.04); animation: smoothSlideIn 0.45s ease-out; text-align: center !important; width: 100%; box-sizing: border-box; transition: box-shadow 0.3s ease, transform 0.3s ease; }}
+.luxury-brand-hero:hover {{ box-shadow: 0 12px 28px rgba(15, 30, 54, 0.08); }}
+.luxury-badge-pill {{ display: inline-block; background: linear-gradient(90deg, {p_col}, #25477A, {p_col}); background-size: 200% auto; animation: shimmerSweep 6s linear infinite; color: #FFFFFF !important; padding: 3px 12px; border-radius: 50px; font-size: 10px; font-weight: 700; margin-bottom: 6px; }}
+.luxury-platform-name {{ font-size: clamp(14.5px, 3.6vw, 17.5px) !important; font-weight: 800 !important; color: {p_col} !important; line-height: 1.45 !important; margin: 2px 0 8px 0 !important; text-align: center !important; }}
+.luxury-hero-desc {{ font-size: 11.5px !important; color: #475569 !important; line-height: 1.65 !important; border-top: 1px dashed #E2DDD5; padding-top: 8px; margin: 0; text-align: center !important; font-weight: 500; }}
+.breadcrumb-bar {{ direction: {dir_css} !important; font-size: 11px; color: #64748B; padding: 5px 4px; margin-bottom: 10px; border-bottom: 1px solid #EEF2F6; }}
+.breadcrumb-bar span {{ color: {p_col}; font-weight: 800; }}
+.footer-executive-panel {{ direction: {dir_css} !important; background: linear-gradient(145deg, {p_col} 0%, #16294A 100%); color: #FFFFFF !important; border-radius: 18px; padding: 18px 16px; margin-top: 20px; box-shadow: 0 12px 28px rgba(15, 30, 54, 0.16); border-top: 3px solid {a_col}; animation: smoothSlideIn 0.5s ease-out; }}
+.footer-executive-panel div, .footer-executive-panel span, .footer-executive-panel p {{ color: #FFFFFF !important; }}
+.footer-section-title {{ font-size: 12.5px; font-weight: 800; text-align: center !important; margin-bottom: 4px; }}
+.footer-accent-bar {{ width: 36px; height: 2.5px; background-color: {a_col}; border-radius: 4px; margin: 0 auto 10px auto; }}
+.contact-grid {{ display: flex; flex-direction: column; gap: 6px; max-width: 330px; margin: 0 auto 12px auto; }}
+.contact-item-row {{ display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 6px 10px; font-size: 11px; font-weight: 600; text-decoration: none !important; color: #F8FAFC !important; transition: all 0.25s ease; }}
+.contact-item-row:hover {{ background: rgba(217, 119, 87, 0.16); border-color: rgba(217, 119, 87, 0.45); transform: translateX(-3px); }}
+.contact-icon-box {{ width: 24px; height: 24px; border-radius: 7px; background: rgba(217, 119, 87, 0.16); display: flex; align-items: center; justify-content: center; font-size: 12px; color: #F5B7A6 !important; flex-shrink: 0; }}
+.accreditations-row {{ display: flex; justify-content: center; align-items: center; gap: 9px; flex-wrap: wrap; margin: 8px 0 12px 0; }}
+.acc-circle-badge {{ width: 78px; height: 78px; border-radius: 50%; background: rgba(255, 255, 255, 0.04); border: 1.5px solid rgba(217, 119, 87, 0.38); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center !important; padding: 4px; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, background 0.25s ease; }}
+.acc-circle-badge:hover {{ transform: translateY(-3px) scale(1.05); border-color: {a_col}; background: rgba(217, 119, 87, 0.12); }}
+.acc-stars {{ font-size: 7.5px; letter-spacing: 1.5px; margin-bottom: 1px; color: #F5B7A6 !important; }}
+.acc-code {{ font-size: 11px; font-weight: 800; color: #FFFFFF !important; }}
+.acc-desc {{ font-size: 8px; color: #CBD5E1 !important; line-height: 1.2; }}
+.drawer-panel {{ direction: {dir_css} !important; background-color: #FFFFFF; border: 1px solid #E2DDD5; border-top: 3px solid {a_col}; border-radius: 14px; padding: 12px; margin-top: 6px; margin-bottom: 12px; box-shadow: 0 12px 26px rgba(15, 30, 54, 0.08); animation: smoothSlideIn 0.25s ease-out; }}
+.guide-box {{ direction: {dir_css} !important; background-color: {bg_col}; border: 1px solid #E6E2DA; {border_side}: 3.5px solid {a_col}; padding: 10px 13px; border-radius: 11px; margin-bottom: 12px; font-size: 11.5px; line-height: 1.65; color: {p_col}; animation: smoothSlideIn 0.35s ease-out; }}
+.section-header-pill {{ direction: {dir_css} !important; background: linear-gradient(90deg, #F1F5FB 0%, #FFFFFF 100%); color: {p_col}; {border_side}: 3.5px solid {a_col}; padding: 7px 13px; border-radius: 10px; font-size: 12px; font-weight: 800; margin: 12px 0 8px 0; border-top: 1px solid #E8EEF6; border-bottom: 1px solid #E8EEF6; }}
+.track-badge-strip {{ direction: {dir_css} !important; display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; color: {p_col}; margin-bottom: 8px; padding: 6px 10px; background-color: {bg_col}; border: 1px solid #E5DFD6; border-radius: 10px; }}
+.track-badge-strip i {{ color: {a_col}; font-size: 15px; }}
+[data-baseweb="input"], [data-baseweb="base-input"] {{ background-color: #FFFFFF !important; border-radius: 10px !important; border: 1px solid #E2E8F0 !important; direction: LTR !important; }}
+[data-baseweb="input"] input {{ text-align: {align_css} !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-weight: 700 !important; font-size: 12px !important; color: {p_col} !important; }}
+div.stButton > button {{ direction: {dir_css} !important; width: 100% !important; max-width: 100% !important; border-radius: 11px !important; border: 1px solid #DCE3F0 !important; background-color: #FFFFFF !important; color: {p_col} !important; padding: 8px 8px !important; font-size: 11.5px !important; font-weight: 700 !important; transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important; box-shadow: 0 2px 6px rgba(15, 30, 54, 0.03) !important; min-height: 38px !important; height: auto !important; white-space: normal !important; word-wrap: break-word !important; line-height: 1.35 !important; }}
+div.stButton > button:hover {{ border-color: {a_col} !important; background-color: {hov_col} !important; color: {p_col} !important; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(15, 30, 54, 0.07) !important; }}
+div.stButton > button:active, div.stButton > button:focus, div.stButton > button:focus:not(:active) {{ border-color: {a_col} !important; background-color: #E6ECF8 !important; color: {p_col} !important; outline: none !important; }}
+div.stButton > button p, div.stButton > button span, div.stButton > button div {{ color: {p_col} !important; white-space: normal !important; }}
+div.stDownloadButton > button {{ direction: {dir_css} !important; background: linear-gradient(135deg, {a_col} 0%, #C86242 100%) !important; color: #FFFFFF !important; border: none !important; border-radius: 11px !important; font-weight: 700 !important; font-size: 12px !important; padding: 10px 15px !important; white-space: normal !important; height: auto !important; box-shadow: 0 4px 12px rgba(217, 119, 87, 0.24) !important; transition: all 0.22s ease !important; }}
+div.stDownloadButton > button:hover {{ transform: translateY(-2px); box-shadow: 0 8px 18px rgba(217, 119, 87, 0.34) !important; }}
+div.stDownloadButton > button p, div.stDownloadButton > button span {{ color: #FFFFFF !important; }}
+[data-testid="stMetric"] {{ direction: {dir_css} !important; background: linear-gradient(180deg, #FFFFFF 0%, {bg_col} 100%) !important; border: 1px solid #E5DFD6 !important; border-top: 2.5px solid {a_col} !important; padding: 8px 8px !important; border-radius: 11px !important; box-shadow: 0 2px 8px rgba(15, 30, 54, 0.03) !important; transition: transform 0.2s ease !important; }}
+[data-testid="stMetric"]:hover {{ transform: translateY(-1px); }}
+[data-testid="stMetricLabel"] p {{ font-size: 10px !important; font-weight: 700 !important; }}
+[data-testid="stMetricValue"] {{ color: {p_col} !important; font-weight: 800 !important; font-size: 14.5px !important; }}
+.clinical-card {{ direction: {dir_css} !important; background: #FFFFFF; border: 1px solid #E2E8F0; {border_side}: 3.5px solid {a_col}; padding: 10px 12px; border-radius: 11px; margin-bottom: 8px; color: {p_col}; font-size: 11.5px; line-height: 1.6; box-shadow: 0 2px 6px rgba(15, 30, 54, 0.02); animation: smoothSlideIn 0.35s ease-out; }}
 .lvl-header-1 {{ background-color: #FCECE8; color: #8A3A24; border: 1px solid #F5C6B8; padding: 6px; border-radius: 8px; font-weight: 800; font-size: 11.5px; text-align: center; margin: 6px 0; }}
 .lvl-header-2 {{ background-color: #EEF1F8; color: #0F1E36; border: 1px solid #CFD8EB; padding: 6px; border-radius: 8px; font-weight: 800; font-size: 11.5px; text-align: center; margin: 6px 0; }}
 .lvl-header-3 {{ background-color: #E6F0EC; color: #1D4A3A; border: 1px solid #C2DDD3; padding: 6px; border-radius: 8px; font-weight: 800; font-size: 11.5px; text-align: center; margin: 6px 0; }}
-
 [data-baseweb="tab-list"] {{ direction: {dir_css} !important; gap: 5px; border-bottom: 1px solid #E2E8F0 !important; flex-wrap: wrap !important; }}
 button[data-baseweb="tab"] {{ font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-weight: 700 !important; font-size: 11px !important; color: #64748B !important; }}
 button[data-baseweb="tab"][aria-selected="true"] {{ color: {p_col} !important; }}
 [data-baseweb="tab-highlight"] {{ background-color: {a_col} !important; height: 2.5px !important; }}
-
 [data-testid="stTable"] {{ direction: {dir_css} !important; background-color: #FFFFFF !important; border-radius: 11px; border: 1px solid #E2E8F0 !important; overflow-x: auto !important; }}
 th, td {{ text-align: {align_css} !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-size: 11.5px !important; }}
-</style>
 """
-st.markdown(css_block, unsafe_allow_html=True)
+clean_css = "".join(line.strip() for line in raw_css.splitlines() if line.strip())
+st.markdown(f"<style>{clean_css}</style>", unsafe_allow_html=True)
 
 # الحسابات السريرية المشتركة
 def calc_dev_age(total_pts):
@@ -1567,13 +1134,7 @@ active = st.session_state.selected_tool
 # بطاقة الهيرو الأنيقة بدون لوغو وبحجم عنوان صغير ومتناسق
 if active == "home":
   st.markdown(
-      f"""
-      <div class='luxury-brand-hero'>
-          <div><span class='luxury-badge-pill'>{cat_text}</span></div>
-          <h1 class='luxury-platform-name'>{clinic_title}</h1>
-          <p class='luxury-hero-desc'>{hero_desc_txt}</p>
-      </div>
-      """,
+      f"<div class='luxury-brand-hero'><div><span class='luxury-badge-pill'>{cat_text}</span></div><h1 class='luxury-platform-name'>{clinic_title}</h1><p class='luxury-hero-desc'>{hero_desc_txt}</p></div>",
       unsafe_allow_html=True,
   )
 
@@ -2755,49 +2316,47 @@ rights_line = tr(
     "All Rights Reserved - Ghada Faisal Abughalieh © 2025",
 )
 
-st.markdown(
-    f"""
-    <div class='footer-executive-panel'>
-        <div class='footer-section-title'>{contact_hdr}</div>
-        <div class='footer-accent-bar'></div>
-        <div class='contact-grid'>
-            <a class='contact-item-row' href='mailto:ghada198718@gmail.com'>
-                <div class='contact-icon-box'><i class='bi bi-envelope'></i></div>
-                <span dir='ltr'>ghada198718@gmail.com</span>
-            </a>
-            <a class='contact-item-row' href='https://wa.me/962797987784' target='_blank'>
-                <div class='contact-icon-box'><i class='bi bi-whatsapp'></i></div>
-                <span>{tr('واتساب:', 'WhatsApp:')} <span dir='ltr'>+962 797987784</span></span>
-            </a>
-            <div class='contact-item-row'>
-                <div class='contact-icon-box'><i class='bi bi-geo-alt'></i></div>
-                <span>{tr('عمان، الأردن', 'Amman, Jordan')}</span>
-            </div>
-        </div>
-        <div class='footer-section-title' style='font-size:12px; margin-top:12px;'>{acc_hdr}</div>
-        <div class='footer-accent-bar'></div>
-        <div class='accreditations-row'>
-            <div class='acc-circle-badge'>
-                <div class='acc-stars'>★ ★ ★</div>
-                <div class='acc-code'>ACP</div>
-                <div class='acc-desc'>{tr('محتوى IBA معتمد', 'Approved IBA Content')}</div>
-            </div>
-            <div class='acc-circle-badge'>
-                <div class='acc-stars'>★ ★ ★</div>
-                <div class='acc-code'>ACP</div>
-                <div class='acc-desc'>{tr('محتوى IBT معتمد', 'Approved IBT Content')}</div>
-            </div>
-            <div class='acc-circle-badge'>
-                <div class='acc-stars'>★ ★ ★</div>
-                <div class='acc-code'>CEU</div>
-                <div class='acc-desc'>{tr('مزود معتمد', 'Approved Provider')}</div>
-            </div>
-        </div>
-        <div style='border-top:1px solid rgba(255,255,255,0.12); padding-top:10px; text-align:center !important;'>
-            <div style='font-size:11px; font-weight:700; color:#F5B7A6 !important; margin-bottom:3px;'>{sup_line}</div>
-            <div style='font-size:10px; color:#94A3B8 !important;'>{rights_line}</div>
-        </div>
-    </div>
-    """,
-    unsafe_allow_html=True,
+footer_html = (
+    f"<div class='footer-executive-panel'>"
+    f"<div class='footer-section-title'>{contact_hdr}</div>"
+    f"<div class='footer-accent-bar'></div>"
+    f"<div class='contact-grid'>"
+    f"<a class='contact-item-row' href='mailto:ghada198718@gmail.com'>"
+    f"<div class='contact-icon-box'><i class='bi bi-envelope'></i></div>"
+    f"<span dir='ltr'>ghada198718@gmail.com</span>"
+    f"</a>"
+    f"<a class='contact-item-row' href='https://wa.me/962797987784' target='_blank'>"
+    f"<div class='contact-icon-box'><i class='bi bi-whatsapp'></i></div>"
+    f"<span>{tr('واتساب:', 'WhatsApp:')} <span dir='ltr'>+962 797987784</span></span>"
+    f"</a>"
+    f"<div class='contact-item-row'>"
+    f"<div class='contact-icon-box'><i class='bi bi-geo-alt'></i></div>"
+    f"<span>{tr('عمان، الأردن', 'Amman, Jordan')}</span>"
+    f"</div>"
+    f"</div>"
+    f"<div class='footer-section-title' style='font-size:12px; margin-top:12px;'>{acc_hdr}</div>"
+    f"<div class='footer-accent-bar'></div>"
+    f"<div class='accreditations-row'>"
+    f"<div class='acc-circle-badge'>"
+    f"<div class='acc-stars'>★ ★ ★</div>"
+    f"<div class='acc-code'>ACP</div>"
+    f"<div class='acc-desc'>{tr('محتوى IBA معتمد', 'Approved IBA Content')}</div>"
+    f"</div>"
+    f"<div class='acc-circle-badge'>"
+    f"<div class='acc-stars'>★ ★ ★</div>"
+    f"<div class='acc-code'>ACP</div>"
+    f"<div class='acc-desc'>{tr('محتوى IBT معتمد', 'Approved IBT Content')}</div>"
+    f"</div>"
+    f"<div class='acc-circle-badge'>"
+    f"<div class='acc-stars'>★ ★ ★</div>"
+    f"<div class='acc-code'>CEU</div>"
+    f"<div class='acc-desc'>{tr('مزود معتمد', 'Approved Provider')}</div>"
+    f"</div>"
+    f"</div>"
+    f"<div style='border-top:1px solid rgba(255,255,255,0.12); padding-top:10px; text-align:center !important;'>"
+    f"<div style='font-size:11px; font-weight:700; color:#F5B7A6 !important; margin-bottom:3px;'>{sup_line}</div>"
+    f"<div style='font-size:10px; color:#94A3B8 !important;'>{rights_line}</div>"
+    f"</div>"
+    f"</div>"
 )
+st.markdown(footer_html, unsafe_allow_html=True)
