@@ -90,6 +90,7 @@ ALL_MODULES_META = [
     {
         "id": "mod_milestones",
         "stage": "eval",
+        "bi": "bi-bar-chart-steps",
         "stage_ar": "قسم التقييمات الإكلينيكية",
         "stage_en": "Clinical Assessments",
         "title_ar": "1. تقييم المعالم النمائية (170 معلماً)",
@@ -102,6 +103,7 @@ ALL_MODULES_META = [
         "stage": "eval",
         "stage_ar": "قسم التقييمات الإكلينيكية",
         "stage_en": "Clinical Assessments",
+        "bi": "bi-shield-exclamation",
         "title_ar": "2. تقييم عوائق التعلم (24 عائقاً)",
         "title_en": "2. Barriers Assessment (24)",
         "sub_ar": "تحديد أولويات التدخل السلوكي (BIP) + تقرير بالرسم البياني",
@@ -112,6 +114,7 @@ ALL_MODULES_META = [
         "stage": "eval",
         "stage_ar": "قسم التقييمات الإكلينيكية",
         "stage_en": "Clinical Assessments",
+        "bi": "bi-signpost-split",
         "title_ar": "3. تقييم الجاهزية الانتقالية (18 محوراً)",
         "title_en": "3. Transition Assessment (18)",
         "sub_ar": "تحديد التنسيب التعليمي (LRE) + تقرير بالرسم البياني",
@@ -122,6 +125,7 @@ ALL_MODULES_META = [
         "stage": "eval",
         "stage_ar": "قسم التقييمات الإكلينيكية",
         "stage_en": "Clinical Assessments",
+        "bi": "bi-sliders2",
         "title_ar": "4. تقييم المعززات (SPA) + الرسم البياني",
         "title_en": "4. Stimulus Preference Assessment (SPA)",
         "sub_ar": "المفرد، المزدوج، المتعدد، السلوك الحر + تقرير مصوّر",
@@ -132,6 +136,7 @@ ALL_MODULES_META = [
         "stage": "train",
         "stage_ar": "قسم التدريب والملحقات",
         "stage_en": "Training & Follow-up",
+        "bi": "bi-journal-check",
         "title_ar": "1. خطة البرامج التدريبية (ITP)",
         "title_en": "1. Individualized Treatment Plan (ITP)",
         "sub_ar": "ترتيب الأولويات وبناء البرامج + وثيقة الخطة",
@@ -142,6 +147,7 @@ ALL_MODULES_META = [
         "stage": "train",
         "stage_ar": "قسم التدريب والملحقات",
         "stage_en": "Training & Follow-up",
+        "bi": "bi-ui-checks-grid",
         "title_ar": "2. التدريب (DTT / DTI) وتصحيح الأخطاء",
         "title_en": "2. DTT / DTI & Error Correction",
         "sub_ar": "المساعدات، الاقتران، المراحل + ورقة 10 محاولات",
@@ -152,6 +158,7 @@ ALL_MODULES_META = [
         "stage": "train",
         "stage_ar": "قسم التدريب والملحقات",
         "stage_en": "Training & Follow-up",
+        "bi": "bi-graph-up-arrow",
         "title_ar": "3. ملحقات التدريب الرسمية (1 – 5)",
         "title_en": "3. Training Appendages (1 – 5)",
         "sub_ar": "التتبع، الرسم التراكمي، الفحص Y/N، المتقن + التقرير",
@@ -162,6 +169,7 @@ ALL_MODULES_META = [
         "stage": "train",
         "stage_ar": "قسم التدريب والملحقات",
         "stage_en": "Training & Follow-up",
+        "bi": "bi-bar-chart-line",
         "title_ar": "4. المقارنة القبلية والبعدية",
         "title_en": "4. Pre / Post Assessment Comparison",
         "sub_ar": "قياس الأثر النمائي + تقرير المقارنة المصوّر",
@@ -172,6 +180,7 @@ ALL_MODULES_META = [
         "stage": "train",
         "stage_ar": "قسم التدريب والملحقات",
         "stage_en": "Training & Follow-up",
+        "bi": "bi-folder2-open",
         "title_ar": "5. تقرير الأسرة، التقرير الشامل والأرشيف",
         "title_en": "5. Family Report, Master Report & Archive",
         "sub_ar": "التقرير النهائي المجمّع بالرسوم، الأرشيف، وملف Excel",
@@ -550,13 +559,14 @@ def archive_report(report_title, report_type, file_name, file_bytes, mime_type, 
         "mime": mime_type,
     })
 
-# 2. CSS الفاخر بخطوط مصغّرة وتأثيرات حركية جذابة
+# 2. CSS الفاخر مع توحيد ألوان التذييل مع ألوان التصميم
 p_col = st.session_state.cfg_primary_color
 a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
 hov_col = st.session_state.cfg_hover_color
 
 css_block = f"""
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
@@ -613,6 +623,11 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {{
     font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
     color: {p_col} !important;
     word-wrap: break-word !important;
+}}
+
+.bi {{
+    vertical-align: -0.12em;
+    display: inline-block;
 }}
 
 [data-baseweb="select"], [data-baseweb="select"] > div, [data-baseweb="popover"],
@@ -763,15 +778,15 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     font-weight: 800;
 }}
 
-/* بطاقة الإشراف والتواصل المباشر والاعتمادات الموثقة في آخر الصفحة */
+/* بطاقة الإشراف والتواصل المباشر والاعتمادات الموثقة بألوان الهوية الموحدة فقط */
 .footer-executive-panel {{
     direction: {dir_css} !important;
-    background: linear-gradient(145deg, #0B1324 0%, {p_col} 100%);
+    background: linear-gradient(145deg, {p_col} 0%, #16294A 100%);
     color: #FFFFFF !important;
     border-radius: 18px;
     padding: 18px 16px;
     margin-top: 20px;
-    box-shadow: 0 12px 28px rgba(11, 19, 36, 0.18);
+    box-shadow: 0 12px 28px rgba(15, 30, 54, 0.16);
     border-top: 3px solid {a_col};
     animation: smoothSlideIn 0.5s ease-out;
 }}
@@ -785,9 +800,9 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     margin-bottom: 4px;
 }}
 .footer-accent-bar {{
-    width: 34px;
-    height: 2px;
-    background: linear-gradient(90deg, #7C3AED, {a_col});
+    width: 36px;
+    height: 2.5px;
+    background-color: {a_col};
     border-radius: 4px;
     margin: 0 auto 10px auto;
 }}
@@ -802,7 +817,7 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     display: flex;
     align-items: center;
     gap: 8px;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 10px;
     padding: 6px 10px;
@@ -813,20 +828,20 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     transition: all 0.25s ease;
 }}
 .contact-item-row:hover {{
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(217, 119, 87, 0.16);
+    border-color: rgba(217, 119, 87, 0.45);
     transform: translateX(-3px);
 }}
 .contact-icon-box {{
     width: 24px;
     height: 24px;
     border-radius: 7px;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(217, 119, 87, 0.16);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 11px;
-    color: {a_col} !important;
-    font-weight: 800;
+    font-size: 12px;
+    color: #F5B7A6 !important;
     flex-shrink: 0;
 }}
 .accreditations-row {{
@@ -838,35 +853,38 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     margin: 8px 0 12px 0;
 }}
 .acc-circle-badge {{
-    width: 76px;
-    height: 76px;
+    width: 78px;
+    height: 78px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.04);
-    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    border: 1.5px solid rgba(217, 119, 87, 0.38);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center !important;
     padding: 4px;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, background 0.25s ease;
 }}
 .acc-circle-badge:hover {{
     transform: translateY(-3px) scale(1.05);
-    border-color: rgba(255, 255, 255, 0.4);
+    border-color: {a_col};
+    background: rgba(217, 119, 87, 0.12);
 }}
 .acc-stars {{
     font-size: 7.5px;
     letter-spacing: 1.5px;
     margin-bottom: 1px;
+    color: #F5B7A6 !important;
 }}
 .acc-code {{
     font-size: 11px;
     font-weight: 800;
+    color: #FFFFFF !important;
 }}
 .acc-desc {{
     font-size: 8px;
-    opacity: 0.88;
+    color: #CBD5E1 !important;
     line-height: 1.2;
 }}
 
@@ -909,6 +927,25 @@ ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{
     margin: 12px 0 8px 0;
     border-top: 1px solid #E8EEF6;
     border-bottom: 1px solid #E8EEF6;
+}}
+
+.track-badge-strip {{
+    direction: {dir_css} !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: {p_col};
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    background-color: {bg_col};
+    border: 1px solid #E5DFD6;
+    border-radius: 10px;
+}}
+.track-badge-strip i {{
+    color: {a_col};
+    font-size: 15px;
 }}
 
 [data-baseweb="input"], [data-baseweb="base-input"] {{
@@ -1472,7 +1509,7 @@ def build_master_comprehensive_report(c_identity):
 # =========================================================
 # 3. الشريط العلوي الموحد: القائمة الرئيسية واللغة يميناً + اللوغو التفاعلي يساراً
 # =========================================================
-logo_img_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle Logo">' if logo_b64 else '<span style="font-size:14px; font-weight:800;">بازل</span>'
+logo_img_tag = f'<img src="data:image/png;base64,{logo_b64}" alt="Puzzle Logo">' if logo_b64 else '<i class="bi bi-puzzle" style="font-size:18px; color:#0F1E36;"></i>'
 cat_text = tr("تحليل السلوك التطبيقي • التقييم والتدخل الإكلينيكي", "Applied Behavior Analysis • Clinical Assessment & Intervention")
 clinic_title = tr(st.session_state.cfg_clinic_name_ar, st.session_state.cfg_clinic_name_en)
 hero_desc_txt = tr(st.session_state.cfg_hero_desc_ar, st.session_state.cfg_hero_desc_en)
@@ -1494,14 +1531,17 @@ with bar_c3:
       unsafe_allow_html=True,
   )
 
-# القائمة الرئيسية المنبثقة برموز هندسية بلون التصميم
+# القائمة الرئيسية المنبثقة برموز Bootstrap أحادية اللون
 if st.session_state.menu_drawer_open:
   st.markdown("<div class='drawer-panel'>", unsafe_allow_html=True)
   if st.button(tr("⌂ الصفحة الرئيسية واختيار المسار", "⌂ Home & Track Selection"), key="drw_home"):
     st.session_state.selected_tool = "home"
     st.session_state.menu_drawer_open = False
     st.rerun()
-  st.markdown(f"<div style='font-weight:800; font-size:12px; color:{p_col}; margin:8px 0 4px 0;'>◈ {tr('خيارات قسم التقييمات:', 'Assessments Track:')}</div>", unsafe_allow_html=True)
+  st.markdown(
+      f"<div class='track-badge-strip'><i class='bi bi-clipboard2-pulse'></i><span>{tr('خيارات قسم التقييمات الإكلينيكية:', 'Clinical Assessments Track:')}</span></div>",
+      unsafe_allow_html=True,
+  )
   for m in [mod for mod in ALL_MODULES_META if mod["stage"] == "eval" and st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
     m_title = m["title_ar"] if is_ar else m["title_en"]
     if st.button(f"◈ {m_title}", key=f"drw_{m['id']}"):
@@ -1509,7 +1549,10 @@ if st.session_state.menu_drawer_open:
       st.session_state.selected_tool = m["id"]
       st.session_state.menu_drawer_open = False
       st.rerun()
-  st.markdown(f"<div style='font-weight:800; font-size:12px; color:{p_col}; margin:8px 0 4px 0;'>❖ {tr('خيارات قسم التدريب:', 'Training Track:')}</div>", unsafe_allow_html=True)
+  st.markdown(
+      f"<div class='track-badge-strip' style='margin-top:10px;'><i class='bi bi-bullseye'></i><span>{tr('خيارات قسم التدريب والمتابعة:', 'Training & Follow-up Track:')}</span></div>",
+      unsafe_allow_html=True,
+  )
   for m in [mod for mod in ALL_MODULES_META if mod["stage"] == "train" and st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
     m_title = m["title_ar"] if is_ar else m["title_en"]
     if st.button(f"❖ {m_title}", key=f"drw_{m['id']}"):
@@ -1547,7 +1590,7 @@ if active == "admin":
 
 home_word = tr("الرئيسية", "Home")
 st.markdown(
-    f"<div class='breadcrumb-bar'>{home_word} &nbsp;›&nbsp; {curr_stage_name} &nbsp;›&nbsp; <span>{curr_page_title}</span></div>",
+    f"<div class='breadcrumb-bar'><i class='bi bi-house-door'></i> {home_word} &nbsp;›&nbsp; {curr_stage_name} &nbsp;›&nbsp; <span>{curr_page_title}</span></div>",
     unsafe_allow_html=True,
 )
 
@@ -1585,19 +1628,19 @@ if reg_info:
   st.session_state.child_code = reg_info["initials"]
   if st.session_state.admin_unlocked:
     display_identity = f"{reg_info['full_name']} ({case_id})"
-    privacy_status = tr("◈ وضع المشرفة نشط", "◈ Supervisor Mode")
+    privacy_status = tr("وضع المشرفة نشط", "Supervisor Mode")
   else:
     display_identity = f"[{case_id}] • {reg_info['initials']}"
-    privacy_status = tr("◈ خصوصية محمية", "◈ Shield Active")
+    privacy_status = tr("خصوصية محمية", "Shield Active")
 else:
   display_identity = f"[{case_id}] • {st.session_state.child_code}"
-  privacy_status = tr("◈ خصوصية محمية", "◈ Shield Active")
+  privacy_status = tr("خصوصية محمية", "Shield Active")
 
 child_code = display_identity if (reg_info and st.session_state.admin_unlocked and st.session_state.reveal_real_name_in_reports) else f"{st.session_state.child_code} ({case_id})"
 
 active_case_lbl = tr("الملف النشط:", "Active Case:")
 st.markdown(
-    f"<div style='background:#F1F5FB; border:1px solid #DCE5F2; border-radius:10px; padding:7px 12px; font-size:11.5px; margin-bottom:12px; display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between;'><span><strong>{active_case_lbl}</strong> {display_identity}</span><span>{privacy_status} • {today_str}</span></div>",
+    f"<div style='background:#F1F5FB; border:1px solid #DCE5F2; border-radius:10px; padding:7px 12px; font-size:11.5px; margin-bottom:12px; display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between;'><span><i class='bi bi-person-badge' style='color:{a_col};'></i> <strong>{active_case_lbl}</strong> {display_identity}</span><span><i class='bi bi-shield-lock' style='color:{p_col};'></i> {privacy_status} • {today_str}</span></div>",
     unsafe_allow_html=True,
 )
 
@@ -1647,7 +1690,7 @@ def render_nav_bar(key_suffix="top"):
       st.rerun()
 
 # =========================================================
-# الصفحة الرئيسية: رموز هندسية بلون التصميم وفصل مسار التقييمات عن التدريب
+# الصفحة الرئيسية: رموز Bootstrap أحادية اللون وفصل مسار التقييمات عن التدريب
 # =========================================================
 if active == "home":
   m_top1, m_top2 = st.columns(2)
@@ -1659,7 +1702,7 @@ if active == "home":
   m_top4.metric(tr("المراحل المنجزة", "Completed Stages"), f"{len(st.session_state.completed_stages)} / 9")
 
   st.markdown(
-      f"<div class='section-header-pill'>{tr('اختر المسار الإكلينيكي للبدء:', 'Select Clinical Track to Proceed:')}</div>",
+      f"<div class='section-header-pill'><i class='bi bi-diagram-3' style='color:{a_col};'></i> {tr('اختر المسار الإكلينيكي للبدء:', 'Select Clinical Track to Proceed:')}</div>",
       unsafe_allow_html=True,
   )
 
@@ -1680,7 +1723,7 @@ if active == "home":
   if st.session_state.selected_track == "eval":
     eval_mods = [m for m in ALL_MODULES_META if m["stage"] == "eval" and st.session_state.cfg_enabled_modules.get(m["id"], True)]
     st.markdown(
-        f"<div style='font-size:13px; color:{p_col}; font-weight:800; margin-bottom:8px;'>◈ {tr('خيارات مسار التقييمات الإكلينيكية:', 'Clinical Assessments Options:')}</div>",
+        f"<div class='track-badge-strip'><i class='bi bi-clipboard2-pulse'></i><span>{tr('خيارات مسار التقييمات الإكلينيكية:', 'Clinical Assessments Options:')}</span></div>",
         unsafe_allow_html=True,
     )
     for mod in eval_mods:
@@ -1705,7 +1748,7 @@ if active == "home":
   else:
     train_mods = [m for m in ALL_MODULES_META if m["stage"] == "train" and st.session_state.cfg_enabled_modules.get(m["id"], True)]
     st.markdown(
-        f"<div style='font-size:13px; color:{p_col}; font-weight:800; margin-bottom:8px;'>❖ {tr('خيارات مسار التدريب والمتابعة والأرشيف:', 'Training, Follow-up & Archive Options:')}</div>",
+        f"<div class='track-badge-strip'><i class='bi bi-bullseye'></i><span>{tr('خيارات مسار التدريب والمتابعة والأرشيف:', 'Training, Follow-up & Archive Options:')}</span></div>",
         unsafe_allow_html=True,
     )
     for mod in train_mods:
@@ -1729,8 +1772,9 @@ if active == "home":
 
 else:
   render_nav_bar("top")
+  active_bi = next((m["bi"] for m in ALL_MODULES_META if m["id"] == active), "bi-sliders")
   st.markdown(
-      f"<div style='font-size:15px; color:{p_col}; font-weight:800; text-align:{align_css}; margin:8px 0;'>{curr_page_title}</div>",
+      f"<div class='track-badge-strip' style='margin-top:8px;'><i class='bi {active_bi}'></i><span>{curr_page_title}</span></div>",
       unsafe_allow_html=True,
   )
 
@@ -1774,7 +1818,7 @@ if active == "admin" and st.session_state.admin_unlocked:
     ]
     st.table(pd.DataFrame(reg_rows))
 
-    with st.expander(tr("➕ تسجيل كود طالب جديد في السجل السري", "➕ Register New Student in Confidential Registry"), expanded=True):
+    with st.expander(tr("+ تسجيل كود طالب جديد في السجل السري", "+ Register New Student in Confidential Registry"), expanded=True):
       r_c1, r_c2 = st.columns(2)
       new_code = r_c1.text_input(tr("كود الطالب (مثال: PZ-4182):", "Case ID (e.g., PZ-4182):"), value="PZ-4182")
       new_fullname = r_c2.text_input(tr("الاسم الحقيقي الكامل للطالب:", "Full Student Name:"))
@@ -2374,7 +2418,7 @@ elif active == "mod_appendages":
     st.table(df_m1)
 
   with app_t2:
-    with st.expander(tr("➕ إضافة هدف جديد إلى ورقة تتبع المهارات", "➕ Add New Target to Skill Tracking"), expanded=False):
+    with st.expander(tr("+ إضافة هدف جديد إلى ورقة تتبع المهارات", "+ Add New Target to Skill Tracking"), expanded=False):
       new_dom = st.selectbox(tr("المجال:", "Domain:"), [DOMAIN_NAMES[k]["ar" if is_ar else "en"] for k in DOMAIN_NAMES], key="trk_dom")
       new_sd = st.text_input(tr("الهدف / المثير (SD):", "Target / SD:"))
       new_intro = st.text_input(tr("تاريخ التقديم:", "Date Introduced:"), value=today_str)
@@ -2397,7 +2441,7 @@ elif active == "mod_appendages":
     st.table(df_m2)
 
   with app_t3:
-    with st.expander(tr("➕ تسجيل نقطة في الرسم التراكمي", "➕ Add Cumulative Data Point"), expanded=False):
+    with st.expander(tr("+ تسجيل نقطة في الرسم التراكمي", "+ Add Cumulative Data Point"), expanded=False):
       wk_lbl = st.text_input(tr("الأسبوع:", "Week:"), value=f"W{len(st.session_state.cumulative_history) + 1}")
       case_type = st.selectbox(tr("حالة الأسبوع:", "Week Status:"), ["اعتيادي / Regular", "ثبات / Plateau", "حضور جزئي / Partial Attendance", "غياب أسبوع كامل / Data Path Break", "انقطاع طويل > شهر / Phase Change Line"])
       last_valid = next((r["المهارات المتقنة التراكمية"] for r in reversed(st.session_state.cumulative_history) if r["المهارات المتقنة التراكمية"] is not None), 0)
@@ -2698,7 +2742,7 @@ if active != "home":
   render_nav_bar("bottom")
 
 # =========================================================
-# 6. التذييل التنفيذي الفاخر: تواصل مباشر + الاعتمادات الموثقة + الإشراف
+# 6. التذييل التنفيذي الموحد الألوان (متناغم تماماً مع لوحة التصميم)
 # =========================================================
 contact_hdr = tr("تواصل مباشر", "Direct Contact")
 acc_hdr = tr("الاعتمادات الموثقة", "Verified Accreditations")
@@ -2718,15 +2762,15 @@ st.markdown(
         <div class='footer-accent-bar'></div>
         <div class='contact-grid'>
             <a class='contact-item-row' href='mailto:ghada198718@gmail.com'>
-                <div class='contact-icon-box'>@</div>
+                <div class='contact-icon-box'><i class='bi bi-envelope'></i></div>
                 <span dir='ltr'>ghada198718@gmail.com</span>
             </a>
             <a class='contact-item-row' href='https://wa.me/962797987784' target='_blank'>
-                <div class='contact-icon-box'>◈</div>
+                <div class='contact-icon-box'><i class='bi bi-whatsapp'></i></div>
                 <span>{tr('واتساب:', 'WhatsApp:')} <span dir='ltr'>+962 797987784</span></span>
             </a>
             <div class='contact-item-row'>
-                <div class='contact-icon-box'>⌖</div>
+                <div class='contact-icon-box'><i class='bi bi-geo-alt'></i></div>
                 <span>{tr('عمان، الأردن', 'Amman, Jordan')}</span>
             </div>
         </div>
@@ -2734,19 +2778,19 @@ st.markdown(
         <div class='footer-accent-bar'></div>
         <div class='accreditations-row'>
             <div class='acc-circle-badge'>
-                <div class='acc-stars' style='color:#34D399 !important;'>★ ★ ★</div>
-                <div class='acc-code' style='color:#34D399 !important;'>ACP</div>
-                <div class='acc-desc' style='color:#6EE7B7 !important;'>{tr('محتوى IBA معتمد', 'Approved IBA Content')}</div>
+                <div class='acc-stars'>★ ★ ★</div>
+                <div class='acc-code'>ACP</div>
+                <div class='acc-desc'>{tr('محتوى IBA معتمد', 'Approved IBA Content')}</div>
             </div>
             <div class='acc-circle-badge'>
-                <div class='acc-stars' style='color:#F87171 !important;'>★ ★ ★</div>
-                <div class='acc-code' style='color:#F87171 !important;'>ACP</div>
-                <div class='acc-desc' style='color:#FCA5A5 !important;'>{tr('محتوى IBT معتمد', 'Approved IBT Content')}</div>
+                <div class='acc-stars'>★ ★ ★</div>
+                <div class='acc-code'>ACP</div>
+                <div class='acc-desc'>{tr('محتوى IBT معتمد', 'Approved IBT Content')}</div>
             </div>
             <div class='acc-circle-badge'>
-                <div class='acc-stars' style='color:#A78BFA !important;'>★ ★ ★</div>
-                <div class='acc-code' style='color:#A78BFA !important;'>CEU</div>
-                <div class='acc-desc' style='color:#C4B5FD !important;'>{tr('مزود معتمد', 'Approved Provider')}</div>
+                <div class='acc-stars'>★ ★ ★</div>
+                <div class='acc-code'>CEU</div>
+                <div class='acc-desc'>{tr('مزود معتمد', 'Approved Provider')}</div>
             </div>
         </div>
         <div style='border-top:1px solid rgba(255,255,255,0.12); padding-top:10px; text-align:center !important;'>
