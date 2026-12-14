@@ -559,13 +559,15 @@ def archive_report(report_title, report_type, file_name, file_bytes, mime_type, 
         "mime": mime_type,
     })
 
-# 2. CSS الفاخر مضغوط لمنع تحويله إلى Code Block + تأثير هوفر متميز للقائمة الرئيسية واللغة
+# 2. CSS الفاخر مع دمج زر فتح المسار داخل البطاقة وأيقونات Bootstrap دون علامات تنقيط
 p_col = st.session_state.cfg_primary_color
 a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
 hov_col = st.session_state.cfg_hover_color
 
 st.markdown('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">', unsafe_allow_html=True)
+
+action_arrow_code = "\\F12E" if is_ar else "\\F138"  # bi-arrow-left-circle / bi-arrow-right-circle
 
 raw_css = f"""
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
@@ -617,14 +619,16 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {{ 
 .section-header-pill {{ direction: {dir_css} !important; background: linear-gradient(90deg, #F1F5FB 0%, #FFFFFF 100%); color: {p_col}; {border_side}: 3.5px solid {a_col}; padding: 7px 13px; border-radius: 10px; font-size: 12px; font-weight: 800; margin: 12px 0 8px 0; border-top: 1px solid #E8EEF6; border-bottom: 1px solid #E8EEF6; }}
 .track-badge-strip {{ direction: {dir_css} !important; display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; color: {p_col}; margin-bottom: 8px; padding: 6px 10px; background-color: {bg_col}; border: 1px solid #E5DFD6; border-radius: 10px; }}
 .track-badge-strip i {{ color: {a_col}; font-size: 15px; }}
-.track-cards-grid {{ direction: {dir_css} !important; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }}
-.track-visual-card {{ background: #FFFFFF; border: 1px solid #DCE3F0; border-radius: 12px; padding: 10px; text-align: center !important; transition: all 0.2s ease; }}
-.track-visual-card.active {{ border: 1.5px solid {a_col}; background: linear-gradient(180deg, #FFFFFF 0%, {bg_col} 100%); }}
-.track-visual-card i {{ font-size: 20px; color: {a_col}; display: block; margin-bottom: 4px; }}
-.track-visual-card-title {{ font-size: 11.5px; font-weight: 800; color: {p_col}; }}
+.track-card-box {{ direction: {dir_css} !important; background: #FFFFFF; border: 1px solid #DCE3F0; border-bottom: none; border-radius: 14px 14px 0 0; padding: 12px 10px 8px 10px; text-align: center !important; transition: all 0.2s ease; }}
+.track-card-box.active {{ border-color: {a_col}; border-top: 3px solid {a_col}; background: linear-gradient(180deg, {bg_col} 0%, #FFFFFF 100%); }}
+.track-card-box i {{ font-size: 20px; color: {a_col}; display: block; margin-bottom: 4px; }}
+.track-card-box-title {{ font-size: 11.5px; font-weight: 800; color: {p_col}; }}
+.st-key-pick_track_eval div.stButton > button, .st-key-pick_track_train div.stButton > button {{ border-radius: 0 0 14px 14px !important; margin-top: -10px !important; background: linear-gradient(180deg, #FFFFFF 0%, {bg_col} 100%) !important; font-size: 11px !important; min-height: 34px !important; }}
+.st-key-pick_track_eval div.stButton > button p::after, .st-key-pick_track_train div.stButton > button p::after {{ content: "{action_arrow_code}"; font-family: "bootstrap-icons"; color: {a_col}; margin-right: 6px; margin-left: 6px; vertical-align: -0.15em; font-size: 12.5px; }}
+.st-key-switch_lang_btn div.stButton > button p::before {{ content: "\\F3EE"; font-family: "bootstrap-icons"; color: {a_col}; margin-right: 5px; margin-left: 5px; vertical-align: -0.14em; font-size: 12px; }}
 [data-baseweb="input"], [data-baseweb="base-input"] {{ background-color: #FFFFFF !important; border-radius: 10px !important; border: 1px solid #E2E8F0 !important; direction: LTR !important; }}
 [data-baseweb="input"] input {{ text-align: {align_css} !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-weight: 700 !important; font-size: 12px !important; color: {p_col} !important; }}
-div.stButton > button {{ direction: {dir_css} !important; width: 100% !important; max-width: 100% !important; border-radius: 11px !important; border: 1px solid #DCE3F0 !important; background-color: #FFFFFF !important; color: {p_col} !important; padding: 8px 8px !important; font-size: 11.5px !important; font-weight: 700 !important; transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important; box-shadow: 0 2px 6px rgba(15, 30, 54, 0.03) !important; min-height: 38px !important; height: auto !important; white-space: normal !important; word-wrap: break-word !important; line-height: 1.35 !important; }}
+div.stButton > button {{ direction: {dir_css} !important; width: 100% !important; max-width: 100% !important; border-radius: 11px !important; border: 1px solid #DCE3F0 !important; background-color: #FFFFFF !important; color: {p_col} !important; padding: 8px 10px !important; font-size: 11.5px !important; font-weight: 700 !important; transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important; box-shadow: 0 2px 6px rgba(15, 30, 54, 0.03) !important; min-height: 38px !important; height: auto !important; white-space: normal !important; word-wrap: break-word !important; line-height: 1.35 !important; }}
 div.stButton > button:hover {{ border-color: {a_col} !important; background-color: {hov_col} !important; color: {p_col} !important; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(15, 30, 54, 0.08) !important; }}
 div.stButton > button:active, div.stButton > button:focus, div.stButton > button:focus:not(:active) {{ border-color: {a_col} !important; background-color: #E6ECF8 !important; color: {p_col} !important; outline: none !important; }}
 div.stButton > button p, div.stButton > button span, div.stButton > button div {{ color: {p_col} !important; white-space: normal !important; }}
@@ -1104,10 +1108,10 @@ with bar_c3:
       unsafe_allow_html=True,
   )
 
-# القائمة الرئيسية المنبثقة برموز Bootstrap أحادية اللون وبدون ترقيم رقمي
+# القائمة الرئيسية المنبثقة بدون علامات تنقيط ومع تأثير هوفر متميز
 if st.session_state.menu_drawer_open:
   st.markdown("<div class='drawer-panel'>", unsafe_allow_html=True)
-  if st.button(tr("⌂ الصفحة الرئيسية واختيار المسار", "⌂ Home & Track Selection"), key="drw_home"):
+  if st.button(tr("الصفحة الرئيسية واختيار المسار", "Home & Track Selection"), key="drw_home"):
     st.session_state.selected_tool = "home"
     st.session_state.menu_drawer_open = False
     st.rerun()
@@ -1117,7 +1121,7 @@ if st.session_state.menu_drawer_open:
   )
   for m in [mod for mod in ALL_MODULES_META if mod["stage"] == "eval" and st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
     m_title = m["title_ar"] if is_ar else m["title_en"]
-    if st.button(f"◈ {m_title}", key=f"drw_{m['id']}"):
+    if st.button(m_title, key=f"drw_{m['id']}"):
       st.session_state.selected_track = "eval"
       st.session_state.selected_tool = m["id"]
       st.session_state.menu_drawer_open = False
@@ -1128,7 +1132,7 @@ if st.session_state.menu_drawer_open:
   )
   for m in [mod for mod in ALL_MODULES_META if mod["stage"] == "train" and st.session_state.cfg_enabled_modules.get(mod["id"], True)]:
     m_title = m["title_ar"] if is_ar else m["title_en"]
-    if st.button(f"❖ {m_title}", key=f"drw_{m['id']}"):
+    if st.button(m_title, key=f"drw_{m['id']}"):
       st.session_state.selected_track = "train"
       st.session_state.selected_tool = m["id"]
       st.session_state.menu_drawer_open = False
@@ -1257,7 +1261,7 @@ def render_nav_bar(key_suffix="top"):
       st.rerun()
 
 # =========================================================
-# الصفحة الرئيسية: أيقونات Bootstrap بدون أرقام في مسار التقييم والتدريب
+# الصفحة الرئيسية: دمج زر الفتح داخل البطاقة بأيقونة Bootstrap دون علامات تنقيط
 # =========================================================
 if active == "home":
   m_top1, m_top2 = st.columns(2)
@@ -1275,23 +1279,22 @@ if active == "home":
 
   eval_active_cls = "active" if st.session_state.selected_track == "eval" else ""
   train_active_cls = "active" if st.session_state.selected_track == "train" else ""
-  st.markdown(
-      f"<div class='track-cards-grid'>"
-      f"<div class='track-visual-card {eval_active_cls}'><i class='bi bi-clipboard2-pulse'></i><div class='track-visual-card-title'>{tr('مسار التقييمات الإكلينيكية', 'Clinical Assessments')}</div></div>"
-      f"<div class='track-visual-card {train_active_cls}'><i class='bi bi-bullseye'></i><div class='track-visual-card-title'>{tr('مسار التدريب والمتابعة', 'Training & Follow-up')}</div></div>"
-      f"</div>",
-      unsafe_allow_html=True,
-  )
 
   tr_c1, tr_c2 = st.columns(2)
   with tr_c1:
-    eval_active_mark = "● " if st.session_state.selected_track == "eval" else "◈ "
-    if st.button(f"{eval_active_mark}{tr('فتح مسار التقييمات', 'Open Assessments')}", key="pick_track_eval"):
+    st.markdown(
+        f"<div class='track-card-box {eval_active_cls}'><i class='bi bi-clipboard2-pulse'></i><div class='track-card-box-title'>{tr('مسار التقييمات الإكلينيكية', 'Clinical Assessments')}</div></div>",
+        unsafe_allow_html=True,
+    )
+    if st.button(tr("عرض مسار التقييمات", "View Assessments"), key="pick_track_eval"):
       st.session_state.selected_track = "eval"
       st.rerun()
   with tr_c2:
-    train_active_mark = "● " if st.session_state.selected_track == "train" else "❖ "
-    if st.button(f"{train_active_mark}{tr('فتح مسار التدريب', 'Open Training')}", key="pick_track_train"):
+    st.markdown(
+        f"<div class='track-card-box {train_active_cls}'><i class='bi bi-bullseye'></i><div class='track-card-box-title'>{tr('مسار التدريب والمتابعة', 'Training & Follow-up')}</div></div>",
+        unsafe_allow_html=True,
+    )
+    if st.button(tr("عرض مسار التدريب", "View Training"), key="pick_track_train"):
       st.session_state.selected_track = "train"
       st.rerun()
 
@@ -1307,7 +1310,7 @@ if active == "home":
       t_lbl = mod["title_ar"] if is_ar else mod["title_en"]
       s_lbl = mod["sub_ar"] if is_ar else mod["sub_en"]
       badge = " ✓" if mod["id"] in st.session_state.completed_stages else ""
-      if st.button(f"◈ {t_lbl}{badge} — {s_lbl}", key=f"btn_{mod['id']}"):
+      if st.button(f"{t_lbl}{badge} — {s_lbl}", key=f"btn_{mod['id']}"):
         st.session_state.selected_tool = mod["id"]
         st.rerun()
 
@@ -1332,7 +1335,7 @@ if active == "home":
       t_lbl = mod["title_ar"] if is_ar else mod["title_en"]
       s_lbl = mod["sub_ar"] if is_ar else mod["sub_en"]
       badge = " ✓" if mod["id"] in st.session_state.completed_stages else ""
-      if st.button(f"❖ {t_lbl}{badge} — {s_lbl}", key=f"btn_{mod['id']}"):
+      if st.button(f"{t_lbl}{badge} — {s_lbl}", key=f"btn_{mod['id']}"):
         st.session_state.selected_tool = mod["id"]
         st.rerun()
 
@@ -1404,7 +1407,7 @@ if active == "admin" and st.session_state.admin_unlocked:
       new_age = r_c4.number_input(tr("العمر بالشهور:", "Age (Months):"), 1, 240, 42)
       new_guard = r_c5.text_input(tr("ولي الأمر / التواصل:", "Guardian / Contact:"))
       new_notes = st.text_input(tr("ملاحظات إكلينيكية:", "Clinical Notes:"))
-      if st.button(tr("◈ حفظ الطالب في السجل السري", "◈ Save Student to Registry")) and new_code and new_fullname:
+      if st.button(tr("حفظ الطالب في السجل السري", "Save Student to Registry")) and new_code and new_fullname:
         st.session_state.student_registry[new_code] = {
             "full_name": new_fullname,
             "initials": new_init or new_fullname[:4],
@@ -1448,7 +1451,7 @@ if active == "admin" and st.session_state.admin_unlocked:
     selected_dom_edit = st.selectbox(tr("تعديل الهدف القياسي لمجال:", "Edit Default Objective for Domain:"), list(st.session_state.cfg_objectives.keys()), format_func=lambda x: DOMAIN_NAMES[x]["ar" if is_ar else "en"])
     updated_ar = st.text_area("صياغة الهدف بالعربية:", value=st.session_state.cfg_objectives[selected_dom_edit]["ar"], height=70)
     updated_en = st.text_area("English Objective Statement:", value=st.session_state.cfg_objectives[selected_dom_edit]["en"], height=70)
-    if st.button(tr("◈ حفظ صياغة الهدف", "◈ Save Objective")):
+    if st.button(tr("حفظ صياغة الهدف", "Save Objective")):
       st.session_state.cfg_objectives[selected_dom_edit] = {"ar": updated_ar, "en": updated_en}
       st.success(tr("تم الحفظ.", "Saved."))
 
@@ -1467,7 +1470,7 @@ if active == "admin" and st.session_state.admin_unlocked:
         use_container_width=True,
     )
     up_reg_xlsx = st.file_uploader(tr("استرجاع سجل الأسماء السري (.xlsx):", "Restore Confidential Registry (.xlsx):"), type=["xlsx"], key="up_reg_xlsx")
-    if up_reg_xlsx and st.button(tr("◈ استيراد سجل الأسماء من Excel", "◈ Import Registry from Excel")):
+    if up_reg_xlsx and st.button(tr("استيراد سجل الأسماء من Excel", "Import Registry from Excel")):
       df_imp = pd.read_excel(up_reg_xlsx, sheet_name="Confidential_Registry")
       for _, row in df_imp.iterrows():
         st.session_state.student_registry[str(row["Case_ID"])] = {
@@ -1494,7 +1497,7 @@ elif active == "mod_milestones":
       tr("المجالات الأساسية (1-6)", "Core Domains (1-6)"),
       tr("الاجتماعية والصوتية (7-11)", "Social & Vocal (7-11)"),
       tr("الأكاديمية المتقدمة (12-16)", "Academic & Group (12-16)"),
-      tr("◈ شبكة تسجيل المعالم (1-15)", "◈ Master Scoring Grid (1-15)"),
+      tr("شبكة تسجيل المعالم (1-15)", "Master Scoring Grid (1-15)"),
   ])
   with tab1:
     c1, c2 = st.columns(2)
@@ -1559,7 +1562,7 @@ elif active == "mod_milestones":
           st.session_state.grid_cells[grid_domain][m_num] = st.selectbox(f"M{m_num}", [0.0, 0.5, 1.0], index=[0.0, 0.5, 1.0].index(st.session_state.grid_cells[grid_domain].get(m_num, 0.0)), key=f"g_{grid_domain}_{m_num}")
 
     grid_sum = sum(st.session_state.grid_cells[grid_domain].values())
-    btn_apply_txt = tr(f"◈ اعتماد مجموع الشبكة ({fmt_num(grid_sum)} نقطة)", f"◈ Apply Grid Total ({fmt_num(grid_sum)} pts)")
+    btn_apply_txt = tr(f"اعتماد مجموع الشبكة ({fmt_num(grid_sum)} نقطة)", f"Apply Grid Total ({fmt_num(grid_sum)} pts)")
     if st.button(btn_apply_txt):
       st.session_state.scores[grid_domain] = grid_sum
       st.success(tr("تم التحديث بنجاح!", "Score updated!"))
@@ -2000,7 +2003,7 @@ elif active == "mod_appendages":
       new_sd = st.text_input(tr("الهدف / المثير (SD):", "Target / SD:"))
       new_intro = st.text_input(tr("تاريخ التقديم:", "Date Introduced:"), value=today_str)
       new_gen = st.text_input(tr("ملاحظات التعميم:", "Generalization Notes:"), value="قيد التدريب / In Training")
-      if st.button(tr("◈ إضافة الهدف", "◈ Add Target")) and new_sd:
+      if st.button(tr("إضافة الهدف", "Add Target")) and new_sd:
         st.session_state.tracking_items.append({
             "المجال": new_dom,
             "الهدف / المثير (SD)": new_sd,
@@ -2024,7 +2027,7 @@ elif active == "mod_appendages":
       last_valid = next((r["المهارات المتقنة التراكمية"] for r in reversed(st.session_state.cumulative_history) if r["المهارات المتقنة التراكمية"] is not None), 0)
       cum_val = st.number_input(tr("إجمالي المهارات المتقنة:", "Cumulative Mastered Skills:"), 0, 500, int(last_valid))
       wk_note = st.text_input(tr("ملاحظة:", "Note:"), value="Regular")
-      if st.button(tr("◈ إضافة النقطة", "◈ Plot Point")):
+      if st.button(tr("إضافة النقطة", "Plot Point")):
         final_y = None if "Break" in case_type else cum_val
         st.session_state.cumulative_history.append({"الأسبوع": wk_lbl, "التاريخ": today_str, "المهارات المتقنة التراكمية": final_y, "الحالة": case_type, "ملاحظة": wk_note})
         st.rerun()
@@ -2037,7 +2040,7 @@ elif active == "mod_appendages":
       probes_str = " - ".join(item["نتائج الفحص الأسبوعي"]) if item["نتائج الفحص الأسبوعي"] else "-"
       st.markdown(f"**{idx + 1}. {item['الهدف / المثير (SD)']}** ({item['المجال']}) | `{probes_str}` | **{item['تاريخ الإتقان']}**")
       p_c1, p_c2, p_c3, p_c4 = st.columns(4)
-      if p_c1.button("● Y", key=f"py_{idx}"):
+      if p_c1.button("Y", key=f"py_{idx}"):
         item["نتائج الفحص الأسبوعي"].append("Y")
         req_y = st.session_state.cfg_mastery_sessions
         if len(item["نتائج الفحص الأسبوعي"]) >= req_y and all(x == "Y" for x in item["نتائج الفحص الأسبوعي"][-req_y:]):
@@ -2045,7 +2048,7 @@ elif active == "mod_appendages":
           if item["الهدف / المثير (SD)"] not in st.session_state.mastered_items:
             st.session_state.mastered_items.append(item["الهدف / المثير (SD)"])
         st.rerun()
-      if p_c2.button("✕ N", key=f"pn_{idx}"):
+      if p_c2.button("N", key=f"pn_{idx}"):
         item["نتائج الفحص الأسبوعي"].append("N")
         st.rerun()
       if p_c3.button("A", key=f"pa_{idx}"):
@@ -2057,7 +2060,7 @@ elif active == "mod_appendages":
 
   with app_t5:
     new_m_item = st.text_input(tr("إضافة عنصر متقن يدوياً:", "Add Mastered Item:"), placeholder="...")
-    if st.button(tr("◈ إضافة", "◈ Add")) and new_m_item:
+    if st.button(tr("إضافة", "Add")) and new_m_item:
       st.session_state.mastered_items.append(new_m_item)
       st.rerun()
     st.table(pd.DataFrame([{"# (1-100)": i + 1, "Mastered Item": m} for i, m in enumerate(st.session_state.mastered_items)]))
@@ -2122,7 +2125,7 @@ elif active == "mod_prepost":
 # =========================================================
 elif active == "mod_family_archive":
   tab_master_rep, tab_fam, tab_rep_arch, tab_xl_case = st.tabs([
-      tr("❖ التقرير النهائي الشامل", "❖ Master Final Report"),
+      tr("التقرير النهائي الشامل", "Master Final Report"),
       tr("تقرير ولي الأمر", "Caregiver Report"),
       tr(f"أرشيف التقارير ({len(st.session_state.reports_archive)})", f"Reports Archive ({len(st.session_state.reports_archive)})"),
       tr("حفظ / استرجاع Excel", "Excel Backup & Restore"),
@@ -2267,7 +2270,7 @@ elif active == "mod_family_archive":
 
     xl_bytes = excel_buf.getvalue()
     xl_fname = f"Puzzle_Case_{case_id}_{today_str}.xlsx"
-    dl_btn_lbl = tr(f"◫ حفظ وتنزيل ملف الحالة الشامل رقم ({case_id}) بصيغة Excel", f"◫ Save & Download Full Case File ({case_id}) as Excel (.xlsx)")
+    dl_btn_lbl = tr(f"↓ حفظ وتنزيل ملف الحالة الشامل رقم ({case_id}) بصيغة Excel", f"↓ Save & Download Full Case File ({case_id}) as Excel (.xlsx)")
     if st.download_button(
         label=dl_btn_lbl,
         data=xl_bytes,
@@ -2280,7 +2283,7 @@ elif active == "mod_family_archive":
     uploaded_xlsx = st.file_uploader(tr("استرجاع ملف حالة محفوظ سابقاً (.xlsx):", "Restore Saved Case File (.xlsx):"), type=["xlsx"])
     if uploaded_xlsx is not None:
       try:
-        if st.button(tr("◈ تحميل كافة بيانات الحالة من ملف Excel الآن", "◈ Restore All Case Data from Excel Now")):
+        if st.button(tr("تحميل كافة بيانات الحالة من ملف Excel الآن", "Restore All Case Data from Excel Now")):
           xl_meta = pd.read_excel(uploaded_xlsx, sheet_name="Case_Info").iloc[0]
           st.session_state.case_id = str(xl_meta["Case_ID"])
           st.session_state.chrono_age = int(xl_meta["Chrono_Age"])
