@@ -559,7 +559,7 @@ def archive_report(report_title, report_type, file_name, file_bytes, mime_type, 
         "mime": mime_type,
     })
 
-# 2. CSS الفاخر مع دمج زر فتح المسار داخل البطاقة وأيقونات Bootstrap دون علامات تنقيط
+# 2. CSS الفاخر مع تساوي مقاس ومستوى بطاقتي المسارين تماماً
 p_col = st.session_state.cfg_primary_color
 a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
@@ -567,7 +567,7 @@ hov_col = st.session_state.cfg_hover_color
 
 st.markdown('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">', unsafe_allow_html=True)
 
-action_arrow_code = "\\F12E" if is_ar else "\\F138"  # bi-arrow-left-circle / bi-arrow-right-circle
+action_arrow_code = "\\F12E" if is_ar else "\\F138"
 
 raw_css = f"""
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
@@ -581,10 +581,10 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {{ 
 .bi {{ vertical-align: -0.12em; display: inline-block; }}
 [data-baseweb="select"], [data-baseweb="select"] > div, [data-baseweb="popover"], ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{ direction: {dir_css} !important; text-align: {align_css} !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-size: 12px !important; }}
 [data-baseweb="select"] > div {{ background-color: #FFFFFF !important; border-radius: 10px !important; border: 1px solid #E2E8F0 !important; }}
-[data-testid="stHorizontalBlock"] {{ direction: {dir_css} !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; gap: 8px !important; align-items: center !important; }}
+[data-testid="stHorizontalBlock"] {{ direction: {dir_css} !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; gap: 8px !important; align-items: stretch !important; }}
 [data-testid="stColumn"], [data-testid="column"] {{ min-width: 0 !important; box-sizing: border-box !important; }}
 @media (max-width: 640px) {{
-[data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) {{ display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; width: 100% !important; gap: 6px !important; }}
+[data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) {{ display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; width: 100% !important; gap: 6px !important; align-items: stretch !important; }}
 [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) > [data-testid="column"] {{ flex: 1 1 0px !important; width: 0px !important; min-width: 0px !important; max-width: 100% !important; }}
 [data-testid="stHorizontalBlock"]:has(input), [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) {{ flex-direction: column !important; }}
 [data-testid="stHorizontalBlock"]:has(input) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has(input) > [data-testid="column"], [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) > [data-testid="column"] {{ width: 100% !important; min-width: 100% !important; flex: 1 1 100% !important; }}
@@ -619,12 +619,13 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {{ 
 .section-header-pill {{ direction: {dir_css} !important; background: linear-gradient(90deg, #F1F5FB 0%, #FFFFFF 100%); color: {p_col}; {border_side}: 3.5px solid {a_col}; padding: 7px 13px; border-radius: 10px; font-size: 12px; font-weight: 800; margin: 12px 0 8px 0; border-top: 1px solid #E8EEF6; border-bottom: 1px solid #E8EEF6; }}
 .track-badge-strip {{ direction: {dir_css} !important; display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; color: {p_col}; margin-bottom: 8px; padding: 6px 10px; background-color: {bg_col}; border: 1px solid #E5DFD6; border-radius: 10px; }}
 .track-badge-strip i {{ color: {a_col}; font-size: 15px; }}
-.track-card-box {{ direction: {dir_css} !important; background: #FFFFFF; border: 1px solid #DCE3F0; border-bottom: none; border-radius: 14px 14px 0 0; padding: 12px 10px 8px 10px; text-align: center !important; transition: all 0.2s ease; }}
+.track-card-box {{ direction: {dir_css} !important; height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #DCE3F0; border-top: 3px solid transparent; border-bottom: none; border-radius: 14px 14px 0 0; padding: 10px 8px; text-align: center !important; box-sizing: border-box; transition: all 0.22s ease; }}
 .track-card-box.active {{ border-color: {a_col}; border-top: 3px solid {a_col}; background: linear-gradient(180deg, {bg_col} 0%, #FFFFFF 100%); }}
-.track-card-box i {{ font-size: 20px; color: {a_col}; display: block; margin-bottom: 4px; }}
-.track-card-box-title {{ font-size: 11.5px; font-weight: 800; color: {p_col}; }}
-.st-key-pick_track_eval div.stButton > button, .st-key-pick_track_train div.stButton > button {{ border-radius: 0 0 14px 14px !important; margin-top: -10px !important; background: linear-gradient(180deg, #FFFFFF 0%, {bg_col} 100%) !important; font-size: 11px !important; min-height: 34px !important; }}
-.st-key-pick_track_eval div.stButton > button p::after, .st-key-pick_track_train div.stButton > button p::after {{ content: "{action_arrow_code}"; font-family: "bootstrap-icons"; color: {a_col}; margin-right: 6px; margin-left: 6px; vertical-align: -0.15em; font-size: 12.5px; }}
+.track-card-box i {{ font-size: 21px; color: {a_col}; display: block; margin-bottom: 6px; }}
+.track-card-box-title {{ font-size: 11.5px; font-weight: 800; color: {p_col}; line-height: 1.3; }}
+.st-key-pick_track_eval div.stButton > button, .st-key-pick_track_train div.stButton > button {{ border-radius: 0 0 14px 14px !important; margin-top: -12px !important; background: linear-gradient(180deg, #FFFFFF 0%, {bg_col} 100%) !important; font-size: 11px !important; height: 36px !important; min-height: 36px !important; padding: 4px 6px !important; white-space: nowrap !important; }}
+.st-key-pick_track_eval div.stButton > button p, .st-key-pick_track_train div.stButton > button p {{ white-space: nowrap !important; font-size: 11px !important; }}
+.st-key-pick_track_eval div.stButton > button p::after, .st-key-pick_track_train div.stButton > button p::after {{ content: "{action_arrow_code}"; font-family: "bootstrap-icons"; color: {a_col}; margin-right: 5px; margin-left: 5px; vertical-align: -0.15em; font-size: 12px; }}
 .st-key-switch_lang_btn div.stButton > button p::before {{ content: "\\F3EE"; font-family: "bootstrap-icons"; color: {a_col}; margin-right: 5px; margin-left: 5px; vertical-align: -0.14em; font-size: 12px; }}
 [data-baseweb="input"], [data-baseweb="base-input"] {{ background-color: #FFFFFF !important; border-radius: 10px !important; border: 1px solid #E2E8F0 !important; direction: LTR !important; }}
 [data-baseweb="input"] input {{ text-align: {align_css} !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-weight: 700 !important; font-size: 12px !important; color: {p_col} !important; }}
@@ -1261,7 +1262,7 @@ def render_nav_bar(key_suffix="top"):
       st.rerun()
 
 # =========================================================
-# الصفحة الرئيسية: دمج زر الفتح داخل البطاقة بأيقونة Bootstrap دون علامات تنقيط
+# الصفحة الرئيسية: بطاقتان متساويتان تماماً بأيقونة عرض تفاعلية
 # =========================================================
 if active == "home":
   m_top1, m_top2 = st.columns(2)
@@ -1286,7 +1287,7 @@ if active == "home":
         f"<div class='track-card-box {eval_active_cls}'><i class='bi bi-clipboard2-pulse'></i><div class='track-card-box-title'>{tr('مسار التقييمات الإكلينيكية', 'Clinical Assessments')}</div></div>",
         unsafe_allow_html=True,
     )
-    if st.button(tr("عرض مسار التقييمات", "View Assessments"), key="pick_track_eval"):
+    if st.button(tr("عرض التقييمات", "View Assessments"), key="pick_track_eval"):
       st.session_state.selected_track = "eval"
       st.rerun()
   with tr_c2:
@@ -1294,7 +1295,7 @@ if active == "home":
         f"<div class='track-card-box {train_active_cls}'><i class='bi bi-bullseye'></i><div class='track-card-box-title'>{tr('مسار التدريب والمتابعة', 'Training & Follow-up')}</div></div>",
         unsafe_allow_html=True,
     )
-    if st.button(tr("عرض مسار التدريب", "View Training"), key="pick_track_train"):
+    if st.button(tr("عرض التدريب", "View Training"), key="pick_track_train"):
       st.session_state.selected_track = "train"
       st.rerun()
 
