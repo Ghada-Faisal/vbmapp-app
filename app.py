@@ -440,7 +440,6 @@ if "transition_scores" not in st.session_state:
 if "grid_cells" not in st.session_state:
   st.session_state.grid_cells = {}
 
-# تسمية مرحلة التدخل مرنة وقابلة للتغيير دون تثبيت بروتوكول محدد
 if "behavior_phase_label" not in st.session_state:
   st.session_state.behavior_phase_label = "Intervention"
 if "behavior_phase_data" not in st.session_state:
@@ -621,7 +620,6 @@ a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
 hov_col = st.session_state.cfg_hover_color
 
-# منع الترجمة التلقائية للمتصفح لتجنب تشويه المصطلحات وأخطاء React removeChild
 st.markdown(
     '<meta name="google" content="notranslate"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">',
     unsafe_allow_html=True,
@@ -954,13 +952,27 @@ def make_prepost_chart_buf():
   return img_buf
 
 
+def _format_phase_tick_label(raw_label: str) -> str:
+  lbl = str(raw_label).strip()
+  for sep in ("-", "/"):
+    if sep in lbl:
+      parts = lbl.split(sep)
+      if len(parts) == 3 and all(p.isdigit() for p in parts):
+        if len(parts[0]) == 4:
+          return f"{parts[1]}/{parts[2]}"
+        return f"{parts[0]}/{parts[1]}"
+  return lbl[:10]
+
+
 def make_behavior_phase_chart_buf():
   plt.close("all")
   data = st.session_state.behavior_phase_data
   base_pts = [(i, r) for i, r in enumerate(data) if r["phase"] == "Baseline"]
   int_pts = [(i, r) for i, r in enumerate(data) if r["phase"] != "Baseline"]
 
-  fig, ax = plt.subplots(figsize=(8.8, 4.6))
+  n_pts = max(len(data), 1)
+  fig_w = max(8.8, min(14.0, 0.72 * n_pts + 3.2))
+  fig, ax = plt.subplots(figsize=(fig_w, 4.9))
   fig.patch.set_facecolor("#FFFFFF")
   ax.set_facecolor(bg_col)
 
@@ -982,18 +994,26 @@ def make_behavior_phase_chart_buf():
   if base_pts and int_pts:
     phase_x = int_pts[0][0] - 0.5
     ax.axvline(phase_x, color="#2563EB", linestyle="--", linewidth=1.8, label="Phase-Change Line")
-    top_y = max([r["freq"] for r in data] + [10]) * 1.16
+    top_y = max([r["freq"] for r in data] + [10]) * 1.18
     ax.text(base_pts[-1][0] / 2, top_y * 0.94, "Baseline", ha="center", fontsize=9.5, fontweight="bold", color=p_col)
     ax.text((int_pts[0][0] + int_pts[-1][0]) / 2, top_y * 0.94, phase_lbl, ha="center", fontsize=9.5, fontweight="bold", color=a_col)
     ax.set_ylim(0, top_y)
   else:
-    top_y = max([r["freq"] for r in data] + [10]) * 1.2
+    top_y = max([r["freq"] for r in data] + [10]) * 1.22
     ax.set_ylim(0, top_y)
 
-  ax.set_xticks(range(len(data)))
-  ax.set_xticklabels([r["label"] for r in data], fontsize=8.5)
+  tick_labels = [_format_phase_tick_label(r["label"]) for r in data]
+  step = 1 if n_pts <= 10 else (2 if n_pts <= 20 else 3)
+  tick_positions = list(range(0, n_pts, step))
+  ax.set_xticks(tick_positions)
+  ax.set_xticklabels(
+      [tick_labels[i] for i in tick_positions],
+      fontsize=8.2 if n_pts <= 14 else 7.5,
+      rotation=35 if any(len(t) > 4 or "/" in t for t in tick_labels) else 0,
+      ha="right" if any(len(t) > 4 or "/" in t for t in tick_labels) else "center",
+  )
   ax.set_ylabel("Frequency / Count")
-  ax.set_xlabel("Session / Date")
+  ax.set_xlabel("Session / Date (MM/DD)")
   ax.set_title(f"Behavioral Phase-Change Graph | Case {case_id}", color=p_col, fontweight="bold")
   ax.spines["top"].set_visible(False)
   ax.spines["right"].set_visible(False)
@@ -1158,6 +1178,13 @@ def add_doc_chart(doc, img_buf, width_in=5.8):
   p_img.add_run().add_picture(img_buf, width=Inches(width_in))
 
 
+def add_phase_log_to_doc(doc):
+  if st.session_state.behavior_phase_data:
+    add_doc_h2(doc, tr("سجل القراءات التفصيلي (الرموز والتواريخ):", "Detailed Phase Reading Log:"))
+    for i, r in enumerate(st.session_state.behavior_phase_data):
+      add_doc_p(doc, f"D{i + 1} | {r['label']} | {r['phase']} | {r['freq']}", bullet=True)
+
+
 def build_assessments_summary_report(c_identity):
   title = tr(
       f"تقرير التقييمات الإكلينيكية الشامل - ملف {case_id}",
@@ -1176,6 +1203,7 @@ def build_assessments_summary_report(c_identity):
   add_doc_chart(doc, make_barriers_chart_buf())
   add_doc_h2(doc, tr(f"الرسم السلوكي المرحلي ({st.session_state.behavior_phase_label}):", f"Behavioral Phase-Change Graph ({st.session_state.behavior_phase_label}):"))
   add_doc_chart(doc, make_behavior_phase_chart_buf())
+  add_phase_log_to_doc(doc)
 
   add_doc_h2(doc, tr("3. الجاهزية الانتقالية (18 محوراً):", "3. Transition Assessment (18):"))
   add_doc_p(doc, tr(f"الدرجة الكلية: {total_transition} من 90 | {get_placement_recommendation(total_transition)}", f"Score: {total_transition}/90 | {get_placement_recommendation(total_transition)}"))
@@ -1219,6 +1247,7 @@ def build_master_comprehensive_report(c_identity):
       add_doc_p(doc, f"{b_clean}: {b_v} / 4", bullet=True)
   add_doc_chart(doc, make_barriers_chart_buf())
   add_doc_chart(doc, make_behavior_phase_chart_buf())
+  add_phase_log_to_doc(doc)
 
   add_doc_h2(doc, tr("ثالثاً: تقييم الجاهزية الانتقالية (18 محوراً) والتنسيب التعليمي", "3. Transition Assessment (18 Axes) & LRE Placement"))
   add_doc_p(doc, tr(f"درجة الجاهزية الانتقالية: {total_transition} من 90", f"Transition Total Score: {total_transition} / 90"))
@@ -1777,7 +1806,7 @@ elif active == "mod_milestones":
   if st.download_button(tr("↓ سحب تقرير تقييم المعالم بالرسم البياني (Word)", "↓ Export Milestones Visual Report (Word)"), data=rep_bytes, file_name=rep_fname, use_container_width=True):
     archive_report(doc_title, "Assessment (.docx)", rep_fname, rep_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_milestones")
 
-# التقييمات 2 + الرسم البياني السلوكي المرحلي (Phase-Change Graph)
+# التقييمات 2 + الرسم البياني السلوكي المرحلي (Phase-Change Graph) + جدول مرجعي
 elif active == "mod_barriers":
   guide_b = tr(
       "<strong>التعريف وآلية التطبيق:</strong> يفحص هذا القسم <strong>24 عائقاً</strong> سلوكياً ونمائياً على مقياس من (0 إلى 4)، ويتضمن مخططاً سلوكياً مرحلياً (<code>Baseline</code> vs. <code>Phase-Change</code>) لتوثيق أثر خطة التدخل السلوكي (BIP).",
@@ -1829,14 +1858,43 @@ elif active == "mod_barriers":
 
   with st.expander(tr("+ إضافة قراءة جلسة / تاريخ للمرحلة", "+ Add Session / Date Point"), expanded=False):
     b_c1, b_c2, b_c3 = st.columns(3)
-    b_lbl = b_c1.text_input(tr("التسمية / التاريخ:", "Label / Date:"), value=f"D{len(st.session_state.behavior_phase_data) + 1}")
+    b_lbl = b_c1.text_input(
+        tr("التسمية أو التاريخ (مثال: D14 أو 12/20):", "Label or Date (e.g. D14 or 12/20):"),
+        value=f"D{len(st.session_state.behavior_phase_data) + 1}",
+    )
     b_phs = b_c2.selectbox(tr("المرحلة:", "Phase:"), ["Baseline", "Intervention"])
     b_frq = b_c3.number_input(tr("التكرار / العدد:", "Frequency:"), 0, 100, 5)
-    if st.button(tr("إضافة القراءة", "Add Data Point")):
-      st.session_state.behavior_phase_data.append({"label": b_lbl, "phase": b_phs, "freq": int(b_frq)})
+    col_add, col_undo = st.columns([2, 1])
+    if col_add.button(tr("إضافة القراءة", "Add Data Point")):
+      st.session_state.behavior_phase_data.append({
+          "label": b_lbl.strip() or f"D{len(st.session_state.behavior_phase_data) + 1}",
+          "phase": b_phs,
+          "freq": int(b_frq),
+      })
+      st.rerun()
+    if col_undo.button(tr("تراجع عن آخر قراءة", "Undo Last")) and st.session_state.behavior_phase_data:
+      st.session_state.behavior_phase_data.pop()
       st.rerun()
 
   st.image(make_behavior_phase_chart_buf(), use_container_width=True)
+
+  if st.session_state.behavior_phase_data:
+    log_rows = [
+        {
+            tr("الرمز", "Code"): f"D{i + 1}",
+            tr("التسمية / التاريخ الكامل", "Label / Full Date"): r["label"],
+            tr("المرحلة", "Phase"): r["phase"],
+            tr("التكرار / العدد", "Frequency"): r["freq"],
+        }
+        for i, r in enumerate(st.session_state.behavior_phase_data)
+    ]
+    st.caption(
+        tr(
+            "سجل القراءات التفصيلي (للاطلاع على التواريخ الكاملة دون ازدحام المحور):",
+            "Detailed reading log (keeps full dates readable without crowding the axis):",
+        )
+    )
+    st.table(pd.DataFrame(log_rows))
 
   if high_barriers:
     for hb, score in high_barriers.items():
@@ -1850,6 +1908,7 @@ elif active == "mod_barriers":
     add_doc_p(doc_b, f"{b_clean}: {b_v} / 4", bullet=True)
   add_doc_chart(doc_b, make_barriers_chart_buf())
   add_doc_chart(doc_b, make_behavior_phase_chart_buf())
+  add_phase_log_to_doc(doc_b)
   buf_b = io.BytesIO()
   doc_b.save(buf_b)
   b_bytes = buf_b.getvalue()
