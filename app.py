@@ -739,26 +739,44 @@ st.markdown(f"<style>{clean_css}</style>", unsafe_allow_html=True)
 
 
 def render_lock_controls(prefix, locked_key, draft_key, target_key):
-  st_col, act_col1, act_col2 = st.columns([1.8, 1.0, 1.0])
   is_locked = st.session_state[locked_key]
-  with st_col:
-    if is_locked:
-      st.success(tr("القيم محفوظة ومقفلة (لن تتغير أثناء التصفح)", "Values saved & locked against scroll edits"))
-    else:
-      st.info(tr("وضع التعديل: اضغط «حفظ القيم» لاعتمادها", "Edit mode: click Save Values to apply"))
-  with act_col1:
-    if is_locked:
-      if st.button(tr("تعديل القيم", "Edit Values"), key=f"btn_edit_{prefix}", use_container_width=True):
-        st.session_state[draft_key] = st.session_state[target_key].copy()
-        st.session_state[locked_key] = False
-        st.rerun()
-    else:
+
+  if is_locked:
+    status_html = (
+        f"<div style='display:flex; align-items:center; gap:8px; "
+        f"background:#ECFDF5; border:1px solid #A7F3D0; {border_side}:3.5px solid #059669; "
+        f"border-radius:11px; padding:8px 12px; margin-bottom:8px; font-size:11.5px; "
+        f"font-weight:700; color:#065F46;'>"
+        f"<i class='bi bi-shield-check' style='font-size:15px; color:#059669;'></i>"
+        f"<span>{tr('القيم محفوظة ومقفلة (لن تتغير أثناء التصفح)', 'Values saved & locked against scroll edits')}</span>"
+        f"</div>"
+    )
+  else:
+    status_html = (
+        f"<div style='display:flex; align-items:center; gap:8px; "
+        f"background:{bg_col}; border:1px solid #E5DFD6; {border_side}:3.5px solid {a_col}; "
+        f"border-radius:11px; padding:8px 12px; margin-bottom:8px; font-size:11.5px; "
+        f"font-weight:700; color:{p_col};'>"
+        f"<i class='bi bi-pencil-square' style='font-size:15px; color:{a_col};'></i>"
+        f"<span>{tr('وضع التعديل: اضغط «حفظ القيم» لاعتمادها', 'Edit mode: click Save Values to apply')}</span>"
+        f"</div>"
+    )
+
+  st.markdown(status_html, unsafe_allow_html=True)
+
+  if is_locked:
+    if st.button(tr("تعديل القيم", "Edit Values"), key=f"btn_edit_{prefix}", use_container_width=True):
+      st.session_state[draft_key] = st.session_state[target_key].copy()
+      st.session_state[locked_key] = False
+      st.rerun()
+  else:
+    act_col1, act_col2 = st.columns(2)
+    with act_col1:
       if st.button(tr("إلغاء التعديلات", "Discard"), key=f"btn_cancel_{prefix}", use_container_width=True):
         st.session_state[draft_key] = st.session_state[target_key].copy()
         st.session_state[locked_key] = True
         st.rerun()
-  with act_col2:
-    if not is_locked:
+    with act_col2:
       if st.button(tr("حفظ القيم", "Save Values"), key=f"btn_save_{prefix}", use_container_width=True):
         st.session_state[target_key] = st.session_state[draft_key].copy()
         st.session_state[locked_key] = True
