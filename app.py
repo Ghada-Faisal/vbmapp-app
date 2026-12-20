@@ -440,19 +440,23 @@ if "transition_scores" not in st.session_state:
 if "grid_cells" not in st.session_state:
   st.session_state.grid_cells = {}
 
+# تسمية مرحلة التدخل مرنة وتهيئة بيانات أولية بتواريخ فعلية
 if "behavior_phase_label" not in st.session_state:
   st.session_state.behavior_phase_label = "Intervention"
 if "behavior_phase_data" not in st.session_state:
+  base_dates = [
+      (datetime.date.today() - datetime.timedelta(days=8 - i)).strftime("%Y-%m-%d")
+      for i in range(9)
+  ]
+  sample_freqs = [15, 19, 13, 17, 10, 14, 6, 11, 4]
   st.session_state.behavior_phase_data = [
-      {"label": "D1", "phase": "Baseline", "freq": 15},
-      {"label": "D2", "phase": "Baseline", "freq": 19},
-      {"label": "D3", "phase": "Baseline", "freq": 13},
-      {"label": "D4", "phase": "Intervention", "freq": 17},
-      {"label": "D5", "phase": "Intervention", "freq": 10},
-      {"label": "D6", "phase": "Intervention", "freq": 14},
-      {"label": "D7", "phase": "Intervention", "freq": 6},
-      {"label": "D8", "phase": "Intervention", "freq": 11},
-      {"label": "D9", "phase": "Intervention", "freq": 4},
+      {
+          "date": base_dates[i],
+          "label": "خط الأساس" if i < 3 else "التدخل",
+          "phase": "Baseline" if i < 3 else "Intervention",
+          "freq": sample_freqs[i],
+      }
+      for i in range(9)
   ]
 
 if "completed_stages" not in st.session_state:
@@ -620,6 +624,7 @@ a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
 hov_col = st.session_state.cfg_hover_color
 
+# منع الترجمة التلقائية للمتصفح لتجنب تشويه المصطلحات وأخطاء React removeChild
 st.markdown(
     '<meta name="google" content="notranslate"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">',
     unsafe_allow_html=True,
@@ -1002,18 +1007,18 @@ def make_behavior_phase_chart_buf():
     top_y = max([r["freq"] for r in data] + [10]) * 1.22
     ax.set_ylim(0, top_y)
 
-  tick_labels = [_format_phase_tick_label(r["label"]) for r in data]
+  tick_labels = [_format_phase_tick_label(r.get("date", r.get("label", f"P{i+1}"))) for i, r in enumerate(data)]
   step = 1 if n_pts <= 10 else (2 if n_pts <= 20 else 3)
   tick_positions = list(range(0, n_pts, step))
   ax.set_xticks(tick_positions)
   ax.set_xticklabels(
       [tick_labels[i] for i in tick_positions],
       fontsize=8.2 if n_pts <= 14 else 7.5,
-      rotation=35 if any(len(t) > 4 or "/" in t for t in tick_labels) else 0,
-      ha="right" if any(len(t) > 4 or "/" in t for t in tick_labels) else "center",
+      rotation=35,
+      ha="right",
   )
   ax.set_ylabel("Frequency / Count")
-  ax.set_xlabel("Session / Date (MM/DD)")
+  ax.set_xlabel("Date (MM/DD)")
   ax.set_title(f"Behavioral Phase-Change Graph | Case {case_id}", color=p_col, fontweight="bold")
   ax.spines["top"].set_visible(False)
   ax.spines["right"].set_visible(False)
@@ -1180,9 +1185,11 @@ def add_doc_chart(doc, img_buf, width_in=5.8):
 
 def add_phase_log_to_doc(doc):
   if st.session_state.behavior_phase_data:
-    add_doc_h2(doc, tr("سجل القراءات التفصيلي (الرموز والتواريخ):", "Detailed Phase Reading Log:"))
-    for i, r in enumerate(st.session_state.behavior_phase_data):
-      add_doc_p(doc, f"D{i + 1} | {r['label']} | {r['phase']} | {r['freq']}", bullet=True)
+    add_doc_h2(doc, tr("سجل القراءات التفصيلي (التواريخ والمراحل):", "Detailed Phase Reading Log:"))
+    for r in st.session_state.behavior_phase_data:
+      dt_str = r.get("date", r.get("label", ""))
+      lbl_str = r.get("label", "")
+      add_doc_p(doc, f"{dt_str} | {r['phase']} | {lbl_str} | {r['freq']}", bullet=True)
 
 
 def build_assessments_summary_report(c_identity):
@@ -1856,23 +1863,23 @@ elif active == "mod_barriers":
   )
   st.session_state.behavior_phase_label = custom_lbl.strip() or tr("التدخل", "Intervention")
 
-  with st.expander(tr("+ إضافة قراءة جلسة / تاريخ للمرحلة", "+ Add Session / Date Point"), expanded=False):
-    b_c1, b_c2, b_c3 = st.columns(3)
-    b_lbl = b_c1.text_input(
-        tr("التسمية أو التاريخ (مثال: D14 أو 12/20):", "Label or Date (e.g. D14 or 12/20):"),
-        value=f"D{len(st.session_state.behavior_phase_data) + 1}",
-    )
-    b_phs = b_c2.selectbox(tr("المرحلة:", "Phase:"), ["Baseline", "Intervention"])
-    b_frq = b_c3.number_input(tr("التكرار / العدد:", "Frequency:"), 0, 100, 5)
+  with st.expander(tr("+ إضافة قراءة بتاريخ فعلي للمرحلة", "+ Add Dated Session Point"), expanded=False):
+    b_c1, b_c2, b_c3, b_c4 = st.columns([1.4, 1.2, 1.4, 1.0])
+    b_date = b_c1.date_input(tr("التاريخ:", "Date:"), value=datetime.date.today(), key="phase_date_input")
+    b_phs = b_c2.selectbox(tr("المرحلة:", "Phase:"), ["Baseline", "Intervention"], key="phase_stage_input")
+    b_note = b_c3.text_input(tr("تسمية / ملاحظة (اختياري):", "Label / Note (optional):"), placeholder=tr("مثال: تغيير الجدول", "e.g., Schedule shift"), key="phase_note_input")
+    b_frq = b_c4.number_input(tr("التكرار:", "Count:"), 0, 100, 5, key="phase_freq_input")
+
     col_add, col_undo = st.columns([2, 1])
-    if col_add.button(tr("إضافة القراءة", "Add Data Point")):
+    if col_add.button(tr("إضافة القراءة", "Add Data Point"), key="btn_add_phase_pt"):
       st.session_state.behavior_phase_data.append({
-          "label": b_lbl.strip() or f"D{len(st.session_state.behavior_phase_data) + 1}",
+          "date": b_date.strftime("%Y-%m-%d"),
+          "label": b_note.strip() or (tr("خط الأساس", "Baseline") if b_phs == "Baseline" else st.session_state.behavior_phase_label),
           "phase": b_phs,
           "freq": int(b_frq),
       })
       st.rerun()
-    if col_undo.button(tr("تراجع عن آخر قراءة", "Undo Last")) and st.session_state.behavior_phase_data:
+    if col_undo.button(tr("تراجع عن آخر قراءة", "Undo Last"), key="btn_undo_phase_pt") and st.session_state.behavior_phase_data:
       st.session_state.behavior_phase_data.pop()
       st.rerun()
 
@@ -1881,19 +1888,14 @@ elif active == "mod_barriers":
   if st.session_state.behavior_phase_data:
     log_rows = [
         {
-            tr("الرمز", "Code"): f"D{i + 1}",
-            tr("التسمية / التاريخ الكامل", "Label / Full Date"): r["label"],
+            tr("التاريخ الكامل", "Full Date"): r.get("date", r.get("label", "")),
             tr("المرحلة", "Phase"): r["phase"],
+            tr("التسمية / الملاحظة", "Label / Note"): r.get("label", ""),
             tr("التكرار / العدد", "Frequency"): r["freq"],
         }
-        for i, r in enumerate(st.session_state.behavior_phase_data)
+        for r in st.session_state.behavior_phase_data
     ]
-    st.caption(
-        tr(
-            "سجل القراءات التفصيلي (للاطلاع على التواريخ الكاملة دون ازدحام المحور):",
-            "Detailed reading log (keeps full dates readable without crowding the axis):",
-        )
-    )
+    st.caption(tr("سجل القراءات التفصيلي (التواريخ الكاملة والمرحلة والملاحظات):", "Detailed reading log (full dates, phase, notes, and counts):"))
     st.table(pd.DataFrame(log_rows))
 
   if high_barriers:
