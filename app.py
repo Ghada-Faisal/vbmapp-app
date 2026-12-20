@@ -440,6 +440,22 @@ if "transition_scores" not in st.session_state:
 if "grid_cells" not in st.session_state:
   st.session_state.grid_cells = {}
 
+# مسودات وأقفال الحفظ والتعديل لتجنب التغيير العرضي أثناء التصفح على الموبايل
+if "scores_draft" not in st.session_state:
+  st.session_state.scores_draft = st.session_state.scores.copy()
+if "scores_locked" not in st.session_state:
+  st.session_state.scores_locked = False
+
+if "barriers_draft" not in st.session_state:
+  st.session_state.barriers_draft = st.session_state.barriers.copy()
+if "barriers_locked" not in st.session_state:
+  st.session_state.barriers_locked = False
+
+if "transition_draft" not in st.session_state:
+  st.session_state.transition_draft = st.session_state.transition_scores.copy()
+if "transition_locked" not in st.session_state:
+  st.session_state.transition_locked = False
+
 # تسمية مرحلة التدخل مرنة وتهيئة بيانات أولية بتواريخ فعلية
 if "behavior_phase_label" not in st.session_state:
   st.session_state.behavior_phase_label = "Intervention"
@@ -720,6 +736,33 @@ th, td {{ text-align: {align_css} !important; font-family: 'Cairo', 'Plus Jakart
 """
 clean_css = "".join(line.strip() for line in raw_css.splitlines() if line.strip())
 st.markdown(f"<style>{clean_css}</style>", unsafe_allow_html=True)
+
+
+def render_lock_controls(prefix, locked_key, draft_key, target_key):
+  st_col, act_col1, act_col2 = st.columns([1.8, 1.0, 1.0])
+  is_locked = st.session_state[locked_key]
+  with st_col:
+    if is_locked:
+      st.success(tr("القيم محفوظة ومقفلة (لن تتغير أثناء التصفح)", "Values saved & locked against scroll edits"))
+    else:
+      st.info(tr("وضع التعديل: اضغط «حفظ القيم» لاعتمادها", "Edit mode: click Save Values to apply"))
+  with act_col1:
+    if is_locked:
+      if st.button(tr("تعديل القيم", "Edit Values"), key=f"btn_edit_{prefix}", use_container_width=True):
+        st.session_state[draft_key] = st.session_state[target_key].copy()
+        st.session_state[locked_key] = False
+        st.rerun()
+    else:
+      if st.button(tr("إلغاء التعديلات", "Discard"), key=f"btn_cancel_{prefix}", use_container_width=True):
+        st.session_state[draft_key] = st.session_state[target_key].copy()
+        st.session_state[locked_key] = True
+        st.rerun()
+  with act_col2:
+    if not is_locked:
+      if st.button(tr("حفظ القيم", "Save Values"), key=f"btn_save_{prefix}", use_container_width=True):
+        st.session_state[target_key] = st.session_state[draft_key].copy()
+        st.session_state[locked_key] = True
+        st.rerun()
 
 
 def calc_dev_age(total_pts):
@@ -1701,7 +1744,7 @@ if active == "admin" and st.session_state.admin_unlocked:
       st.success(tr("تم استيراد سجل الأسماء السري بنجاح!", "Confidential Registry imported!"))
       st.rerun()
 
-# التقييمات 1
+# التقييمات 1: المعالم النمائية (مع حفظ وقفل)
 elif active == "mod_milestones":
   guide_m = tr(
       "<strong>التعريف وآلية التطبيق:</strong> يقيس هذا الركن المهارات اللفظية والتعلمية والاجتماعية عبر <strong>170 معلماً</strong> موزعة على 3 مستويات نمائية (من 0 إلى 48 شهراً). تُمنح <strong>(1)</strong> نقطة للإتقان التام، <strong>(0.5)</strong> للإتقان الجزئي، و<strong>(0)</strong> عند الغياب.",
@@ -1709,40 +1752,40 @@ elif active == "mod_milestones":
   )
   st.markdown(f"<div class='guide-box'>{guide_m}</div>", unsafe_allow_html=True)
 
+  render_lock_controls("scores", "scores_locked", "scores_draft", "scores")
+
   tab1, tab2, tab3, tab_grid = st.tabs([
       tr("المجالات الأساسية (1-6)", "Core Domains (1-6)"),
       tr("الاجتماعية والصوتية (7-11)", "Social & Vocal (7-11)"),
       tr("الأكاديمية المتقدمة (12-16)", "Academic & Group (12-16)"),
       tr("شبكة تسجيل المعالم (1-15)", "Master Scoring Grid (1-15)"),
   ])
+
+  def render_score_inputs(keys_list):
+    for i in range(0, len(keys_list), 2):
+      cols = st.columns(2)
+      for j in range(2):
+        if i + j < len(keys_list):
+          k = keys_list[i + j]
+          max_v = float(DOMAIN_NAMES[k]["max"])
+          lbl = f"{DOMAIN_NAMES[k]['ar' if is_ar else 'en']} (/{int(max_v)})"
+          with cols[j]:
+            if st.session_state.scores_locked:
+              st.markdown(
+                  f"<div class='clinical-card'><strong>{lbl}:</strong> {fmt_num(st.session_state.scores[k])}</div>",
+                  unsafe_allow_html=True,
+              )
+            else:
+              st.session_state.scores_draft[k] = st.number_input(
+                  lbl, 0.0, max_v, float(st.session_state.scores_draft.get(k, st.session_state.scores[k])), 0.5, key=f"sc_d_{k}"
+              )
+
   with tab1:
-    c1, c2 = st.columns(2)
-    st.session_state.scores["Mand"] = c1.number_input(f"1. {DOMAIN_NAMES['Mand']['ar' if is_ar else 'en']} (/15)", 0.0, 15.0, st.session_state.scores["Mand"], 0.5)
-    st.session_state.scores["Tact"] = c2.number_input(f"2. {DOMAIN_NAMES['Tact']['ar' if is_ar else 'en']} (/15)", 0.0, 15.0, st.session_state.scores["Tact"], 0.5)
-    c3, c4 = st.columns(2)
-    st.session_state.scores["Listener"] = c3.number_input(f"3. {DOMAIN_NAMES['Listener']['ar' if is_ar else 'en']} (/15)", 0.0, 15.0, st.session_state.scores["Listener"], 0.5)
-    st.session_state.scores["VP-MTS"] = c4.number_input(f"4. {DOMAIN_NAMES['VP-MTS']['ar' if is_ar else 'en']} (/15)", 0.0, 15.0, st.session_state.scores["VP-MTS"], 0.5)
-    c5, c6 = st.columns(2)
-    st.session_state.scores["Play"] = c5.number_input(f"5. {DOMAIN_NAMES['Play']['ar' if is_ar else 'en']} (/15)", 0.0, 15.0, st.session_state.scores["Play"], 0.5)
-    st.session_state.scores["Social"] = c6.number_input(f"6. {DOMAIN_NAMES['Social']['ar' if is_ar else 'en']} (/15)", 0.0, 15.0, st.session_state.scores["Social"], 0.5)
-
+    render_score_inputs(["Mand", "Tact", "Listener", "VP-MTS", "Play", "Social"])
   with tab2:
-    c1, c2 = st.columns(2)
-    st.session_state.scores["Imitation"] = c1.number_input(f"7. {DOMAIN_NAMES['Imitation']['ar' if is_ar else 'en']} (/10)", 0.0, 10.0, st.session_state.scores["Imitation"], 0.5)
-    st.session_state.scores["Echoic"] = c2.number_input(f"8. {DOMAIN_NAMES['Echoic']['ar' if is_ar else 'en']} (/10)", 0.0, 10.0, st.session_state.scores["Echoic"], 0.5)
-    c3, c4 = st.columns(2)
-    st.session_state.scores["Vocal"] = c3.number_input(f"9. {DOMAIN_NAMES['Vocal']['ar' if is_ar else 'en']} (/5)", 0.0, 5.0, st.session_state.scores["Vocal"], 0.5)
-    st.session_state.scores["LRFFC"] = c4.number_input(f"10. {DOMAIN_NAMES['LRFFC']['ar' if is_ar else 'en']} (/10)", 0.0, 10.0, st.session_state.scores["LRFFC"], 0.5)
-    st.session_state.scores["Intraverbal"] = st.number_input(f"11. {DOMAIN_NAMES['Intraverbal']['ar' if is_ar else 'en']} (/10)", 0.0, 10.0, st.session_state.scores["Intraverbal"], 0.5)
-
+    render_score_inputs(["Imitation", "Echoic", "Vocal", "LRFFC", "Intraverbal"])
   with tab3:
-    c1, c2 = st.columns(2)
-    st.session_state.scores["Group"] = c1.number_input(f"12. {DOMAIN_NAMES['Group']['ar' if is_ar else 'en']} (/10)", 0.0, 10.0, st.session_state.scores["Group"], 0.5)
-    st.session_state.scores["Linguistic"] = c2.number_input(f"13. {DOMAIN_NAMES['Linguistic']['ar' if is_ar else 'en']} (/10)", 0.0, 10.0, st.session_state.scores["Linguistic"], 0.5)
-    c3, c4 = st.columns(2)
-    st.session_state.scores["Reading"] = c3.number_input(f"14. {DOMAIN_NAMES['Reading']['ar' if is_ar else 'en']} (/5)", 0.0, 5.0, st.session_state.scores["Reading"], 0.5)
-    st.session_state.scores["Writing"] = c4.number_input(f"15. {DOMAIN_NAMES['Writing']['ar' if is_ar else 'en']} (/5)", 0.0, 5.0, st.session_state.scores["Writing"], 0.5)
-    st.session_state.scores["Math"] = st.number_input(f"16. {DOMAIN_NAMES['Math']['ar' if is_ar else 'en']} (/5)", 0.0, 5.0, st.session_state.scores["Math"], 0.5)
+    render_score_inputs(["Group", "Linguistic", "Reading", "Writing", "Math"])
 
   with tab_grid:
     grid_domain = st.selectbox(tr("اختاري المجال لتسجيل معالمه تفصيلياً:", "Select Domain for Milestone Grid:"), list(DOMAIN_NAMES.keys()), format_func=lambda x: DOMAIN_NAMES[x]["ar" if is_ar else "en"])
@@ -1754,33 +1797,30 @@ elif active == "mod_milestones":
       st.session_state.grid_cells[grid_domain] = {i: 0.0 for i in range(1, 16)}
 
     if grid_domain in level_1_domains:
-      lvl1_txt = tr("المستوى الأول (0–18 شهراً | معالم 1 – 5)", "Level 1 (0–18 mos | Milestones 1–5)")
-      st.markdown(f"<div class='lvl-header-1'>{lvl1_txt}</div>", unsafe_allow_html=True)
+      st.markdown(f"<div class='lvl-header-1'>{tr('المستوى الأول (0–18 شهراً | معالم 1 – 5)', 'Level 1 (0–18 mos | Milestones 1–5)')}</div>", unsafe_allow_html=True)
       cols_l1 = st.columns(5)
       for idx, m_num in enumerate(range(1, 6)):
         with cols_l1[idx]:
           st.session_state.grid_cells[grid_domain][m_num] = st.selectbox(f"M{m_num}", [0.0, 0.5, 1.0], index=[0.0, 0.5, 1.0].index(st.session_state.grid_cells[grid_domain].get(m_num, 0.0)), key=f"g_{grid_domain}_{m_num}")
 
     if grid_domain in level_2_domains:
-      lvl2_txt = tr("المستوى الثاني (18–30 شهراً | معالم 6 – 10)", "Level 2 (18–30 mos | Milestones 6–10)")
-      st.markdown(f"<div class='lvl-header-2'>{lvl2_txt}</div>", unsafe_allow_html=True)
+      st.markdown(f"<div class='lvl-header-2'>{tr('المستوى الثاني (18–30 شهراً | معالم 6 – 10)', 'Level 2 (18–30 mos | Milestones 6–10)')}</div>", unsafe_allow_html=True)
       cols_l2 = st.columns(5)
       for idx, m_num in enumerate(range(6, 11)):
         with cols_l2[idx]:
           st.session_state.grid_cells[grid_domain][m_num] = st.selectbox(f"M{m_num}", [0.0, 0.5, 1.0], index=[0.0, 0.5, 1.0].index(st.session_state.grid_cells[grid_domain].get(m_num, 0.0)), key=f"g_{grid_domain}_{m_num}")
 
     if grid_domain in level_3_domains:
-      lvl3_txt = tr("المستوى الثالث (30–48 شهراً | معالم 11 – 15)", "Level 3 (30–48 mos | Milestones 11–15)")
-      st.markdown(f"<div class='lvl-header-3'>{lvl3_txt}</div>", unsafe_allow_html=True)
+      st.markdown(f"<div class='lvl-header-3'>{tr('المستوى الثالث (30–48 شهراً | معالم 11 – 15)', 'Level 3 (30–48 mos | Milestones 11–15)')}</div>", unsafe_allow_html=True)
       cols_l3 = st.columns(5)
       for idx, m_num in enumerate(range(11, 16)):
         with cols_l3[idx]:
           st.session_state.grid_cells[grid_domain][m_num] = st.selectbox(f"M{m_num}", [0.0, 0.5, 1.0], index=[0.0, 0.5, 1.0].index(st.session_state.grid_cells[grid_domain].get(m_num, 0.0)), key=f"g_{grid_domain}_{m_num}")
 
     grid_sum = sum(st.session_state.grid_cells[grid_domain].values())
-    btn_apply_txt = tr(f"اعتماد مجموع الشبكة ({fmt_num(grid_sum)} نقطة)", f"Apply Grid Total ({fmt_num(grid_sum)} pts)")
-    if st.button(btn_apply_txt):
+    if st.button(tr(f"اعتماد مجموع الشبكة ({fmt_num(grid_sum)} نقطة)", f"Apply Grid Total ({fmt_num(grid_sum)} pts)")):
       st.session_state.scores[grid_domain] = grid_sum
+      st.session_state.scores_draft[grid_domain] = grid_sum
       st.success(tr("تم التحديث بنجاح!", "Score updated!"))
       st.rerun()
 
@@ -1792,8 +1832,7 @@ elif active == "mod_milestones":
   st.image(ms_chart_buf, use_container_width=True)
 
   findings = get_clinical_findings()
-  findings_hdr = tr("الاستنتاج الإكلينيكي وتحديد الأولويات:", "Clinical Reasoning & Priorities:")
-  st.markdown(f"<div style='font-size:13px; color:{p_col}; font-weight:800; margin:8px 0;'>{findings_hdr}</div>", unsafe_allow_html=True)
+  st.markdown(f"<div style='font-size:13px; color:{p_col}; font-weight:800; margin:8px 0;'>{tr('الاستنتاج الإكلينيكي وتحديد الأولويات:', 'Clinical Reasoning & Priorities:')}</div>", unsafe_allow_html=True)
   for f in findings:
     st.markdown(f"<div class='clinical-card'>{f}</div>", unsafe_allow_html=True)
 
@@ -1813,21 +1852,43 @@ elif active == "mod_milestones":
   if st.download_button(tr("↓ سحب تقرير تقييم المعالم بالرسم البياني (Word)", "↓ Export Milestones Visual Report (Word)"), data=rep_bytes, file_name=rep_fname, use_container_width=True):
     archive_report(doc_title, "Assessment (.docx)", rep_fname, rep_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_milestones")
 
-# التقييمات 2 + الرسم البياني السلوكي المرحلي (Phase-Change Graph) + جدول مرجعي
+# التقييمات 2: عوائق التعلم (مع حفظ وقفل) + الرسم البياني السلوكي المرحلي
 elif active == "mod_barriers":
   guide_b = tr(
       "<strong>التعريف وآلية التطبيق:</strong> يفحص هذا القسم <strong>24 عائقاً</strong> سلوكياً ونمائياً على مقياس من (0 إلى 4)، ويتضمن مخططاً سلوكياً مرحلياً (<code>Baseline</code> vs. <code>Phase-Change</code>) لتوثيق أثر خطة التدخل السلوكي (BIP).",
       "<strong>Overview & Scoring:</strong> Assesses <strong>24 behavioral & learning barriers</strong> (0–4 scale) and includes a Phase-Change line graph (<code>Baseline</code> vs. intervention) to track BIP outcomes.",
   )
   st.markdown(f"<div class='guide-box'>{guide_b}</div>", unsafe_allow_html=True)
+
+  render_lock_controls("barriers", "barriers_locked", "barriers_draft", "barriers")
+
   bar_items = list(st.session_state.barriers.items())
-  for i in range(0, len(bar_items), 2):
-    cols = st.columns(2)
-    for j in range(2):
-      if i + j < len(bar_items):
-        b_name, b_val = bar_items[i + j]
-        with cols[j]:
-          st.session_state.barriers[b_name] = st.slider(b_name, 0, 4, b_val, key=f"b_{i+j}")
+  with st.form("barriers_form", clear_on_submit=False):
+    for i in range(0, len(bar_items), 2):
+      cols = st.columns(2)
+      for j in range(2):
+        if i + j < len(bar_items):
+          b_name, _ = bar_items[i + j]
+          curr_draft = st.session_state.barriers_draft.get(b_name, st.session_state.barriers[b_name])
+          with cols[j]:
+            if st.session_state.barriers_locked:
+              st.markdown(
+                  f"<div class='clinical-card'><strong>{b_name}</strong>: {st.session_state.barriers[b_name]} / 4</div>",
+                  unsafe_allow_html=True,
+              )
+            else:
+              st.session_state.barriers_draft[b_name] = st.slider(
+                  b_name, 0, 4, int(curr_draft), key=f"b_draft_{i+j}"
+              )
+    submitted = st.form_submit_button(
+        tr("حفظ واعتماد القيم", "Save & Apply Values"),
+        disabled=st.session_state.barriers_locked,
+        use_container_width=True,
+    )
+    if submitted and not st.session_state.barriers_locked:
+      st.session_state.barriers = st.session_state.barriers_draft.copy()
+      st.session_state.barriers_locked = True
+      st.rerun()
 
   high_barriers = {k: v for k, v in st.session_state.barriers.items() if v >= 3}
   m1, m2 = st.columns(2)
@@ -1840,27 +1901,11 @@ elif active == "mod_barriers":
       f"<div class='section-header-pill'><i class='bi bi-activity' style='color:{a_col};'></i> {tr('الرسم البياني السلوكي المرحلي (تتبع التكرار عبر المراحل):', 'Behavioral Phase-Change Line Graph:')}</div>",
       unsafe_allow_html=True,
   )
-  preset_protocols = [
-      tr("مخصص", "Custom"),
-      "DRA & FCT",
-      "FCT",
-      "DRA",
-      "NCR",
-      "EXT",
-      "DRO",
-  ]
+  preset_protocols = [tr("مخصص", "Custom"), "DRA & FCT", "FCT", "DRA", "NCR", "EXT", "DRO"]
   p_sel, p_txt = st.columns([1.2, 2.0])
-  chosen_preset = p_sel.selectbox(
-      tr("بروتوكول التدخل:", "Protocol:"),
-      preset_protocols,
-      key="phase_protocol_preset",
-  )
+  chosen_preset = p_sel.selectbox(tr("بروتوكول التدخل:", "Protocol:"), preset_protocols, key="phase_protocol_preset")
   default_custom = st.session_state.behavior_phase_label if chosen_preset == preset_protocols[0] else chosen_preset
-  custom_lbl = p_txt.text_input(
-      tr("تسمية مرحلة التدخل:", "Intervention Phase Label:"),
-      value=default_custom,
-      key="phase_protocol_input",
-  )
+  custom_lbl = p_txt.text_input(tr("تسمية مرحلة التدخل:", "Intervention Phase Label:"), value=default_custom, key="phase_protocol_input")
   st.session_state.behavior_phase_label = custom_lbl.strip() or tr("التدخل", "Intervention")
 
   with st.expander(tr("+ إضافة قراءة بتاريخ فعلي للمرحلة", "+ Add Dated Session Point"), expanded=False):
@@ -1918,20 +1963,41 @@ elif active == "mod_barriers":
   if st.download_button(tr("↓ سحب تقرير عوائق التعلم بالرسم البياني (Word)", "↓ Export Barriers Visual Report (Word)"), data=b_bytes, file_name=b_fname, use_container_width=True):
     archive_report(doc_b_title, "Assessment (.docx)", b_fname, b_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_barriers")
 
-# التقييمات 3
+# التقييمات 3: الجاهزية الانتقالية (مع حفظ وقفل)
 elif active == "mod_transition":
   guide_t = tr(
       "<strong>التعريف وآلية التطبيق:</strong> معيار إكلينيكي لتحديد التنسيب التعليمي الأنسب ونقل الطفل نحو البيئة الأقل تقييداً (LRE) عبر <strong>18 محوراً</strong> (من 1 إلى 5 نقاط = 90 نقطة).",
       "<strong>Overview & LRE Placement:</strong> Clinical benchmark across <strong>18 axes</strong> (1–5 scale, max 90) to guide placement toward the Least Restrictive Environment (LRE).",
   )
   st.markdown(f"<div class='guide-box'>{guide_t}</div>", unsafe_allow_html=True)
-  for i in range(0, len(TRANSITION_AXES), 2):
-    cols_tr = st.columns(2)
-    for j in range(2):
-      if i + j < len(TRANSITION_AXES):
-        ax_ar, ax_en = TRANSITION_AXES[i + j]
-        with cols_tr[j]:
-          st.session_state.transition_scores[ax_ar] = st.slider(ax_ar if is_ar else ax_en, 1, 5, st.session_state.transition_scores[ax_ar], key=f"tr_{i+j}")
+
+  render_lock_controls("transition", "transition_locked", "transition_draft", "transition_scores")
+
+  with st.form("transition_form", clear_on_submit=False):
+    for i in range(0, len(TRANSITION_AXES), 2):
+      cols_tr = st.columns(2)
+      for j in range(2):
+        if i + j < len(TRANSITION_AXES):
+          ax_ar, ax_en = TRANSITION_AXES[i + j]
+          lbl = ax_ar if is_ar else ax_en
+          curr_draft = st.session_state.transition_draft.get(ax_ar, st.session_state.transition_scores[ax_ar])
+          with cols_tr[j]:
+            if st.session_state.transition_locked:
+              st.markdown(
+                  f"<div class='clinical-card'><strong>{lbl}</strong>: {st.session_state.transition_scores[ax_ar]} / 5</div>",
+                  unsafe_allow_html=True,
+              )
+            else:
+              st.session_state.transition_draft[ax_ar] = st.slider(lbl, 1, 5, int(curr_draft), key=f"tr_draft_{i+j}")
+    submitted_tr = st.form_submit_button(
+        tr("حفظ واعتماد القيم", "Save & Apply Values"),
+        disabled=st.session_state.transition_locked,
+        use_container_width=True,
+    )
+    if submitted_tr and not st.session_state.transition_locked:
+      st.session_state.transition_scores = st.session_state.transition_draft.copy()
+      st.session_state.transition_locked = True
+      st.rerun()
 
   t_total = sum(st.session_state.transition_scores.values())
   placement_msg = get_placement_recommendation(t_total)
