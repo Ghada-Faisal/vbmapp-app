@@ -155,9 +155,9 @@ ALL_MODULES_META = [
     {
         "id": "mod_barriers",
         "stage": "eval",
-        "bi": "bi-shield-exclamation",
         "stage_ar": "قسم التقييمات الإكلينيكية",
         "stage_en": "Clinical Assessments",
+        "bi": "bi-shield-exclamation",
         "title_ar": "تقييم عوائق التعلم (24 عائقاً)",
         "title_en": "Barriers Assessment (24)",
         "sub_ar": "تحديد أولويات التدخل السلوكي (BIP) + تقرير بالرسم البياني",
@@ -166,9 +166,9 @@ ALL_MODULES_META = [
     {
         "id": "mod_transition",
         "stage": "eval",
-        "bi": "bi-signpost-split",
         "stage_ar": "قسم التقييمات الإكلينيكية",
         "stage_en": "Clinical Assessments",
+        "bi": "bi-signpost-split",
         "title_ar": "تقييم الجاهزية الانتقالية (18 محوراً)",
         "title_en": "Transition Assessment (18)",
         "sub_ar": "تحديد التنسيب التعليمي (LRE) + تقرير بالرسم البياني",
@@ -177,9 +177,9 @@ ALL_MODULES_META = [
     {
         "id": "mod_spa",
         "stage": "eval",
-        "bi": "bi-sliders2",
         "stage_ar": "قسم التقييمات الإكلينيكية",
         "stage_en": "Clinical Assessments",
+        "bi": "bi-sliders2",
         "title_ar": "تقييم المعززات (SPA) + الرسم البياني",
         "title_en": "Stimulus Preference Assessment (SPA)",
         "sub_ar": "المفرد، المزدوج، المتعدد، السلوك الحر + تقرير مصوّر",
@@ -188,9 +188,9 @@ ALL_MODULES_META = [
     {
         "id": "mod_itp",
         "stage": "train",
-        "bi": "bi-journal-check",
         "stage_ar": "قسم التدريب والملحقات",
         "stage_en": "Training & Follow-up",
+        "bi": "bi-journal-check",
         "title_ar": "خطة البرامج التدريبية (ITP)",
         "title_en": "Individualized Treatment Plan (ITP)",
         "sub_ar": "ترتيب الأولويات وبناء البرامج + وثيقة الخطة",
@@ -199,9 +199,9 @@ ALL_MODULES_META = [
     {
         "id": "mod_dtt",
         "stage": "train",
-        "bi": "bi-ui-checks-grid",
         "stage_ar": "قسم التدريب والملحقات",
         "stage_en": "Training & Follow-up",
+        "bi": "bi-ui-checks-grid",
         "title_ar": "التدريب (DTT / DTI) وتصحيح الأخطاء",
         "title_en": "DTT / DTI & Error Correction",
         "sub_ar": "المساعدات، الاقتران، المراحل + ورقة 10 محاولات",
@@ -210,9 +210,9 @@ ALL_MODULES_META = [
     {
         "id": "mod_appendages",
         "stage": "train",
-        "bi": "bi-graph-up-arrow",
         "stage_ar": "قسم التدريب والملحقات",
         "stage_en": "Training & Follow-up",
+        "bi": "bi-graph-up-arrow",
         "title_ar": "ملحقات التدريب الرسمية",
         "title_en": "Official Training Appendages",
         "sub_ar": "التتبع، الرسم التراكمي، الفحص Y/N، المتقن + التقرير",
@@ -221,9 +221,9 @@ ALL_MODULES_META = [
     {
         "id": "mod_prepost",
         "stage": "train",
-        "bi": "bi-bar-chart-line",
         "stage_ar": "قسم التدريب والملحقات",
         "stage_en": "Training & Follow-up",
+        "bi": "bi-bar-chart-line",
         "title_ar": "المقارنة القبلية والبعدية",
         "title_en": "Pre / Post Assessment Comparison",
         "sub_ar": "قياس الأثر النمائي + تقرير المقارنة المصوّر",
@@ -232,9 +232,9 @@ ALL_MODULES_META = [
     {
         "id": "mod_family_archive",
         "stage": "train",
-        "bi": "bi-folder2-open",
         "stage_ar": "قسم التدريب والملحقات",
         "stage_en": "Training & Follow-up",
+        "bi": "bi-folder2-open",
         "title_ar": "تقرير الأسرة، التقرير الشامل والأرشيف",
         "title_en": "Family Report, Master Report & Archive",
         "sub_ar": "التقرير النهائي المجمّع بالرسوم، الأرشيف، وملف Excel",
@@ -440,6 +440,22 @@ if "transition_scores" not in st.session_state:
 if "grid_cells" not in st.session_state:
   st.session_state.grid_cells = {}
 
+# بيانات الرسم السلوكي المرحلي (Phase-Change Line Graph) المستوحى من المرجع
+if "behavior_phase_label" not in st.session_state:
+  st.session_state.behavior_phase_label = "DRA & FCT"
+if "behavior_phase_data" not in st.session_state:
+  st.session_state.behavior_phase_data = [
+      {"label": "D1", "phase": "Baseline", "freq": 15},
+      {"label": "D2", "phase": "Baseline", "freq": 19},
+      {"label": "D3", "phase": "Baseline", "freq": 13},
+      {"label": "D4", "phase": "Intervention", "freq": 17},
+      {"label": "D5", "phase": "Intervention", "freq": 10},
+      {"label": "D6", "phase": "Intervention", "freq": 14},
+      {"label": "D7", "phase": "Intervention", "freq": 6},
+      {"label": "D8", "phase": "Intervention", "freq": 11},
+      {"label": "D9", "phase": "Intervention", "freq": 4},
+  ]
+
 if "completed_stages" not in st.session_state:
   st.session_state.completed_stages = set()
 if "reports_archive" not in st.session_state:
@@ -605,7 +621,6 @@ a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
 hov_col = st.session_state.cfg_hover_color
 
-# منع الترجمة التلقائية للمتصفح لتجنب تشويه المصطلحات وأخطاء React removeChild
 st.markdown(
     '<meta name="google" content="notranslate"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">',
     unsafe_allow_html=True,
@@ -905,6 +920,7 @@ def make_cumulative_chart_buf():
   return img_buf
 
 
+# مخطط النقاط المتصلة (Connected Dot Plot) للمقارنة القبلية والبعدية
 def make_prepost_chart_buf():
   plt.close("all")
   fig, ax = plt.subplots(figsize=(8.5, 6.2))
@@ -912,15 +928,79 @@ def make_prepost_chart_buf():
   ax.set_facecolor(bg_col)
   d_list = list(st.session_state.scores.keys())[::-1]
   y_p = np.arange(len(d_list))
-  ax.barh(y_p - 0.18, [st.session_state.pre_scores[k] for k in d_list], height=0.36, color="#94A3B8", label="Pre (Baseline)")
-  ax.barh(y_p + 0.18, [st.session_state.scores[k] for k in d_list], height=0.36, color=p_col, label="Post (Current)")
+  pre_vals = [st.session_state.pre_scores[k] for k in d_list]
+  post_vals = [st.session_state.scores[k] for k in d_list]
+
+  for y_i, pre_v, post_v in zip(y_p, pre_vals, post_vals):
+    line_col = a_col if post_v >= pre_v else "#CBD5E1"
+    ax.plot([pre_v, post_v], [y_i, y_i], color=line_col, linewidth=2.2, alpha=0.9, zorder=2)
+
+  ax.scatter(pre_vals, y_p, color="#94A3B8", s=60, label="Pre (Baseline)", zorder=3)
+  ax.scatter(post_vals, y_p, color=p_col, s=72, label="Post (Current)", zorder=4)
+
   ax.set_yticks(y_p)
   ax.set_yticklabels(d_list)
-  ax.set_xlim(0, 16)
+  ax.set_xlim(0, 16.2)
   ax.spines["top"].set_visible(False)
   ax.spines["right"].set_visible(False)
-  ax.set_title(f"Pre vs. Post Milestones Comparison | Case {case_id}", color=p_col, fontweight="bold")
+  ax.set_xlabel("Score")
+  ax.set_title(f"Pre vs. Post Connected Profile | Case {case_id}", color=p_col, fontweight="bold")
+  ax.grid(axis="x", linestyle=":", alpha=0.55)
   ax.legend(loc="lower right")
+  img_buf = io.BytesIO()
+  fig.savefig(img_buf, format="png", dpi=200, bbox_inches="tight")
+  plt.close(fig)
+  img_buf.seek(0)
+  return img_buf
+
+
+# رسم بياني سلوكي مرحلي (Phase-Change Line Graph) مستوحى من المرجع
+def make_behavior_phase_chart_buf():
+  plt.close("all")
+  data = st.session_state.behavior_phase_data
+  base_pts = [(i, r) for i, r in enumerate(data) if r["phase"] == "Baseline"]
+  int_pts = [(i, r) for i, r in enumerate(data) if r["phase"] != "Baseline"]
+
+  fig, ax = plt.subplots(figsize=(8.8, 4.6))
+  fig.patch.set_facecolor("#FFFFFF")
+  ax.set_facecolor(bg_col)
+
+  if base_pts:
+    bx = [i for i, _ in base_pts]
+    by = [r["freq"] for _, r in base_pts]
+    ax.plot(bx, by, marker="o", color=p_col, linewidth=2.4, markersize=7, label="Baseline", zorder=3)
+    for x_i, y_i in zip(bx, by):
+      ax.annotate(f"{int(y_i)}", (x_i, y_i), textcoords="offset points", xytext=(0, 8), ha="center", fontsize=8.5, fontweight="bold", color=p_col)
+
+  if int_pts:
+    ix = [i for i, _ in int_pts]
+    iy = [r["freq"] for _, r in int_pts]
+    phase_lbl = st.session_state.behavior_phase_label or "Intervention"
+    ax.plot(ix, iy, marker="o", color=a_col, linewidth=2.4, markersize=7, label=phase_lbl, zorder=3)
+    for x_i, y_i in zip(ix, iy):
+      ax.annotate(f"{int(y_i)}", (x_i, y_i), textcoords="offset points", xytext=(0, 8), ha="center", fontsize=8.5, fontweight="bold", color=a_col)
+
+  if base_pts and int_pts:
+    phase_x = int_pts[0][0] - 0.5
+    ax.axvline(phase_x, color="#2563EB", linestyle="--", linewidth=1.8, label="Phase-Change Line")
+    top_y = max([r["freq"] for r in data] + [10]) * 1.16
+    ax.text(base_pts[-1][0] / 2, top_y * 0.94, "Baseline", ha="center", fontsize=9.5, fontweight="bold", color=p_col)
+    ax.text((int_pts[0][0] + int_pts[-1][0]) / 2, top_y * 0.94, st.session_state.behavior_phase_label or "Intervention", ha="center", fontsize=9.5, fontweight="bold", color=a_col)
+    ax.set_ylim(0, top_y)
+  else:
+    top_y = max([r["freq"] for r in data] + [10]) * 1.2
+    ax.set_ylim(0, top_y)
+
+  ax.set_xticks(range(len(data)))
+  ax.set_xticklabels([r["label"] for r in data], fontsize=8.5)
+  ax.set_ylabel("Frequency / Count")
+  ax.set_xlabel("Session / Date")
+  ax.set_title(f"Behavioral Phase-Change Graph | Case {case_id}", color=p_col, fontweight="bold")
+  ax.spines["top"].set_visible(False)
+  ax.spines["right"].set_visible(False)
+  ax.grid(axis="y", linestyle=":", alpha=0.55)
+  ax.legend(loc="upper right", fontsize=8)
+
   img_buf = io.BytesIO()
   fig.savefig(img_buf, format="png", dpi=200, bbox_inches="tight")
   plt.close(fig)
@@ -1095,6 +1175,8 @@ def build_assessments_summary_report(c_identity):
   add_doc_h2(doc, tr("2. عوائق التعلم (24 عائقاً):", "2. Barriers Assessment (24):"))
   add_doc_p(doc, tr(f"إجمالي عبء العوائق: {total_barriers} من 96", f"Total Barriers: {total_barriers}/96"))
   add_doc_chart(doc, make_barriers_chart_buf())
+  add_doc_h2(doc, tr("الرسم السلوكي المرحلي (Phase-Change Graph):", "Behavioral Phase-Change Graph:"))
+  add_doc_chart(doc, make_behavior_phase_chart_buf())
 
   add_doc_h2(doc, tr("3. الجاهزية الانتقالية (18 محوراً):", "3. Transition Assessment (18):"))
   add_doc_p(doc, tr(f"الدرجة الكلية: {total_transition} من 90 | {get_placement_recommendation(total_transition)}", f"Score: {total_transition}/90 | {get_placement_recommendation(total_transition)}"))
@@ -1130,13 +1212,14 @@ def build_master_comprehensive_report(c_identity):
     add_doc_p(doc, f"{DOMAIN_NAMES[k]['ar' if is_ar else 'en']}: {fmt_num(v)} / {DOMAIN_NAMES[k]['max']}", bullet=True)
   add_doc_chart(doc, make_milestones_chart_buf())
 
-  add_doc_h2(doc, tr("ثانياً: تحليل عوائق التعلم (24 عائقاً)", "2. Learning Barriers Assessment (24)"))
+  add_doc_h2(doc, tr("ثانياً: تحليل عوائق التعلم (24 عائقاً) والرسم السلوكي المرحلي", "2. Learning Barriers Assessment (24) & Phase-Change Graph"))
   add_doc_p(doc, tr(f"إجمالي عبء العوائق: {total_barriers} من 96", f"Total Barriers Burden: {total_barriers} / 96"))
   for b_k, b_v in st.session_state.barriers.items():
     b_clean = b_k.split(" / ")[0] if is_ar else (b_k.split(" / ")[1] if " / " in b_k else b_k)
     if b_v >= 2:
       add_doc_p(doc, f"{b_clean}: {b_v} / 4", bullet=True)
   add_doc_chart(doc, make_barriers_chart_buf())
+  add_doc_chart(doc, make_behavior_phase_chart_buf())
 
   add_doc_h2(doc, tr("ثالثاً: تقييم الجاهزية الانتقالية (18 محوراً) والتنسيب التعليمي", "3. Transition Assessment (18 Axes) & LRE Placement"))
   add_doc_p(doc, tr(f"درجة الجاهزية الانتقالية: {total_transition} من 90", f"Transition Total Score: {total_transition} / 90"))
@@ -1695,11 +1778,11 @@ elif active == "mod_milestones":
   if st.download_button(tr("↓ سحب تقرير تقييم المعالم بالرسم البياني (Word)", "↓ Export Milestones Visual Report (Word)"), data=rep_bytes, file_name=rep_fname, use_container_width=True):
     archive_report(doc_title, "Assessment (.docx)", rep_fname, rep_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_milestones")
 
-# التقييمات 2
+# التقييمات 2 + الرسم البياني السلوكي المرحلي (Phase-Change Graph)
 elif active == "mod_barriers":
   guide_b = tr(
-      "<strong>التعريف وآلية التطبيق:</strong> يفحص هذا القسم <strong>24 عائقاً</strong> سلوكياً ونمائياً على مقياس من (0 إلى 4): (0–1) غائب/أدنى، (2) متوسط يتطلب تعديل التدريس، (3–4) حرج وشديد يتطلب خطة تدخل سلوكي مخصصة (BIP).",
-      "<strong>Overview & Scoring:</strong> Assesses <strong>24 behavioral & learning barriers</strong> on a 0–4 scale: (0–1) Minimal, (2) Moderate requiring instructional modification, (3–4) Severe requiring an individualized Behavior Intervention Plan (BIP).",
+      "<strong>التعريف وآلية التطبيق:</strong> يفحص هذا القسم <strong>24 عائقاً</strong> سلوكياً ونمائياً على مقياس من (0 إلى 4)، ويتضمن مخططاً سلوكياً مرحلياً (<code>Baseline</code> vs. <code>Phase-Change</code>) لتوثيق أثر خطة التدخل السلوكي (BIP).",
+      "<strong>Overview & Scoring:</strong> Assesses <strong>24 behavioral & learning barriers</strong> (0–4 scale) and includes a Phase-Change line graph (<code>Baseline</code> vs. intervention) to track BIP outcomes.",
   )
   st.markdown(f"<div class='guide-box'>{guide_b}</div>", unsafe_allow_html=True)
   bar_items = list(st.session_state.barriers.items())
@@ -1718,6 +1801,26 @@ elif active == "mod_barriers":
 
   st.image(make_barriers_chart_buf(), use_container_width=True)
 
+  st.markdown(
+      f"<div class='section-header-pill'><i class='bi bi-activity' style='color:{a_col};'></i> {tr('الرسم البياني السلوكي المرحلي (تتبع التكرار عبر المراحل):', 'Behavioral Phase-Change Line Graph:')}</div>",
+      unsafe_allow_html=True,
+  )
+  p_col_lbl, p_col_btn = st.columns([3, 1])
+  st.session_state.behavior_phase_label = p_col_lbl.text_input(
+      tr("تسمية مرحلة التدخل (مثل: DRA & FCT):", "Intervention Phase Label (e.g., DRA & FCT):"),
+      value=st.session_state.behavior_phase_label,
+  )
+  with st.expander(tr("+ إضافة قراءة جلسة / تاريخ للمرحلة", "+ Add Session / Date Point"), expanded=False):
+    b_c1, b_c2, b_c3 = st.columns(3)
+    b_lbl = b_c1.text_input(tr("التسمية / التاريخ:", "Label / Date:"), value=f"D{len(st.session_state.behavior_phase_data) + 1}")
+    b_phs = b_c2.selectbox(tr("المرحلة:", "Phase:"), ["Baseline", "Intervention"])
+    b_frq = b_c3.number_input(tr("التكرار / العدد:", "Frequency:"), 0, 100, 5)
+    if st.button(tr("إضافة القراءة", "Add Data Point")):
+      st.session_state.behavior_phase_data.append({"label": b_lbl, "phase": b_phs, "freq": int(b_frq)})
+      st.rerun()
+
+  st.image(make_behavior_phase_chart_buf(), use_container_width=True)
+
   if high_barriers:
     for hb, score in high_barriers.items():
       st.warning(f"**{hb} ({score}/4):** {tr('يتطلب خطة تدخل سلوكي مخصصة (BIP).', 'Requires targeted BIP intervention.')}")
@@ -1729,11 +1832,12 @@ elif active == "mod_barriers":
     b_clean = b_k.split(" / ")[0] if is_ar else (b_k.split(" / ")[1] if " / " in b_k else b_k)
     add_doc_p(doc_b, f"{b_clean}: {b_v} / 4", bullet=True)
   add_doc_chart(doc_b, make_barriers_chart_buf())
+  add_doc_chart(doc_b, make_behavior_phase_chart_buf())
   buf_b = io.BytesIO()
   doc_b.save(buf_b)
   b_bytes = buf_b.getvalue()
   b_fname = f"Puzzle_Assess_Barriers_{case_id}_{today_str}.docx"
-  if st.download_button(tr("↓ سحب تقرير عوائق التعلم بالرسم البياني (Word)", "↓ Export Barriers Visual Report (Word)"), data=b_bytes, file_name=b_fname, use_container_width=True):
+  if st.download_button(tr("↓ سحب تقرير عوائق التعلم بالرسوم البيانية (Word)", "↓ Export Barriers Visual Report (Word)"), data=b_bytes, file_name=b_fname, use_container_width=True):
     archive_report(doc_b_title, "Assessment (.docx)", b_fname, b_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_barriers")
 
 # التقييمات 3
@@ -2169,7 +2273,7 @@ elif active == "mod_appendages":
   if st.download_button(tr("↓ سحب تقرير الملحقات التدريبية بالرسم التراكمي (Word)", "↓ Export Training Appendages Visual Report (Word)"), data=app_bytes, file_name=app_fname, use_container_width=True):
     archive_report(doc_app_title, "Training (.docx)", app_fname, app_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_appendages")
 
-# التدريب 4
+# التدريب 4: مخطط النقاط المتصلة (Connected Dot Plot)
 elif active == "mod_prepost":
   with st.expander(tr("تعديل درجات التقييم القبلي (Baseline)", "Edit Baseline (Pre) Scores"), expanded=False):
     pre_keys = list(st.session_state.pre_scores.keys())
