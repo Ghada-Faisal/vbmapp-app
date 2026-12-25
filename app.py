@@ -79,8 +79,9 @@ def extract_initials(full_name):
   return f"{words[0][0]}. {words[1][0]}."
 
 
-def get_logo_base64():
-  for fname in [
+@st.cache_data(show_spinner=False)
+def load_logo_cached():
+  candidates = [
       "logo.png",
       "logo.jpg",
       "logo.jpeg",
@@ -88,18 +89,19 @@ def get_logo_base64():
       "Logo.jpg",
       "c4bf9664.jpeg",
       "c4bf9664.jpg",
-  ]:
+  ]
+  for fname in candidates:
     if os.path.exists(fname):
       with open(fname, "rb") as f:
         return base64.b64encode(f.read()).decode(), fname
-  for f in os.listdir("."):
+  for f in sorted(os.listdir(".")):
     if f.lower().endswith((".png", ".jpg", ".jpeg")):
       with open(f, "rb") as img_f:
         return base64.b64encode(img_f.read()).decode(), f
   return None, None
 
 
-logo_b64, logo_filename = get_logo_base64()
+logo_b64, logo_filename = load_logo_cached()
 
 DOMAIN_NAMES = {
     "Mand": {"ar": "الطلب (Mand)", "en": "Mand (Requesting)", "max": 15},
@@ -440,7 +442,6 @@ if "transition_scores" not in st.session_state:
 if "grid_cells" not in st.session_state:
   st.session_state.grid_cells = {}
 
-# مسودات وأقفال الحفظ والتعديل لتجنب التغيير العرضي أثناء التصفح على الموبايل
 if "scores_draft" not in st.session_state:
   st.session_state.scores_draft = st.session_state.scores.copy()
 if "scores_locked" not in st.session_state:
@@ -456,7 +457,6 @@ if "transition_draft" not in st.session_state:
 if "transition_locked" not in st.session_state:
   st.session_state.transition_locked = False
 
-# تسمية مرحلة التدخل مرنة وتهيئة بيانات أولية بتواريخ فعلية
 if "behavior_phase_label" not in st.session_state:
   st.session_state.behavior_phase_label = "Intervention"
 if "behavior_phase_data" not in st.session_state:
@@ -654,76 +654,71 @@ action_arrow_code = "\\F12E" if is_ar else "\\F138"
 
 raw_css = f"""
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
-@keyframes smoothSlideIn {{ from {{ opacity: 0; transform: translateY(6px); }} to {{ opacity: 1; transform: translateY(0); }} }}
-@keyframes shimmerSweep {{ 0% {{ background-position: -200% center; }} 100% {{ background-position: 200% center; }} }}
-html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{ direction: LTR !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 35%, #FAF8F5 100%) !important; color: {p_col} !important; max-width: 100vw !important; overflow-x: hidden !important; }}
+@keyframes smoothSlideIn {{ from {{ opacity: 0; transform: translateY(4px); }} to {{ opacity: 1; transform: translateY(0); }} }}
+html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{ direction: LTR !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; background-color: {bg_col} !important; color: {p_col} !important; max-width: 100vw !important; overflow-x: hidden !important; }}
 section[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"], #MainMenu, footer, header {{ display: none !important; position: fixed !important; left: -9999px !important; width: 0px !important; height: 0px !important; opacity: 0 !important; pointer-events: none !important; }}
-.block-container {{ direction: {dir_css} !important; text-align: {align_css} !important; padding-left: 0.9rem !important; padding-right: 0.9rem !important; padding-top: 0.85rem !important; max-width: 780px !important; box-sizing: border-box !important; }}
+.block-container {{ direction: {dir_css} !important; text-align: {align_css} !important; padding-left: 1rem !important; padding-right: 1rem !important; padding-top: 0.9rem !important; max-width: 780px !important; box-sizing: border-box !important; }}
 label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {{ direction: {dir_css} !important; text-align: {align_css} !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; color: {p_col} !important; word-wrap: break-word !important; }}
 .bi {{ vertical-align: -0.12em; display: inline-block; }}
 [data-baseweb="select"], [data-baseweb="select"] > div, [data-baseweb="popover"], ul[role="listbox"], li[role="option"], [data-testid="stSelectbox"] div {{ direction: {dir_css} !important; text-align: {align_css} !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-size: 12px !important; }}
 [data-baseweb="select"] > div {{ background-color: #FFFFFF !important; border-radius: 10px !important; border: 1px solid #E2E8F0 !important; }}
 [data-testid="stHorizontalBlock"] {{ direction: {dir_css} !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; gap: 8px !important; align-items: stretch !important; }}
 [data-testid="stColumn"], [data-testid="column"] {{ min-width: 0 !important; box-sizing: border-box !important; }}
-[data-testid="stHorizontalBlock"]:has(.st-key-toggle_main_drawer) {{ background: linear-gradient(135deg, #FFFFFF 0%, {bg_col} 100%) !important; border: 1px solid #DFD8CE !important; border-top: 3px solid {a_col} !important; border-radius: 15px !important; padding: 6px 12px !important; margin-bottom: 10px !important; box-shadow: 0 6px 18px rgba(15, 30, 54, 0.05) !important; align-items: center !important; }}
+[data-testid="stHorizontalBlock"]:has(.st-key-toggle_main_drawer) {{ background-color: #FFFFFF !important; border: 1px solid #E2DDD5 !important; border-top: 2.5px solid {a_col} !important; border-radius: 14px !important; padding: 6px 12px !important; margin-bottom: 10px !important; box-shadow: 0 2px 8px rgba(15, 30, 54, 0.04) !important; align-items: center !important; }}
 @media (max-width: 640px) {{
 [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) {{ display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; width: 100% !important; gap: 6px !important; align-items: center !important; }}
 [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:not(:has(input)):not(:has([data-baseweb="select"])) > [data-testid="column"] {{ flex: 1 1 0px !important; width: 0px !important; min-width: 0px !important; max-width: 100% !important; }}
 [data-testid="stHorizontalBlock"]:has(input), [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) {{ flex-direction: column !important; }}
 [data-testid="stHorizontalBlock"]:has(input) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has(input) > [data-testid="column"], [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has([data-baseweb="select"]) > [data-testid="column"] {{ width: 100% !important; min-width: 100% !important; flex: 1 1 100% !important; }}
 }}
-.top-logo-link {{ display: flex; align-items: center; justify-content: center; width: 58px; height: 50px; background: transparent !important; border: none !important; box-shadow: none !important; padding: 0; margin-right: auto; margin-left: 0; cursor: pointer; text-decoration: none !important; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); overflow: visible; }}
-.top-logo-link:hover {{ transform: scale(1.08); }}
-.top-logo-link img {{ width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply !important; filter: contrast(1.06); }}
-.luxury-brand-hero {{ direction: {dir_css} !important; background: linear-gradient(135deg, #FFFFFF 0%, {bg_col} 100%); border: 1px solid #E5DFD6; border-top: 3px solid {a_col}; border-radius: 16px; padding: 14px 16px; margin-top: 4px; margin-bottom: 12px; box-shadow: 0 8px 22px rgba(15, 30, 54, 0.04); animation: smoothSlideIn 0.45s ease-out; text-align: center !important; width: 100%; box-sizing: border-box; transition: box-shadow 0.3s ease, transform 0.3s ease; }}
-.luxury-brand-hero:hover {{ box-shadow: 0 12px 28px rgba(15, 30, 54, 0.08); }}
-.luxury-badge-pill {{ display: inline-block; background: linear-gradient(90deg, {p_col}, #25477A, {p_col}); background-size: 200% auto; animation: shimmerSweep 6s linear infinite; color: #FFFFFF !important; padding: 3px 12px; border-radius: 50px; font-size: 10px; font-weight: 700; margin-bottom: 6px; }}
+.top-logo-link {{ display: flex; align-items: center; justify-content: center; width: 58px; height: 50px; background: transparent !important; border: none !important; box-shadow: none !important; padding: 0; margin-right: auto; margin-left: 0; cursor: pointer; text-decoration: none !important; transition: transform 0.2s ease; overflow: visible; }}
+.top-logo-link:hover {{ transform: scale(1.05); }}
+.top-logo-link img {{ width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply !important; }}
+.luxury-brand-hero {{ direction: {dir_css} !important; background-color: #FFFFFF; border: 1px solid #E5DFD6; border-top: 2.5px solid {a_col}; border-radius: 14px; padding: 15px 17px; margin-top: 4px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(15, 30, 54, 0.03); animation: smoothSlideIn 0.3s ease-out; text-align: center !important; width: 100%; box-sizing: border-box; }}
+.luxury-badge-pill {{ display: inline-block; background-color: {p_col}; color: #FFFFFF !important; padding: 3px 11px; border-radius: 50px; font-size: 10px; font-weight: 700; margin-bottom: 6px; }}
 .luxury-platform-name {{ font-size: clamp(14.5px, 3.6vw, 17.5px) !important; font-weight: 800 !important; color: {p_col} !important; line-height: 1.45 !important; margin: 2px 0 8px 0 !important; text-align: center !important; }}
 .luxury-hero-desc {{ font-size: 11.5px !important; color: #475569 !important; line-height: 1.65 !important; border-top: 1px dashed #E2DDD5; padding-top: 8px; margin: 0; text-align: center !important; font-weight: 500; }}
-.breadcrumb-bar {{ direction: {dir_css} !important; font-size: 11px; color: #64748B; padding: 5px 4px; margin-bottom: 10px; border-bottom: 1px solid #EEF2F6; }}
+.breadcrumb-bar {{ direction: {dir_css} !important; font-size: 11px; color: #64748B; padding: 5px 4px; margin-bottom: 10px; border-bottom: 1px solid #E8E4DC; }}
 .breadcrumb-bar span {{ color: {p_col}; font-weight: 800; }}
-.footer-executive-panel {{ direction: {dir_css} !important; background: linear-gradient(145deg, {p_col} 0%, #16294A 100%); color: #FFFFFF !important; border-radius: 18px; padding: 18px 16px; margin-top: 20px; box-shadow: 0 12px 28px rgba(15, 30, 54, 0.16); border-top: 3px solid {a_col}; animation: smoothSlideIn 0.5s ease-out; }}
+.footer-executive-panel {{ direction: {dir_css} !important; background-color: {p_col}; color: #FFFFFF !important; border-radius: 16px; padding: 18px 16px; margin-top: 22px; box-shadow: 0 6px 18px rgba(15, 30, 54, 0.12); border-top: 2.5px solid {a_col}; }}
 .footer-executive-panel div, .footer-executive-panel span, .footer-executive-panel p {{ color: #FFFFFF !important; }}
 .footer-section-title {{ font-size: 12.5px; font-weight: 800; text-align: center !important; margin-bottom: 4px; }}
-.footer-accent-bar {{ width: 36px; height: 2.5px; background-color: {a_col}; border-radius: 4px; margin: 0 auto 10px auto; }}
+.footer-accent-bar {{ width: 34px; height: 2px; background-color: {a_col}; border-radius: 4px; margin: 0 auto 10px auto; }}
 .contact-grid {{ display: flex; flex-direction: column; gap: 6px; max-width: 330px; margin: 0 auto 12px auto; }}
-.contact-item-row {{ display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 6px 10px; font-size: 11px; font-weight: 600; text-decoration: none !important; color: #F8FAFC !important; transition: all 0.25s ease; }}
-.contact-item-row:hover {{ background: rgba(217, 119, 87, 0.16); border-color: rgba(217, 119, 87, 0.45); transform: translateX(-3px); }}
-.contact-icon-box {{ width: 24px; height: 24px; border-radius: 7px; background: rgba(217, 119, 87, 0.16); display: flex; align-items: center; justify-content: center; font-size: 12px; color: #F5B7A6 !important; flex-shrink: 0; }}
+.contact-item-row {{ display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 6px 10px; font-size: 11px; font-weight: 600; text-decoration: none !important; color: #F8FAFC !important; transition: background-color 0.2s ease; }}
+.contact-item-row:hover {{ background: rgba(217, 119, 87, 0.18); }}
+.contact-icon-box {{ width: 24px; height: 24px; border-radius: 7px; background: rgba(217, 119, 87, 0.18); display: flex; align-items: center; justify-content: center; font-size: 12px; color: #F5B7A6 !important; flex-shrink: 0; }}
 .accreditations-row {{ display: flex; justify-content: center; align-items: center; gap: 9px; flex-wrap: wrap; margin: 8px 0 12px 0; }}
-.acc-circle-badge {{ width: 78px; height: 78px; border-radius: 50%; background: rgba(255, 255, 255, 0.04); border: 1.5px solid rgba(217, 119, 87, 0.38); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center !important; padding: 4px; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, background 0.25s ease; }}
-.acc-circle-badge:hover {{ transform: translateY(-3px) scale(1.05); border-color: {a_col}; background: rgba(217, 119, 87, 0.12); }}
+.acc-circle-badge {{ width: 78px; height: 78px; border-radius: 50%; background: rgba(255, 255, 255, 0.05); border: 1.5px solid rgba(217, 119, 87, 0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center !important; padding: 4px; }}
 .acc-stars {{ font-size: 7.5px; letter-spacing: 1.5px; margin-bottom: 1px; color: #F5B7A6 !important; }}
 .acc-code {{ font-size: 11px; font-weight: 800; color: #FFFFFF !important; }}
 .acc-desc {{ font-size: 8px; color: #CBD5E1 !important; line-height: 1.2; }}
-.drawer-panel {{ direction: {dir_css} !important; background-color: #FFFFFF; border: 1px solid #E2DDD5; border-top: 3px solid {a_col}; border-radius: 14px; padding: 12px; margin-top: 6px; margin-bottom: 12px; box-shadow: 0 12px 26px rgba(15, 30, 54, 0.08); animation: smoothSlideIn 0.25s ease-out; }}
-.drawer-panel div.stButton > button:hover {{ background: linear-gradient(90deg, {bg_col} 0%, #FFFFFF 100%) !important; border-color: {a_col} !important; {border_side}: 4px solid {a_col} !important; transform: translateX({'-4px' if is_ar else '4px'}) !important; box-shadow: 0 6px 16px rgba(217, 119, 87, 0.14) !important; }}
-.guide-box {{ direction: {dir_css} !important; background-color: {bg_col}; border: 1px solid #E6E2DA; {border_side}: 3.5px solid {a_col}; padding: 10px 13px; border-radius: 11px; margin-bottom: 12px; font-size: 11.5px; line-height: 1.65; color: {p_col}; animation: smoothSlideIn 0.35s ease-out; }}
-.section-header-pill {{ direction: {dir_css} !important; background: linear-gradient(90deg, #F1F5FB 0%, #FFFFFF 100%); color: {p_col}; {border_side}: 3.5px solid {a_col}; padding: 7px 13px; border-radius: 10px; font-size: 12px; font-weight: 800; margin: 12px 0 8px 0; border-top: 1px solid #E8EEF6; border-bottom: 1px solid #E8EEF6; }}
-.track-badge-strip {{ direction: {dir_css} !important; display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; color: {p_col}; margin-bottom: 8px; padding: 6px 10px; background-color: {bg_col}; border: 1px solid #E5DFD6; border-radius: 10px; }}
+.drawer-panel {{ direction: {dir_css} !important; background-color: #FFFFFF; border: 1px solid #E2DDD5; border-top: 2.5px solid {a_col}; border-radius: 14px; padding: 12px; margin-top: 6px; margin-bottom: 12px; box-shadow: 0 8px 20px rgba(15, 30, 54, 0.06); }}
+.guide-box {{ direction: {dir_css} !important; background-color: #FFFFFF; border: 1px solid #E6E2DA; {border_side}: 3.5px solid {a_col}; padding: 11px 14px; border-radius: 11px; margin-bottom: 12px; font-size: 11.5px; line-height: 1.65; color: {p_col}; }}
+.section-header-pill {{ direction: {dir_css} !important; background-color: #FFFFFF; color: {p_col}; {border_side}: 3.5px solid {a_col}; padding: 8px 13px; border-radius: 10px; font-size: 12px; font-weight: 800; margin: 14px 0 8px 0; border: 1px solid #E6E2DA; }}
+.track-badge-strip {{ direction: {dir_css} !important; display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; color: {p_col}; margin-bottom: 8px; padding: 7px 11px; background-color: #FFFFFF; border: 1px solid #E5DFD6; border-radius: 10px; }}
 .track-badge-strip i {{ color: {a_col}; font-size: 15px; }}
-.track-card-box {{ direction: {dir_css} !important; height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #DCE3F0; border-top: 3px solid transparent; border-bottom: none; border-radius: 14px 14px 0 0; padding: 10px 8px; text-align: center !important; box-sizing: border-box; transition: all 0.22s ease; }}
-.track-card-box.active {{ border-color: {a_col}; border-top: 3px solid {a_col}; background: linear-gradient(180deg, {bg_col} 0%, #FFFFFF 100%); }}
+.track-card-box {{ direction: {dir_css} !important; height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #DCE3F0; border-top: 3px solid transparent; border-bottom: none; border-radius: 14px 14px 0 0; padding: 10px 8px; text-align: center !important; box-sizing: border-box; }}
+.track-card-box.active {{ border-color: {a_col}; border-top: 3px solid {a_col}; background-color: #FFFDFB; }}
 .track-card-box i {{ font-size: 21px; color: {a_col}; display: block; margin-bottom: 6px; }}
 .track-card-box-title {{ font-size: 11.5px; font-weight: 800; color: {p_col}; line-height: 1.3; }}
-.st-key-pick_track_eval div.stButton > button, .st-key-pick_track_train div.stButton > button {{ border-radius: 0 0 14px 14px !important; margin-top: -12px !important; background: linear-gradient(180deg, #FFFFFF 0%, {bg_col} 100%) !important; font-size: 11px !important; height: 36px !important; min-height: 36px !important; padding: 4px 6px !important; white-space: nowrap !important; }}
+.st-key-pick_track_eval div.stButton > button, .st-key-pick_track_train div.stButton > button {{ border-radius: 0 0 14px 14px !important; margin-top: -12px !important; background-color: #FFFFFF !important; font-size: 11px !important; height: 36px !important; min-height: 36px !important; padding: 4px 6px !important; white-space: nowrap !important; }}
 .st-key-pick_track_eval div.stButton > button p, .st-key-pick_track_train div.stButton > button p {{ white-space: nowrap !important; font-size: 11px !important; }}
 .st-key-pick_track_eval div.stButton > button p::after, .st-key-pick_track_train div.stButton > button p::after {{ content: "{action_arrow_code}"; font-family: "bootstrap-icons"; color: {a_col}; margin-right: 5px; margin-left: 5px; vertical-align: -0.15em; font-size: 12px; }}
 .st-key-switch_lang_btn div.stButton > button p::before {{ content: "\\F3EE"; font-family: "bootstrap-icons"; color: {a_col}; margin-right: 5px; margin-left: 5px; vertical-align: -0.14em; font-size: 12px; }}
 [data-baseweb="input"], [data-baseweb="base-input"] {{ background-color: #FFFFFF !important; border-radius: 10px !important; border: 1px solid #E2E8F0 !important; direction: LTR !important; }}
 [data-baseweb="input"] input {{ text-align: {align_css} !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-weight: 700 !important; font-size: 12px !important; color: {p_col} !important; }}
-div.stButton > button {{ direction: {dir_css} !important; width: 100% !important; max-width: 100% !important; border-radius: 11px !important; border: 1px solid #DCE3F0 !important; background-color: #FFFFFF !important; color: {p_col} !important; padding: 8px 10px !important; font-size: 11.5px !important; font-weight: 700 !important; transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important; box-shadow: 0 2px 6px rgba(15, 30, 54, 0.03) !important; min-height: 38px !important; height: auto !important; white-space: normal !important; word-wrap: break-word !important; line-height: 1.35 !important; }}
-div.stButton > button:hover {{ border-color: {a_col} !important; background-color: {hov_col} !important; color: {p_col} !important; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(15, 30, 54, 0.08) !important; }}
+div.stButton > button {{ direction: {dir_css} !important; width: 100% !important; max-width: 100% !important; border-radius: 11px !important; border: 1px solid #DCE3F0 !important; background-color: #FFFFFF !important; color: {p_col} !important; padding: 8px 10px !important; font-size: 11.5px !important; font-weight: 700 !important; transition: background-color 0.18s ease, border-color 0.18s ease !important; box-shadow: 0 1px 4px rgba(15, 30, 54, 0.03) !important; min-height: 38px !important; height: auto !important; white-space: normal !important; word-wrap: break-word !important; line-height: 1.35 !important; }}
+div.stButton > button:hover {{ border-color: {a_col} !important; background-color: {hov_col} !important; color: {p_col} !important; }}
 div.stButton > button:active, div.stButton > button:focus, div.stButton > button:focus:not(:active) {{ border-color: {a_col} !important; background-color: #E6ECF8 !important; color: {p_col} !important; outline: none !important; }}
 div.stButton > button p, div.stButton > button span, div.stButton > button div {{ color: {p_col} !important; white-space: normal !important; }}
-div.stDownloadButton > button {{ direction: {dir_css} !important; background: linear-gradient(135deg, {a_col} 0%, #C86242 100%) !important; color: #FFFFFF !important; border: none !important; border-radius: 11px !important; font-weight: 700 !important; font-size: 12px !important; padding: 10px 15px !important; white-space: normal !important; height: auto !important; box-shadow: 0 4px 12px rgba(217, 119, 87, 0.24) !important; transition: all 0.22s ease !important; }}
-div.stDownloadButton > button:hover {{ transform: translateY(-2px); box-shadow: 0 8px 18px rgba(217, 119, 87, 0.34) !important; }}
+div.stDownloadButton > button {{ direction: {dir_css} !important; background-color: {a_col} !important; color: #FFFFFF !important; border: none !important; border-radius: 11px !important; font-weight: 700 !important; font-size: 12px !important; padding: 10px 15px !important; white-space: normal !important; height: auto !important; box-shadow: 0 2px 8px rgba(217, 119, 87, 0.2) !important; }}
+div.stDownloadButton > button:hover {{ background-color: #C86242 !important; }}
 div.stDownloadButton > button p, div.stDownloadButton > button span {{ color: #FFFFFF !important; }}
-[data-testid="stMetric"] {{ direction: {dir_css} !important; background: linear-gradient(180deg, #FFFFFF 0%, {bg_col} 100%) !important; border: 1px solid #E5DFD6 !important; border-top: 2.5px solid {a_col} !important; padding: 8px 8px !important; border-radius: 11px !important; box-shadow: 0 2px 8px rgba(15, 30, 54, 0.03) !important; transition: transform 0.2s ease !important; }}
-[data-testid="stMetric"]:hover {{ transform: translateY(-1px); }}
+[data-testid="stMetric"] {{ direction: {dir_css} !important; background-color: #FFFFFF !important; border: 1px solid #E5DFD6 !important; border-top: 2.5px solid {a_col} !important; padding: 8px 8px !important; border-radius: 11px !important; }}
 [data-testid="stMetricLabel"] p {{ font-size: 10px !important; font-weight: 700 !important; }}
 [data-testid="stMetricValue"] {{ color: {p_col} !important; font-weight: 800 !important; font-size: 14.5px !important; }}
-.clinical-card {{ direction: {dir_css} !important; background: #FFFFFF; border: 1px solid #E2E8F0; {border_side}: 3.5px solid {a_col}; padding: 10px 12px; border-radius: 11px; margin-bottom: 8px; color: {p_col}; font-size: 11.5px; line-height: 1.6; box-shadow: 0 2px 6px rgba(15, 30, 54, 0.02); animation: smoothSlideIn 0.35s ease-out; }}
+.clinical-card {{ direction: {dir_css} !important; background: #FFFFFF; border: 1px solid #E2E8F0; {border_side}: 3.5px solid {a_col}; padding: 10px 12px; border-radius: 11px; margin-bottom: 8px; color: {p_col}; font-size: 11.5px; line-height: 1.6; }}
 .lvl-header-1 {{ background-color: #FCECE8; color: #8A3A24; border: 1px solid #F5C6B8; padding: 6px; border-radius: 8px; font-weight: 800; font-size: 11.5px; text-align: center; margin: 6px 0; }}
 .lvl-header-2 {{ background-color: #EEF1F8; color: #0F1E36; border: 1px solid #CFD8EB; padding: 6px; border-radius: 8px; font-weight: 800; font-size: 11.5px; text-align: center; margin: 6px 0; }}
 .lvl-header-3 {{ background-color: #E6F0EC; color: #1D4A3A; border: 1px solid #C2DDD3; padding: 6px; border-radius: 8px; font-weight: 800; font-size: 11.5px; text-align: center; margin: 6px 0; }}
@@ -754,7 +749,7 @@ def render_lock_controls(prefix, locked_key, draft_key, target_key):
   else:
     status_html = (
         f"<div style='display:flex; align-items:center; gap:8px; "
-        f"background:{bg_col}; border:1px solid #E5DFD6; {border_side}:3.5px solid {a_col}; "
+        f"background:#FFFFFF; border:1px solid #E5DFD6; {border_side}:3.5px solid {a_col}; "
         f"border-radius:11px; padding:8px 12px; margin-bottom:8px; font-size:11.5px; "
         f"font-weight:700; color:{p_col};'>"
         f"<i class='bi bi-pencil-square' style='font-size:15px; color:{a_col};'></i>"
@@ -1471,7 +1466,7 @@ child_code = display_identity if (reg_info and st.session_state.admin_unlocked a
 
 active_case_lbl = tr("الملف النشط:", "Active Case:")
 st.markdown(
-    f"<div style='background:#F1F5FB; border:1px solid #DCE5F2; border-radius:10px; padding:7px 12px; font-size:11.5px; margin-bottom:12px; display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between;'><span><i class='bi bi-person-badge' style='color:{a_col};'></i> <strong>{active_case_lbl}</strong> {display_identity}</span><span><i class='bi bi-shield-lock' style='color:{p_col};'></i> {privacy_status} • {today_str}</span></div>",
+    f"<div style='background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; padding:7px 12px; font-size:11.5px; margin-bottom:12px; display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between;'><span><i class='bi bi-person-badge' style='color:{a_col};'></i> <strong>{active_case_lbl}</strong> {display_identity}</span><span><i class='bi bi-shield-lock' style='color:{p_col};'></i> {privacy_status} • {today_str}</span></div>",
     unsafe_allow_html=True,
 )
 
@@ -1505,7 +1500,7 @@ def render_nav_bar(key_suffix="top"):
     with n3:
       page_text = tr(f"{curr_idx} / {total_pages}", f"{curr_idx} of {total_pages}")
       st.markdown(
-          f"<div style='background:#F1F5FB; border:1px solid #DCE5F2; border-radius:10px; padding:9px 4px; text-align:center; font-size:11.5px; font-weight:800;'>{page_text}</div>",
+          f"<div style='background:#FFFFFF; border:1px solid #DCE5F2; border-radius:10px; padding:9px 4px; text-align:center; font-size:11.5px; font-weight:800;'>{page_text}</div>",
           unsafe_allow_html=True,
       )
     with n4:
@@ -1762,7 +1757,7 @@ if active == "admin" and st.session_state.admin_unlocked:
       st.success(tr("تم استيراد سجل الأسماء السري بنجاح!", "Confidential Registry imported!"))
       st.rerun()
 
-# التقييمات 1: المعالم النمائية (مع حفظ وقفل)
+# التقييمات 1: المعالم النمائية
 elif active == "mod_milestones":
   guide_m = tr(
       "<strong>التعريف وآلية التطبيق:</strong> يقيس هذا الركن المهارات اللفظية والتعلمية والاجتماعية عبر <strong>170 معلماً</strong> موزعة على 3 مستويات نمائية (من 0 إلى 48 شهراً). تُمنح <strong>(1)</strong> نقطة للإتقان التام، <strong>(0.5)</strong> للإتقان الجزئي، و<strong>(0)</strong> عند الغياب.",
@@ -1870,7 +1865,7 @@ elif active == "mod_milestones":
   if st.download_button(tr("↓ سحب تقرير تقييم المعالم بالرسم البياني (Word)", "↓ Export Milestones Visual Report (Word)"), data=rep_bytes, file_name=rep_fname, use_container_width=True):
     archive_report(doc_title, "Assessment (.docx)", rep_fname, rep_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_milestones")
 
-# التقييمات 2: عوائق التعلم (مع حفظ وقفل) + الرسم البياني السلوكي المرحلي
+# التقييمات 2: عوائق التعلم
 elif active == "mod_barriers":
   guide_b = tr(
       "<strong>التعريف وآلية التطبيق:</strong> يفحص هذا القسم <strong>24 عائقاً</strong> سلوكياً ونمائياً على مقياس من (0 إلى 4)، ويتضمن مخططاً سلوكياً مرحلياً (<code>Baseline</code> vs. <code>Phase-Change</code>) لتوثيق أثر خطة التدخل السلوكي (BIP).",
@@ -1981,7 +1976,7 @@ elif active == "mod_barriers":
   if st.download_button(tr("↓ سحب تقرير عوائق التعلم بالرسم البياني (Word)", "↓ Export Barriers Visual Report (Word)"), data=b_bytes, file_name=b_fname, use_container_width=True):
     archive_report(doc_b_title, "Assessment (.docx)", b_fname, b_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_barriers")
 
-# التقييمات 3: الجاهزية الانتقالية (مع حفظ وقفل)
+# التقييمات 3: الجاهزية الانتقالية
 elif active == "mod_transition":
   guide_t = tr(
       "<strong>التعريف وآلية التطبيق:</strong> معيار إكلينيكي لتحديد التنسيب التعليمي الأنسب ونقل الطفل نحو البيئة الأقل تقييداً (LRE) عبر <strong>18 محوراً</strong> (من 1 إلى 5 نقاط = 90 نقطة).",
@@ -2435,7 +2430,7 @@ elif active == "mod_appendages":
   if st.download_button(tr("↓ سحب تقرير الملحقات التدريبية بالرسم التراكمي (Word)", "↓ Export Training Appendages Visual Report (Word)"), data=app_bytes, file_name=app_fname, use_container_width=True):
     archive_report(doc_app_title, "Training (.docx)", app_fname, app_bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "mod_appendages")
 
-# التدريب 4: مخطط النقاط المتصلة (Connected Dot Plot)
+# التدريب 4
 elif active == "mod_prepost":
   with st.expander(tr("تعديل درجات التقييم القبلي (Baseline)", "Edit Baseline (Pre) Scores"), expanded=False):
     pre_keys = list(st.session_state.pre_scores.keys())
