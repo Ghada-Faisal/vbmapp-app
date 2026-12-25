@@ -597,10 +597,10 @@ if "mastered_items" not in st.session_state:
   ]
 if "cumulative_history" not in st.session_state:
   st.session_state.cumulative_history = [
-      {"الأسبوع": "W1", "التاريخ": "2026-11-01", "المهارات المتقنة التراكمية": 2, "الحالة": "اعتيادي / Regular", "ملاحظة": "إتقان هدفين / 2 Mastered"},
-      {"الأسبوع": "W2", "التاريخ": "2026-11-08", "المهارات المتقنة التراكمية": 5, "الحالة": "اعتيادي / Regular", "ملاحظة": "إتقان 3 أهداف / 3 Mastered"},
+      {"الأسبوع": "W1", "التاريخ": "2026-11-01", "المهارات المتقنة التراكمية": 2, "الحالة": "منتظم / Regular", "ملاحظة": "إتقان هدفين / 2 Mastered"},
+      {"الأسبوع": "W2", "التاريخ": "2026-11-08", "المهارات المتقنة التراكمية": 5, "الحالة": "منتظم / Regular", "ملاحظة": "إتقان 3 أهداف / 3 Mastered"},
       {"الأسبوع": "W3", "التاريخ": "2026-11-15", "المهارات المتقنة التراكمية": None, "الحالة": "غياب أسبوع كامل / Data Path Break", "ملاحظة": "غياب الطالب / Absent"},
-      {"الأسبوع": "W4", "التاريخ": "2026-11-22", "المهارات المتقنة التراكمية": 9, "الحالة": "اعتيادي / Regular", "ملاحظة": "العودة وإتقان 4 أهداف"},
+      {"الأسبوع": "W4", "التاريخ": "2026-11-22", "المهارات المتقنة التراكمية": 9, "الحالة": "منتظم / Regular", "ملاحظة": "العودة وإتقان 4 أهداف"},
       {"الأسبوع": "W5", "التاريخ": "2026-11-29", "المهارات المتقنة التراكمية": 9, "الحالة": "حضور جزئي / Plateau", "ملاحظة": "جلسة واحدة / 1 Session"},
   ]
 
@@ -640,13 +640,42 @@ a_col = st.session_state.cfg_accent_color
 bg_col = st.session_state.cfg_bg_color
 hov_col = st.session_state.cfg_hover_color
 
-# منع الترجمة التلقائية للمتصفح لتجنب تشويه المصطلحات وأخطاء React removeChild
+# تثبيت منع الترجمة التلقائية داخل الكود لتفادي أخطاء React removeChild عند المستخدمين
 st.markdown(
-    '<meta name="google" content="notranslate"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">',
+    '<meta name="google" content="notranslate"><meta name="translate" content="no"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">',
     unsafe_allow_html=True,
 )
 st.markdown(
-    "<script>try{document.documentElement.setAttribute('translate','no');document.documentElement.classList.add('notranslate');}catch(e){}</script>",
+    """
+    <script>
+    (function() {
+      const applyNoTranslate = () => {
+        try {
+          document.documentElement.setAttribute('translate', 'no');
+          document.documentElement.setAttribute('lang', 'zxx');
+          document.documentElement.classList.add('notranslate');
+          if (document.body) {
+            document.body.setAttribute('translate', 'no');
+            document.body.classList.add('notranslate');
+          }
+          const appRoot = document.querySelector('[data-testid="stAppViewContainer"]');
+          if (appRoot) {
+            appRoot.setAttribute('translate', 'no');
+            appRoot.classList.add('notranslate');
+          }
+        } catch (e) {}
+      };
+      applyNoTranslate();
+      if (!window.__puzzleNoTranslateObserver) {
+        window.__puzzleNoTranslateObserver = new MutationObserver(applyNoTranslate);
+        window.__puzzleNoTranslateObserver.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['lang', 'class', 'translate']
+        });
+      }
+    })();
+    </script>
+    """,
     unsafe_allow_html=True,
 )
 
@@ -705,7 +734,6 @@ label, p, h1, h2, h3, h4, h5, h6, .stMarkdown, [data-testid="stWidgetLabel"] {{ 
 .st-key-pick_track_eval div.stButton > button, .st-key-pick_track_train div.stButton > button {{ border-radius: 0 0 14px 14px !important; margin-top: -12px !important; background-color: #FFFFFF !important; font-size: 11px !important; height: 36px !important; min-height: 36px !important; padding: 4px 6px !important; white-space: nowrap !important; }}
 .st-key-pick_track_eval div.stButton > button p, .st-key-pick_track_train div.stButton > button p {{ white-space: nowrap !important; font-size: 11px !important; }}
 .st-key-pick_track_eval div.stButton > button p::after, .st-key-pick_track_train div.stButton > button p::after {{ content: "{action_arrow_code}"; font-family: "bootstrap-icons"; color: {a_col}; margin-right: 5px; margin-left: 5px; vertical-align: -0.15em; font-size: 12px; }}
-.st-key-switch_lang_btn div.stButton > button p::before {{ content: "\\F3EE"; font-family: "bootstrap-icons"; color: {a_col}; margin-right: 5px; margin-left: 5px; vertical-align: -0.14em; font-size: 12px; }}
 [data-baseweb="input"], [data-baseweb="base-input"] {{ background-color: #FFFFFF !important; border-radius: 10px !important; border: 1px solid #E2E8F0 !important; direction: LTR !important; }}
 [data-baseweb="input"] input {{ text-align: {align_css} !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important; font-weight: 700 !important; font-size: 12px !important; color: {p_col} !important; }}
 div.stButton > button {{ direction: {dir_css} !important; width: 100% !important; max-width: 100% !important; border-radius: 11px !important; border: 1px solid #DCE3F0 !important; background-color: #FFFFFF !important; color: {p_col} !important; padding: 8px 10px !important; font-size: 11.5px !important; font-weight: 700 !important; transition: background-color 0.18s ease, border-color 0.18s ease !important; box-shadow: 0 1px 4px rgba(15, 30, 54, 0.03) !important; min-height: 38px !important; height: auto !important; white-space: normal !important; word-wrap: break-word !important; line-height: 1.35 !important; }}
@@ -2370,7 +2398,7 @@ elif active == "mod_appendages":
   with app_t3:
     with st.expander(tr("+ تسجيل نقطة في الرسم التراكمي", "+ Add Cumulative Data Point"), expanded=False):
       wk_lbl = st.text_input(tr("الأسبوع:", "Week:"), value=f"W{len(st.session_state.cumulative_history) + 1}")
-      case_type = st.selectbox(tr("حالة الأسبوع:", "Week Status:"), ["اعتيادي / Regular", "ثبات / Plateau", "حضور جزئي / Partial Attendance", "غياب أسبوع كامل / Data Path Break", "انقطاع طويل > شهر / Phase Change Line"])
+      case_type = st.selectbox(tr("حالة الأسبوع:", "Week Status:"), ["منتظم / Regular", "ثبات / Plateau", "حضور جزئي / Partial Attendance", "غياب أسبوع كامل / Data Path Break", "انقطاع طويل > شهر / Phase Change Line"])
       last_valid = next((r["المهارات المتقنة التراكمية"] for r in reversed(st.session_state.cumulative_history) if r["المهارات المتقنة التراكمية"] is not None), 0)
       cum_val = st.number_input(tr("إجمالي المهارات المتقنة:", "Cumulative Mastered Skills:"), 0, 500, int(last_valid))
       wk_note = st.text_input(tr("ملاحظة:", "Note:"), value="Regular")
